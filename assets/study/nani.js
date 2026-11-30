@@ -151,6 +151,108 @@ const sound = {
   },
 };
 
+/* ---------- BGM (a simple "zun-cha zun-cha" while the wall comes down) ----------
+   Played with Web Audio, like the sounds above: "zun" is a low bass note on the beat,
+   "cha" a short noise hit with a light chord on the off-beat. The bass walks C-G-F-G.
+   Notes are booked a little ahead (look-ahead scheduler) so the beat stays steady. */
+
+const BGM_BPM = 120;
+const BGM_BASS = [65.41, 98.0, 87.31, 98.0];               // C2 G2 F2 G2, one per bar
+const BGM_CHORD = [
+  [261.63, 329.63, 392.0], [246.94, 293.66, 392.0],         // C, G
+  [261.63, 349.23, 440.0], [246.94, 293.66, 392.0],         // F, G
+];
+
+const bgm = {
+  out: null, timer: 0, next: 0, beat: 0, noise: null,
+  start() {
+    const ac = sound.ctx;
+    if (!ac) return;
+    this.stop(0);
+    try {
+      this.out = ac.createGain();
+      this.out.gain.value = 0.5;
+      this.out.connect(ac.destination);
+      if (!this.noise) {
+        const len = Math.floor(ac.sampleRate * 0.1);
+        this.noise = ac.createBuffer(1, len, ac.sampleRate);
+        const d = this.noise.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      }
+    } catch (e) { this.out = null; return; }
+    this.beat = 0;
+    this.next = ac.currentTime + 0.08;
+    const tick = () => {
+      if (!this.out) return;
+      const half = 60 / BGM_BPM / 2;                       // zun and cha are an eighth apart
+      while (this.next < ac.currentTime + 0.12) {
+        const bar = Math.floor(this.beat / 4) % BGM_BASS.length;
+        if (this.beat % 2 === 0) this.zun(this.next, BGM_BASS[bar]);
+        else this.cha(this.next, BGM_CHORD[bar]);
+        this.beat++;
+        this.next += half;
+      }
+      this.timer = setTimeout(tick, 25);
+    };
+    tick();
+  },
+  zun(t, f) {
+    const ac = sound.ctx;
+    try {
+      const osc = ac.createOscillator(), gain = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f * 2, t);
+      osc.frequency.exponentialRampToValueAtTime(f, t + 0.04);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.16, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      osc.connect(gain).connect(this.out);
+      osc.start(t);
+      osc.stop(t + 0.24);
+    } catch (e) { /* no sound */ }
+  },
+  cha(t, chord) {
+    const ac = sound.ctx;
+    try {
+      const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
+      src.buffer = this.noise;
+      hp.type = 'highpass';
+      hp.frequency.value = 5000;
+      g.gain.setValueAtTime(0.05, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      src.connect(hp).connect(g).connect(this.out);
+      src.start(t);
+      src.stop(t + 0.08);
+      chord.forEach((f) => {
+        const osc = ac.createOscillator(), cg = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = f;
+        cg.gain.setValueAtTime(0.001, t);
+        cg.gain.linearRampToValueAtTime(0.025, t + 0.008);
+        cg.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+        osc.connect(cg).connect(this.out);
+        osc.start(t);
+        osc.stop(t + 0.14);
+      });
+    } catch (e) { /* no sound */ }
+  },
+  /** stop, fading out over `fade` seconds */
+  stop(fade = 0.3) {
+    clearTimeout(this.timer);
+    this.timer = 0;
+    const out = this.out;
+    this.out = null;
+    if (!out || !sound.ctx) return;
+    try {
+      const now = sound.ctx.currentTime;
+      out.gain.cancelScheduledValues(now);
+      out.gain.setValueAtTime(out.gain.value, now);
+      out.gain.linearRampToValueAtTime(0, now + Math.max(0.01, fade));
+      setTimeout(() => out.disconnect(), (fade + 0.3) * 1000);
+    } catch (e) { out.disconnect(); }
+  },
+};
+
 /* ---------- Scattering the blocks (from kabe.html) ----------
    Each column gets its 16 blocks spread over the shaft with gaps of different sizes.
    32 candidate layouts are tried per column; the one where colored blocks are least
@@ -269,6 +371,7 @@ function start() {
     result.textContent = `「${pic.name}」に なった！`;
     result.classList.add('is-done');
     noteEl.textContent = note;
+    bgm.stop(quiet ? 0 : 0.3);
     if (quiet) return;
     sound.fanfare();
     const colors = ['#D94E3B', '#2E9E5B', '#F59E0B', '#56B4E9', '#F472B6', '#FFFFFF'];
@@ -376,6 +479,8 @@ function start() {
 
   function run() {
     last = 0;
+    if (!done) bgm.start();
+
     if (!frame) frame = requestAnimationFrame(tick);
   }
 
@@ -407,6 +512,7 @@ function start() {
   dialog.addEventListener('close', () => {
     cancelAnimationFrame(frame);
     frame = 0;
+    bgm.stop(0);
     root.classList.remove('viewing');
     btn.focus({ preventScroll: true });
   });
