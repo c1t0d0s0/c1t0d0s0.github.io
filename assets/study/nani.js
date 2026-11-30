@@ -3,13 +3,13 @@
    A 16 x 16 picture is cut into blocks, which are scattered up and down 16 tall
    columns. A wall comes down slowly from the top and pushes every block down into
    place, and the picture appears. Just to watch - there is no quiz.
-   The picture changes every day (about 100 of them, in assets/study/nani-art.js):
-   every 100 days they are shuffled into a new order (seeded, so everyone sees the same
-   picture on the same day), and a picture never comes back within 30 days.
-   ?nani=12 shows picture 12, ?date=2026-05-05 shows that day's picture.
+   There is a picture for every day of the year (366, in assets/study/nani-art.js),
+   the same every year, and as far as possible about that day (12/25 クリスマスツリー).
+   Days that move every year (節分, 春分, 母の日, 十五夜 ...) are put on that year's day.
+   On a special day a short note is shown under the name: 「12月25日は クリスマス」.
+   The pictures are loaded only when the button is pressed (they are about 125 KB).
+   ?nani=12 shows picture 12 (0 = 1/1), ?date=2026-05-05 shows that day's picture.
    ========================================================================== */
-
-import { ART, COLORS } from './nani-art.js';
 
 const GRID = 16;            // 16 x 16 blocks
 const TOTAL_ROWS = 32;      // height of the shaft the blocks are scattered in
@@ -21,69 +21,84 @@ const BOARD = '#2f5d4f';    // the blackboard green of study.html
 const BG_BLOCK = '#A9CDBF'; // blocks that are not part of the picture
 const INK = '#1c2a4a';
 
+let COLORS = {};
+
 /* ---------- Today's picture ---------- */
 
-// Small seeded random number generator (mulberry32)
-function seeded(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6D2B79F5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+const pad = (n) => String(n).padStart(2, '0');
 
-// The days are counted on without a break (no reset at New Year) and cut into rounds of
-// ART.length days. Each round is a shuffle of all the pictures, seeded by the round number;
-// the last pictures of one round are kept out of the start of the next, so a picture
-// never comes back within KEEP_APART days.
-const KEEP_APART = 30;
-const orders = new Map();
+// 十五夜 (the 15th night of the 8th month of the old calendar), worked out from the new
+// moons (Meeus) and checked against 2020-2026. 2033 is left out: the old calendar itself
+// is not settled for that year (the "2033 problem").
+const MOON = {
+  2026: '09-25', 2027: '09-15', 2028: '10-03', 2029: '09-22', 2030: '09-12',
+  2031: '10-01', 2032: '09-19', 2034: '09-27', 2035: '09-16', 2036: '10-04',
+  2037: '09-24', 2038: '09-13', 2039: '10-02', 2040: '09-21', 2041: '09-10',
+  2042: '09-28', 2043: '09-17', 2044: '10-05', 2045: '09-25',
+};
 
-function shuffled(round) {
-  const order = ART.map((_, i) => i);
-  const rnd = seeded(round * 7919 + 17);
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(rnd() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
+/** 'MM-DD' of a day that moves every year, or null when it is not known for that year */
+export function moveDay(rule, y) {
+  const equinox = (base) => (y >= 1980 && y <= 2099
+    ? Math.floor(base + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4)) : null);
+  if (rule === 'setsubun' || rule === 'risshun') {
+    if (y < 1985 || y > 2057) return null;
+    const d = (y >= 2021 && (y - 2021) % 4 === 0) ? 2 : 3;   // 節分 is 2/2 every 4 years from 2021
+    return `02-${pad(rule === 'setsubun' ? d : d + 1)}`;
   }
-  return order;
+  if (rule === 'spring') { const d = equinox(20.8431); return d && `03-${pad(d)}`; }
+  if (rule === 'autumn') { const d = equinox(23.2488); return d && `09-${pad(d)}`; }
+  if (rule === 'moon') return MOON[y] || null;
+  const m = /^(sun|mon)-(\d+)-(\d)$/.exec(rule);      // N-th Sunday / Monday of a month
+  if (!m) return null;
+  const wd = m[1] === 'sun' ? 0 : 1, month = +m[2], n = +m[3];
+  const first = new Date(y, month - 1, 1).getDay();
+  return `${pad(month)}-${pad(1 + ((wd - first + 7) % 7) + (n - 1) * 7)}`;
 }
 
-function roundOrder(round) {
-  if (orders.has(round)) return orders.get(round);
-  const order = shuffled(round);
-  const keep = Math.min(KEEP_APART, Math.floor(ART.length / 3));
-  const tail = new Set(shuffled(round - 1).slice(-keep));
-  // Swap any of those with a picture from the middle of the round (never with its end,
-  // so the end of every round is just its plain shuffle, which the next round checks)
-  let k = keep;
-  const stop = order.length - keep;
-  for (let i = 0; i < keep; i++) {
-    if (!tail.has(order[i])) continue;
-    while (k < stop && tail.has(order[k])) k++;
-    if (k < stop) { [order[i], order[k]] = [order[k], order[i]]; k++; }
+// The less important ones first: when two land on the same day, the later one wins
+const MOVE_ORDER = ['mon-9-3', 'sun-6-3', 'sun-5-2', 'spring', 'autumn', 'risshun', 'setsubun', 'moon'];
+const years = new Map();
+
+/** Where every picture is in year y: Map 'MM-DD' -> index, and which notes may be shown */
+function yearCalendar(art, y) {
+  if (years.has(y)) return years.get(y);
+  const where = art.map((p) => p.day);
+  const at = new Map(where.map((d, i) => [d, i]));
+  const target = [];
+  const movers = art.map((p, i) => i).filter((i) => art[i].move)
+    .sort((a, b) => MOVE_ORDER.indexOf(art[a].move) - MOVE_ORDER.indexOf(art[b].move));
+  for (const i of movers) {
+    const d = moveDay(art[i].move, y);
+    target[i] = d;
+    if (!d || d === where[i]) continue;
+    const j = at.get(d);                 // the picture of that day goes to this one's place
+    at.set(where[i], j); where[j] = where[i];
+    at.set(d, i); where[i] = d;
   }
-  orders.set(round, order);
-  return order;
+  // A note is true only on its own day (a picture moved away by a holiday keeps quiet)
+  const noteOk = art.map((p, i) => !!p.note && (p.move ? where[i] === target[i] : where[i] === p.day));
+  const cal = { at, noteOk };
+  years.set(y, cal);
+  return cal;
 }
 
-/** Index into ART for a date (its local calendar day) */
-export function pictureFor(date) {
-  const day = Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
-  const round = Math.floor(day / ART.length);
-  return roundOrder(round)[day - round * ART.length];
+/** The picture for a date (its local calendar day): { index, note } */
+export function pictureFor(art, date) {
+  const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+  const cal = yearCalendar(art, y);
+  const index = cal.at.get(`${pad(m)}-${pad(d)}`);
+  const note = cal.noteOk[index] ? `${m}月${d}日は ${art[index].note}` : '';
+  return { index, note };
 }
 
-function todaysPicture() {
+function todaysPicture(art) {
   const q = new URLSearchParams(location.search);
   const n = parseInt(q.get('nani'), 10);
-  if (n >= 0 && n < ART.length) return n;
+  if (n >= 0 && n < art.length) return { index: n, note: '' };
   const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q.get('date') || '');
   const date = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
-  return pictureFor(date);
+  return pictureFor(art, date);
 }
 
 /* ---------- Sound (wooden blocks knocking, and a little fanfare) ---------- */
@@ -213,6 +228,7 @@ function start() {
   const dialog = document.getElementById('nani');
   const canvas = document.getElementById('nani-canvas');
   const result = document.getElementById('nani-result');
+  const noteEl = document.getElementById('nani-note');
   const again = document.getElementById('nani-again');
   const closeBtn = document.getElementById('nani-close');
   if (!btn || !dialog || !canvas || typeof dialog.showModal !== 'function') return;
@@ -221,8 +237,19 @@ function start() {
   const root = document.documentElement;
 
   canvas.style.aspectRatio = `${GRID} / ${TOTAL_ROWS + WALL_H}`;
-  const pic = ART[todaysPicture()];
+  let pic = null, note = '', loading = null;
   let blocks = [], wallY = 0, done = false, confetti = [], frame = 0, last = 0;
+
+  // The pictures are loaded the first time the button is pressed
+  function load() {
+    loading = loading || import('./nani-art.js').then((mod) => {
+      COLORS = mod.COLORS;
+      const today = todaysPicture(mod.ART);
+      pic = mod.ART[today.index];
+      note = today.note;
+    });
+    return loading;
+  }
 
   function reset() {
     blocks = scatter(pic.grid);
@@ -231,6 +258,7 @@ function start() {
     confetti = [];
     result.textContent = 'なにが できるかな……';
     result.classList.remove('is-done');
+    noteEl.textContent = '';
     if (reduce.matches) finish(true);
   }
 
@@ -240,6 +268,7 @@ function start() {
     blocks.forEach((b) => { b.y = b.target; b.settled = true; });
     result.textContent = `「${pic.name}」に なった！`;
     result.classList.add('is-done');
+    noteEl.textContent = note;
     if (quiet) return;
     sound.fanfare();
     const colors = ['#D94E3B', '#2E9E5B', '#F59E0B', '#56B4E9', '#F472B6', '#FFFFFF'];
@@ -353,14 +382,25 @@ function start() {
   /* ----- the modal ----- */
 
   btn.hidden = false;
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', async () => {
     sound.init();                        // tapping the button lets the page play sound
     root.classList.add('viewing');       // the animals around the page stop while it is open
+    blocks = [];
+    noteEl.textContent = '';
+    result.classList.remove('is-done');
+    result.textContent = 'じゅんびちゅう……';
     dialog.showModal();
+    draw();
+    try { await load(); } catch (e) {
+      loading = null;
+      result.textContent = 'よみこめませんでした。もう一回 ためしてね';
+      return;
+    }
+    if (!dialog.open) return;
     reset();
     run();
   });
-  again.addEventListener('click', () => { sound.init(); reset(); run(); });
+  again.addEventListener('click', () => { if (!pic) return; sound.init(); reset(); run(); });
   closeBtn.addEventListener('click', () => dialog.close());
   // A tap on the dark area around the card closes it too
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });

@@ -1379,6 +1379,9 @@
     .nani-again { background: var(--paper); color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
     .zoo-dialog-close { background: var(--wood); color: var(--paper); box-shadow: 0 2px 0 var(--wood-deep); }
     .zoo-dialog-actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    /* 「12月25日は クリスマス」: only on special days; empty (and no height) on other days */
+    .nani-note { width: 0; min-width: 100%; margin: 2px 0 0; font-size: .9rem; font-weight: 700; color: var(--wood-deep); line-height: 1.5; }
+    .nani-note:empty { display: none; }
     @media (prefers-reduced-motion: reduce) { .nani-result.is-done { animation: none; } }
     /* The grade box sits in its dialog: no box of its own, a little wider than the buttons need */
     .grade-dialog .grade-box { width: min(380px, calc(100vw - 72px)); margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
@@ -2367,6 +2370,7 @@
       <h2 class="zoo-dialog-head" id="nani-title">今日は 何に なる？</h2>
       <div class="nani-frame"><canvas class="nani-canvas" id="nani-canvas" role="img" aria-label="かべが おりてきて、ばらばらの ブロックが 絵に なる ようす"></canvas></div>
       <p class="nani-result" id="nani-result" aria-live="polite"></p>
+      <p class="nani-note" id="nani-note" aria-live="polite"></p>
       <div class="zoo-dialog-actions">
         <button type="button" class="nani-again" id="nani-again">もう一回 見る</button>
         <button type="button" class="zoo-dialog-close" id="nani-close">とじる</button>
