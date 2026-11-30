@@ -1301,12 +1301,12 @@
     .exit a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .exit p { margin: 16px 0 0; opacity: .75; }
 
-    /* ---------- 「今日は 何に なる？」 (assets/study/nani.js) ---------- */
-    .nani-btn {
+    /* ---------- Sign buttons in the gate (学年 / 今日は 何に なる？) and their dialogs ---------- */
+    .sign-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; margin-top: 12px; }
+    .sign-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin: 12px auto 0;
       padding: .35em 1.1em .4em;
       border: 2px solid var(--ink);
       border-radius: 10px;
@@ -1320,12 +1320,18 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .nani-btn[hidden] { display: none; }
-    .nani-btn svg { width: 18px; height: 18px; flex: none; }
-    .nani-btn:hover { background-color: #f0d4aa; }
-    .nani-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-deep); }
-    .nani-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    .nani {
+    .sign-btn[hidden] { display: none; }
+    .sign-btn svg { width: 18px; height: 18px; flex: none; }
+    .sign-btn:hover { background-color: #f0d4aa; }
+    .sign-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-deep); }
+    .sign-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    /* Phones: keep the two sign buttons on one line */
+    @media (max-width: 480px) {
+      .sign-row { gap: 8px; }
+      .sign-btn { gap: 4px; padding: .35em .7em .4em; font-size: .82rem; }
+      .sign-btn svg { width: 15px; height: 15px; }
+    }
+    .zoo-dialog {
       width: max-content;
       max-width: calc(100vw - 24px);
       padding: 0;
@@ -1334,8 +1340,8 @@
       color: var(--ink);
       overflow: visible;
     }
-    .nani::backdrop { background: rgba(28, 42, 74, .55); }
-    .nani-card {
+    .zoo-dialog::backdrop { background: rgba(28, 42, 74, .55); }
+    .zoo-dialog-card {
       padding: 14px 18px 16px;
       border: 3px solid var(--ink);
       border-radius: 18px;
@@ -1343,7 +1349,7 @@
       box-shadow: 0 6px 0 rgba(28, 42, 74, .25);
       text-align: center;
     }
-    .nani-head { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.4; }
+    .zoo-dialog-head { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.4; }
     .nani-frame {
       display: inline-block;
       border: 8px solid var(--wood);
@@ -1358,8 +1364,8 @@
     .nani-result { width: 0; min-width: 100%; margin: 12px 0 0; min-height: 1.7em; font-size: 1.05rem; font-weight: 700; }
     .nani-result.is-done { color: #d9473f; font-size: 1.3rem; animation: nani-pop .5s ease-out; }
     @keyframes nani-pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: none; opacity: 1; } }
-    .nani-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
-    .nani-actions button {
+    .zoo-dialog-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+    .zoo-dialog-actions button {
       min-height: 44px;
       padding: .3em 1.1em;
       border: 2px solid var(--ink);
@@ -1369,9 +1375,12 @@
       cursor: pointer;
     }
     .nani-again { background: var(--paper); color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
-    .nani-close { background: var(--wood); color: var(--paper); box-shadow: 0 2px 0 var(--wood-deep); }
-    .nani-actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .zoo-dialog-close { background: var(--wood); color: var(--paper); box-shadow: 0 2px 0 var(--wood-deep); }
+    .zoo-dialog-actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { .nani-result.is-done { animation: none; } }
+    /* The grade box sits in its dialog: no box of its own, a little wider than the buttons need */
+    .grade-dialog .grade-box { width: min(380px, calc(100vw - 72px)); margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+    .grade-dialog .grade-head { font-size: 1.05rem; margin-bottom: 10px; }
 
     /* ---------- Beach at the very bottom (birds: assets/study/beach.js) ---------- */
     .beach {
@@ -1632,7 +1641,7 @@
     .viewing .animal *, .viewing .cloud, .viewing .season, .viewing .shooting-star, .viewing .shooting-star::before { animation-play-state: paused; }
     .viewing .fall { display: none; }
 
-    /* Google login row at the bottom of the grade box */
+    /* Google login row at the bottom of the grade box (in the grade dialog) */
     .auth {
       display: flex;
       align-items: center;
@@ -2017,29 +2026,18 @@
         </button>
         <ul class="news-list" id="news-list" hidden></ul>
       </div>
-      <div class="grade-box" role="group" aria-labelledby="grade-label">
-        <div class="grade-head">
-          <span id="grade-label">学年を えらぶ</span>
-          <button type="button" class="grade-clear" id="grade-clear" hidden>かいじょ</button>
-        </div>
-        <div class="grade-buttons">
-          <button type="button" class="grade-btn" data-grade="1" aria-pressed="false">1<span>年</span></button>
-          <button type="button" class="grade-btn" data-grade="2" aria-pressed="false">2<span>年</span></button>
-          <button type="button" class="grade-btn" data-grade="3" aria-pressed="false">3<span>年</span></button>
-          <button type="button" class="grade-btn" data-grade="4" aria-pressed="false">4<span>年</span></button>
-          <button type="button" class="grade-btn" data-grade="5" aria-pressed="false">5<span>年</span></button>
-          <button type="button" class="grade-btn" data-grade="6" aria-pressed="false">6<span>年</span></button>
-        </div>
-        <div class="auth" id="auth" hidden>
-          <span class="auth-state" id="auth-state"></span>
-          <button type="button" class="auth-btn" id="auth-btn">Googleで ログイン</button>
-        </div>
+      <div class="sign-row">
+        <!-- 学年: the button shows the grade; the buttons to choose it are in the dialog #grade-dialog -->
+        <button type="button" class="sign-btn" id="grade-open" aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h12v10H4z" fill="#D94E3B" stroke="#1c2a4a" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="#1c2a4a" stroke-width="1.6"/><path d="M4 10h12" stroke="#1c2a4a" stroke-width="1.6"/><rect x="8.5" y="9" width="3" height="3" rx=".6" fill="#FBD34D" stroke="#1c2a4a" stroke-width="1.2"/></svg>
+          <span id="grade-open-label">学年を えらぶ</span>
+        </button>
+        <!-- 「今日は 何に なる？」: opens the dialog #nani (assets/study/nani.js shows it once it is ready) -->
+        <button type="button" class="sign-btn" id="nani-btn" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="2" fill="#D94E3B"/><rect x="11" y="1" width="8" height="8" rx="2" fill="#56B4E9"/><rect x="1" y="11" width="8" height="8" rx="2" fill="#FBD34D"/><rect x="11" y="11" width="8" height="8" rx="2" fill="#2E9E5B"/></svg>
+          今日は 何に なる？
+        </button>
       </div>
-      <!-- 「今日は 何に なる？」: opens the dialog below (assets/study/nani.js shows it once it is ready) -->
-      <button type="button" class="nani-btn" id="nani-btn" aria-haspopup="dialog" hidden>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="2" fill="#D94E3B"/><rect x="11" y="1" width="8" height="8" rx="2" fill="#56B4E9"/><rect x="1" y="11" width="8" height="8" rx="2" fill="#FBD34D"/><rect x="11" y="11" width="8" height="8" rx="2" fill="#2E9E5B"/></svg>
-        今日は 何に なる？
-      </button>
     </div>
 
     <div class="yard" aria-hidden="true">
@@ -2334,15 +2332,42 @@
 
   <div class="fall" id="fall" aria-hidden="true"></div>
 
+  <!-- 学年を えらぶ: opened by #grade-open in the gate (the script near the end of the page) -->
+  <dialog class="zoo-dialog grade-dialog" id="grade-dialog" aria-labelledby="grade-label">
+    <div class="zoo-dialog-card">
+          <div class="grade-box" role="group" aria-labelledby="grade-label">
+            <div class="grade-head">
+              <span id="grade-label">学年を えらぶ</span>
+              <button type="button" class="grade-clear" id="grade-clear" hidden>かいじょ</button>
+            </div>
+            <div class="grade-buttons">
+              <button type="button" class="grade-btn" data-grade="1" aria-pressed="false">1<span>年</span></button>
+              <button type="button" class="grade-btn" data-grade="2" aria-pressed="false">2<span>年</span></button>
+              <button type="button" class="grade-btn" data-grade="3" aria-pressed="false">3<span>年</span></button>
+              <button type="button" class="grade-btn" data-grade="4" aria-pressed="false">4<span>年</span></button>
+              <button type="button" class="grade-btn" data-grade="5" aria-pressed="false">5<span>年</span></button>
+              <button type="button" class="grade-btn" data-grade="6" aria-pressed="false">6<span>年</span></button>
+            </div>
+            <div class="auth" id="auth" hidden>
+              <span class="auth-state" id="auth-state"></span>
+              <button type="button" class="auth-btn" id="auth-btn">Googleで ログイン</button>
+            </div>
+          </div>
+      <div class="zoo-dialog-actions">
+        <button type="button" class="zoo-dialog-close" id="grade-close">とじる</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- 「今日は 何に なる？」: a wall comes down and pushes the scattered blocks into today's picture -->
-  <dialog class="nani" id="nani" aria-labelledby="nani-title">
-    <div class="nani-card">
-      <h2 class="nani-head" id="nani-title">今日は 何に なる？</h2>
+  <dialog class="zoo-dialog nani" id="nani" aria-labelledby="nani-title">
+    <div class="zoo-dialog-card">
+      <h2 class="zoo-dialog-head" id="nani-title">今日は 何に なる？</h2>
       <div class="nani-frame"><canvas class="nani-canvas" id="nani-canvas" role="img" aria-label="かべが おりてきて、ばらばらの ブロックが 絵に なる ようす"></canvas></div>
       <p class="nani-result" id="nani-result" aria-live="polite"></p>
-      <div class="nani-actions">
+      <div class="zoo-dialog-actions">
         <button type="button" class="nani-again" id="nani-again">もう一回 見る</button>
-        <button type="button" class="nani-close" id="nani-close">とじる</button>
+        <button type="button" class="zoo-dialog-close" id="nani-close">とじる</button>
       </div>
     </div>
   </dialog>
@@ -2585,6 +2610,9 @@
       var gradeButtons = document.querySelectorAll('.grade-btn');
       var gradeLabel = document.getElementById('grade-label');
       var gradeClear = document.getElementById('grade-clear');
+      var gradeOpen = document.getElementById('grade-open');
+      var gradeOpenLabel = document.getElementById('grade-open-label');
+      var gradeDialog = document.getElementById('grade-dialog');
       var appLinks = document.querySelectorAll('.links a');
 
       function getCurrentSchoolYear() {
@@ -2652,9 +2680,13 @@
           var enrollmentYear = getCurrentSchoolYear() - (grade - 1);
           gradeLabel.textContent = 'いまの 学年：' + grade + '年生（' + enrollmentYear + '年度入学）';
           gradeClear.hidden = false;
+          gradeOpenLabel.textContent = grade + '年生';
+          gradeOpen.setAttribute('aria-label', '学年：' + grade + '年生（かえる）');
         } else {
           gradeLabel.textContent = '学年を えらぶ';
           gradeClear.hidden = true;
+          gradeOpenLabel.textContent = '学年を えらぶ';
+          gradeOpen.removeAttribute('aria-label');
         }
       }
 
@@ -2678,9 +2710,22 @@
             setGrade(null);
           } else {
             setGrade(clickedGrade);
+            // Chosen: let the pressed button show for a moment, then close
+            setTimeout(function () { if (gradeDialog.open) gradeDialog.close(); }, 350);
           }
         });
       });
+
+      // The grade buttons live in a dialog opened from the gate, so they don't push the boards down
+      var root = document.documentElement;
+      gradeOpen.addEventListener('click', function () {
+        if (typeof gradeDialog.showModal !== 'function') return;
+        root.classList.add('viewing');      // the animals stand still while it is open
+        gradeDialog.showModal();
+      });
+      document.getElementById('grade-close').addEventListener('click', function () { gradeDialog.close(); });
+      gradeDialog.addEventListener('click', function (e) { if (e.target === gradeDialog) gradeDialog.close(); });
+      gradeDialog.addEventListener('close', function () { root.classList.remove('viewing'); });
 
       gradeClear.addEventListener('click', function () {
         setGrade(null);
