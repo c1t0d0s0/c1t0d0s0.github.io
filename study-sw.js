@@ -16,6 +16,8 @@ const ASSETS = [
   'assets/study/super.js',
   'assets/study/critters.js',
   'assets/study/beach.js',
+  'assets/study/nani.js',
+  'assets/study/nani-art.js',
   'assets/study/favicon.svg',
   'assets/study/icon-192.png',
   'study.webmanifest',

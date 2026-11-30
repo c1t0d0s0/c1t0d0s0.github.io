@@ -77,6 +77,7 @@ GitHub Pages でビルドなしにそのまま公開しています（https://c1
 | `super` | `?super=all`、`?super=lynx,math`、`?super=none` | スーパーの姿を確認。動物名と教科名のどちらでも指定できる |
 | `lions` | `?lions=walk`（`run` / `sit` / `sleep` / `idle`） | ライオン全員のポーズを固定 |
 | `animal` | `?animal=mouse,crow`（`mouse` / `bird` / `falcon` / `crow` / `owl` / `duck` / `all`） | ネズミ・小鳥・ハヤブサ・カラス・フクロウ・カルガモを時刻に関係なくすぐ出す（`duck` は5・6月なら必ず子ガモを連れてくる。`falcon,mouse` を一緒に指定すると、ハヤブサはネズミの上に来たとき必ず狩りに行く） |
+| `nani` / `date` | `?nani=12`、`?date=2026-05-05` | 「今日は 何に なる？」で その番号の絵 / その日の絵を 出す |
 | `lionspeed` | `?lionspeed=10` | ライオンの動きを速くする |
 | `emulator` | `?emulator=1` | localhost のとき、Firebase エミュレーターに接続 |
 
@@ -94,6 +95,7 @@ GitHub Pages でビルドなしにそのまま公開しています（https://c1
 | `assets/study/news.txt` | おしらせ板の文言 |
 | `assets/study/critters.js` | 空の小鳥・ハヤブサ（ネズミを狙って失敗することがある）・カラスと、夜に黒板に止まるフクロウ |
 | `assets/study/beach.js` | ページの一番下の海岸。昼間ときどき泳いでくるカルガモ（5・6月は親子）と、10〜5月にいるユリカモメの群れ（5月は頭が黒い） |
+| `assets/study/nani.js` / `nani-art.js` | 看板の「今日は 何に なる？」。かべが おりてきて、ばらばらの ブロックが その日の 絵（約100種類、日替わり）に なる |
 | `study.webmanifest`、`study-sw.js` | PWA（スコープは `/study.html`） |
 
 ## PWA

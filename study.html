@@ -1301,6 +1301,78 @@
     .exit a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .exit p { margin: 16px 0 0; opacity: .75; }
 
+    /* ---------- 「今日は 何に なる？」 (assets/study/nani.js) ---------- */
+    .nani-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 12px auto 0;
+      padding: .35em 1.1em .4em;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background:
+        repeating-linear-gradient(90deg, rgba(140, 90, 51, .12) 0 2px, transparent 2px 34px),
+        #e8c79a;
+      box-shadow: 0 3px 0 var(--wood-deep);
+      color: var(--ink);
+      font: inherit;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nani-btn[hidden] { display: none; }
+    .nani-btn svg { width: 18px; height: 18px; flex: none; }
+    .nani-btn:hover { background-color: #f0d4aa; }
+    .nani-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-deep); }
+    .nani-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .nani {
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      overflow: visible;
+    }
+    .nani::backdrop { background: rgba(28, 42, 74, .55); }
+    .nani-card {
+      padding: 14px 18px 16px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 6px 0 rgba(28, 42, 74, .25);
+      text-align: center;
+    }
+    .nani-head { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.4; }
+    .nani-frame {
+      display: inline-block;
+      border: 8px solid var(--wood);
+      border-bottom-width: 12px;
+      border-radius: 10px;
+      background: var(--board);
+      box-shadow: 0 0 0 2px var(--ink);
+      line-height: 0;
+    }
+    .nani-canvas { display: block; width: auto; height: min(60vh, 520px); }
+    /* (width 0 + min-width 100%: the name never makes the card wider than the machine) */
+    .nani-result { width: 0; min-width: 100%; margin: 12px 0 0; min-height: 1.7em; font-size: 1.05rem; font-weight: 700; }
+    .nani-result.is-done { color: #d9473f; font-size: 1.3rem; animation: nani-pop .5s ease-out; }
+    @keyframes nani-pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: none; opacity: 1; } }
+    .nani-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+    .nani-actions button {
+      min-height: 44px;
+      padding: .3em 1.1em;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nani-again { background: var(--paper); color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
+    .nani-close { background: var(--wood); color: var(--paper); box-shadow: 0 2px 0 var(--wood-deep); }
+    .nani-actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .nani-result.is-done { animation: none; } }
+
     /* ---------- Beach at the very bottom (birds: assets/study/beach.js) ---------- */
     .beach {
       --sea: color-mix(in srgb, #5ab3dc, #2c4580 calc(var(--night, 0) * 70%));
@@ -1963,6 +2035,11 @@
           <button type="button" class="auth-btn" id="auth-btn">Googleで ログイン</button>
         </div>
       </div>
+      <!-- 「今日は 何に なる？」: opens the dialog below (assets/study/nani.js shows it once it is ready) -->
+      <button type="button" class="nani-btn" id="nani-btn" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="2" fill="#D94E3B"/><rect x="11" y="1" width="8" height="8" rx="2" fill="#56B4E9"/><rect x="1" y="11" width="8" height="8" rx="2" fill="#FBD34D"/><rect x="11" y="11" width="8" height="8" rx="2" fill="#2E9E5B"/></svg>
+        今日は 何に なる？
+      </button>
     </div>
 
     <div class="yard" aria-hidden="true">
@@ -2256,6 +2333,19 @@
   </div>
 
   <div class="fall" id="fall" aria-hidden="true"></div>
+
+  <!-- 「今日は 何に なる？」: a wall comes down and pushes the scattered blocks into today's picture -->
+  <dialog class="nani" id="nani" aria-labelledby="nani-title">
+    <div class="nani-card">
+      <h2 class="nani-head" id="nani-title">今日は 何に なる？</h2>
+      <div class="nani-frame"><canvas class="nani-canvas" id="nani-canvas" role="img" aria-label="かべが おりてきて、ばらばらの ブロックが 絵に なる ようす"></canvas></div>
+      <p class="nani-result" id="nani-result" aria-live="polite"></p>
+      <div class="nani-actions">
+        <button type="button" class="nani-again" id="nani-again">もう一回 見る</button>
+        <button type="button" class="nani-close" id="nani-close">とじる</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- App viewer (filled in by the script at the bottom when a link on a blackboard is clicked) -->
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
@@ -2792,6 +2882,7 @@
   <script type="module" src="assets/study/super.js"></script>
   <script type="module" src="assets/study/critters.js"></script>
   <script type="module" src="assets/study/beach.js"></script>
+  <script type="module" src="assets/study/nani.js"></script>
   <script>
     // Service worker for the installed app (lives at the site root, but only controls study.html)
     if ('serviceWorker' in navigator) {
