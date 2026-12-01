@@ -90,18 +90,121 @@ function noise(t0, dur, filt, peak = 0.05, attack = 0.03) {
   s.stop(t0 + dur + 0.05);
 }
 
+// Soft clipping: makes the voice gravelly
+let gravel = null;
+function gravelCurve() {
+  if (!gravel) {
+    gravel = new Float32Array(1024);
+    for (let i = 0; i < gravel.length; i++) { const x = (i / 511.5 - 1) * 3; gravel[i] = Math.tanh(x); }
+  }
+  return gravel;
+}
+
+/**
+ * A rough animal voice. pitch: [[seconds, Hz], ...]
+ * A buzzy wave (and one an octave lower), shaken quickly and unevenly so it sounds hoarse,
+ * with some breath, soft-clipped for grit, then sent through the "throat": resonances whose
+ * frequencies move along their own [[seconds, Hz], ...] paths (the shape of the mouth).
+ * opt: peak, formants [{ path, q, level }], sub (octave below), shake [[rate Hz, depth]],
+ *      breath, body (lowpass Hz for the felt low sound, 0 = none), envelope 'swell' | 'snap', attack
+ */
+function voiced(t0, dur, pitch, opt) {
+  const peak = opt.peak, attack = opt.attack, end = t0 + dur;
+  const along = (param, path, k = 1) => {
+    param.setValueAtTime(path[0][1] * k, t0);
+    path.slice(1).forEach(([s, f]) => param.exponentialRampToValueAtTime(f * k, t0 + Math.min(s, dur)));
+  };
+  const voice = ctx.createGain();
+  const saw = ctx.createOscillator(); saw.type = 'sawtooth'; along(saw.frequency, pitch);
+  const sub = ctx.createOscillator(); sub.type = 'sawtooth'; along(sub.frequency, pitch, 0.5);
+  const subGain = ctx.createGain(); subGain.gain.value = opt.sub;
+  saw.connect(voice); sub.connect(subGain).connect(voice);
+  opt.shake.forEach(([rate, depth]) => {
+    const lfo = ctx.createOscillator(), g = ctx.createGain();
+    lfo.frequency.value = rate; g.gain.value = pitch[0][1] * depth * 2;
+    lfo.connect(g); g.connect(saw.frequency); g.connect(sub.frequency);
+    lfo.start(t0); lfo.stop(end + 0.05);
+  });
+  const br = ctx.createBufferSource(); br.buffer = noiseBuf;
+  const brGain = ctx.createGain(); brGain.gain.value = opt.breath;
+  br.connect(brGain).connect(voice);
+  const shaper = ctx.createWaveShaper(); shaper.curve = gravelCurve();
+  const pre = ctx.createGain(); pre.gain.value = 1.6;
+  voice.connect(pre).connect(shaper);
+  const amp = ctx.createGain();
+  amp.gain.setValueAtTime(0.0001, t0);
+  if (opt.envelope === 'snap') {
+    // Bursts out at once, holds, and is cut off short (「グワッ」)
+    amp.gain.exponentialRampToValueAtTime(peak, t0 + attack);
+    amp.gain.setValueAtTime(peak, t0 + dur * 0.5);
+    amp.gain.exponentialRampToValueAtTime(peak * 0.25, t0 + dur * 0.88);
+  } else {
+    // Swells up to its loudest about a third of the way in, then slowly dies away
+    amp.gain.exponentialRampToValueAtTime(peak * 0.45, t0 + attack);
+    amp.gain.linearRampToValueAtTime(peak, t0 + Math.max(attack + 0.02, dur * 0.32));
+    amp.gain.exponentialRampToValueAtTime(peak * 0.3, t0 + dur * 0.82);
+  }
+  amp.gain.exponentialRampToValueAtTime(0.0001, end);
+  opt.formants.forEach(({ path, q, level }) => {
+    const f = filter('bandpass', path[0][1], q);
+    along(f.frequency, path);
+    const g = ctx.createGain(); g.gain.value = level * 2.2;
+    shaper.connect(f).connect(g).connect(amp);
+  });
+  if (opt.body) {
+    const body = filter('lowpass', opt.body, 0.7), bodyGain = ctx.createGain(); bodyGain.gain.value = 0.6;
+    shaper.connect(body).connect(bodyGain).connect(amp);
+  }
+  amp.connect(out);
+  [saw, sub].forEach((o) => { o.start(t0); o.stop(end + 0.05); });
+  br.start(t0, Math.random() * 0.3); br.stop(end + 0.05);
+}
+
+/**
+ * A big cat's roar: low, hoarse, the mouth closing from 「ア」 to 「ウ」.
+ * opt: peak, formant (higher = smaller cat), attack
+ */
+function roar(t0, dur, pitch, opt = {}) {
+  const fm = opt.formant || 1;
+  const throat = (open, closed, q, level) => ({ path: [[0, open * fm], [dur * 0.3, open * fm], [dur, closed * fm]], q, level });
+  voiced(t0, dur, pitch, {
+    peak: opt.peak || 0.2, attack: opt.attack || 0.12, envelope: 'swell',
+    sub: 0.7, shake: [[33, 0.09], [47, 0.06]], breath: 0.55, body: 220 * fm,
+    formants: [throat(620, 280, 5, 1), throat(1150, 620, 6, 0.55), throat(2500, 2000, 7, 0.2)],
+  });
+}
+
+/**
+ * One duck's 「グワッ」: nasal and raspy, the bill opening fast (「グ」→「ワ」) and the sound
+ * stopping short. f: its pitch (Hz)
+ */
+function quack(t0, dur, f, peak) {
+  const open = 0.035;
+  voiced(t0, dur, [[0, f * 0.92], [open, f * 1.05], [dur, f * 0.82]], {
+    peak, attack: 0.012, envelope: 'snap',
+    sub: 0.3, shake: [[41, 0.035], [67, 0.025]], breath: 0.3, body: 0,
+    formants: [
+      { path: [[0, 480], [open, 900], [dur, 760]], q: 3.5, level: 1 },
+      { path: [[0, 1050], [open, 1550], [dur, 1350]], q: 5, level: 0.8 },
+      { path: [[0, 2400], [dur, 2250]], q: 6, level: 0.35 },
+    ],
+  });
+}
+
 /* ---------- The calls ---------- */
 
 const CALLS = {
   // Low, rumbling and falling; a breath of noise underneath
   lion(t) {
-    tone(t, 1.0, [150, 175, 85], { type: 'sawtooth', peak: 0.16, attack: 0.08, filt: filter('lowpass', 650, 2), trem: [24, 0.35] });
-    tone(t, 1.0, [75, 88, 44], { type: 'sawtooth', peak: 0.1, attack: 0.08, filt: filter('lowpass', 300) });
-    noise(t, 0.9, filter('bandpass', 380, 0.8), 0.06, 0.1);
+    // A long roar: swells up, the pitch rises a little then sinks, the vowel goes 「ア」→「オ」→「ウ」
+    roar(t, 1.7, [[0, 95], [0.28, 175], [0.75, 135], [1.7, 62]], { peak: 0.24, formant: 1 });
+    // ... and the grunts that follow it
+    roar(t + 1.95, 0.32, [[0, 120], [0.32, 70]], { peak: 0.17, formant: 0.8, attack: 0.04 });
+    roar(t + 2.4, 0.28, [[0, 110], [0.28, 65]], { peak: 0.13, formant: 0.8, attack: 0.04 });
   },
   lioness(t) {
-    tone(t, 0.65, [210, 240, 120], { type: 'sawtooth', peak: 0.14, attack: 0.05, filt: filter('lowpass', 850, 2), trem: [26, 0.3] });
-    noise(t, 0.55, filter('bandpass', 500, 0.8), 0.045, 0.06);
+    roar(t, 1.0, [[0, 130], [0.2, 230], [0.55, 180], [1.0, 95]], { peak: 0.2, formant: 1.25 });
+    roar(t + 1.2, 0.26, [[0, 160], [0.26, 95]], { peak: 0.12, formant: 1.1, attack: 0.04 });
   },
   // A kitten-like mew: rises, then falls
   cub(t) {
@@ -134,10 +237,11 @@ const CALLS = {
     tone(t, 0.32, [390, 370], { peak: 0.14, attack: 0.08 });
     tone(t + 0.48, 0.6, [380, 395, 340], { peak: 0.14, attack: 0.1 });
   },
-  // A raspy "gwa!"
+  // 「グワッ、グワッグワッ」: three quacks, each a little lower and quieter
   duck(t) {
-    tone(t, 0.2, [420, 380, 300], { type: 'square', peak: 0.08, attack: 0.01, filt: filter('bandpass', 950, 3) });
-    tone(t + 0.26, 0.17, [400, 290], { type: 'square', peak: 0.07, attack: 0.01, filt: filter('bandpass', 900, 3) });
+    quack(t, 0.22, 340, 0.17);
+    quack(t + 0.34, 0.18, 320, 0.15);
+    quack(t + 0.56, 0.17, 295, 0.12);
   },
   // "piyo piyo"
   duckling(t) {
@@ -151,11 +255,13 @@ const CALLS = {
 };
 
 const lastPlayed = new Map();
+// Long calls are not started again until they are (nearly) over; others wait 0.4 s
+const REST = { lion: 2600, lioness: 1400, duck: 750 };
 
-/** Play an animal's call (ignored if the same animal called less than 0.4 s ago) */
+/** Play an animal's call (ignored if the same animal is still calling) */
 export function play(name) {
   const now = performance.now();
-  if (now - (lastPlayed.get(name) || 0) < 400) return false;
+  if (lastPlayed.has(name) && now - lastPlayed.get(name) < (REST[name] || 400)) return false;
   lastPlayed.set(name, now);
   if (Array.isArray(window.__voiceLog)) window.__voiceLog.push(name);   // for tests
   if (!CALLS[name] || !audio()) return true;
