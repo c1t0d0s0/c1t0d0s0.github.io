@@ -84,16 +84,17 @@ const SANTA_HAT = `<g transform="rotate(8 60 34)">
     <path d="M24 38C24 30 96 30 96 38C96 46 24 46 24 38Z" fill="#ffffff" ${STROKE}/>
   </g>`;
 
-// Santa coat details on the body: white fur hem and a black belt with a gold buckle
+// Santa coat details on the body: white fur hem and a black belt with a gold buckle.
+// The lion stands on four legs, so the belt goes round its waist (from the back down to the belly), not along it.
 const BODY_PATH = 'M60 66C70 59 98 58 112 60C126 62 134 72 134 84C134 96 124 102 110 102H66C52 102 44 94 44 83C44 75 50 70 60 66Z';
 const SANTA_BELT = `<clipPath id="ln-clip-santa"><path d="${BODY_PATH}"/></clipPath>
     <g clip-path="url(#ln-clip-santa)">
       <rect x="40" y="94" width="100" height="10" fill="#ffffff"/>
       <path d="M40 94H140" stroke="${INK}" stroke-width="2"/>
-      <rect x="40" y="76" width="100" height="9" fill="#2b2b36"/>
+      <path d="M80 52L90 52L86 106L76 106Z" fill="#2b2b36"/>
     </g>
-    <rect x="96" y="74.5" width="12" height="12" rx="2" fill="#f2c14e" ${STROKE} stroke-width="2"/>
-    <rect x="99.5" y="78" width="5" height="5" fill="#2b2b36"/>
+    <rect x="76.5" y="74" width="13" height="13" rx="2" fill="#f2c14e" ${STROKE} stroke-width="2"/>
+    <rect x="80" y="77.5" width="6" height="6" fill="#2b2b36"/>
     <path d="${BODY_PATH}" fill="none" ${STROKE}/>`;
 
 /** Costumes change colours and add pieces. 'santa': red coat, belt, boots, white-mane beard, hat */
