@@ -43,34 +43,34 @@ export const COLORS = {
 const RAW = [
   /* ---------- 1がつ ---------- */
   { day: '01-01', name: 'かがみもち', note: 'おしょうがつ', grid: [
-    '........', '........', '.......G', '.....OOO', '....OOOO', '...WWWWW', '..WWWWWW', '..WWWWWW',
-    '.WWWWWWW', 'WWWWWWWW', 'WWWWWWWW', '.WWWWWWW', 'RRRRRRRR', '.NNNNNNN', '.N....N.', '........'] },
+    '......KK', '.....KGG', '....KOOO', '....KOOO', '...KKKKK', '..KWWWWW', '.KWWWWWW', '.KWWaaaa',
+    'KKWWWWWW', 'KWWWWWWW', 'KWWWWWWa', 'KKKKKKKK', 'KRRRRRRR', '.KNNNNNN', '.KNKKKNN', '.KK...KK'] },
   { day: '01-02', name: 'かどまつ', grid: [
     '......DeeD......', '......DGgD......', '......DGgD......', '...DeeDGgDeeD...',
     '...DGgDGgDGgD...', '...DGgDDDDGgD...', '...DGgDGgDGgD...', '...DDDDGgDDDD...',
     '.D.DGgDGgDGgD.D.', 'DGDDGgDGgDGgDDGD', '.DNNNNNNNNNNNND.', '..nnnnnnnnnnnn..',
     '..NNNNNNNNNNNN..', '..nnnnnnnnnnnn..', '..nnnnnnnnnnnn..', '..NNNNNNNNNNNN..'] },
   { day: '01-03', name: 'たこあげ', grid: [
-    '................', '...KKKKKKKKKK...', '...KWWWWWWWWK...', '...KWWRRRRWWK...',
-    '...KWRRRRRRWK...', '...KWRRRRRRWK...', '...KWRRRRRRWK...', '...KWWRRRRWWK...',
-    '...KWWWWWWWWK...', '...KKKKKKKKKK...', '.......B........', '........B.......',
-    '.........B......', '........B.......', '.......B........', '........B.......'] },
+    '.......KK.......', '......KRRK......', '.....KRRRRK.....', '....KRRKKRRK....',
+    '...KRRKWWKRRK...', '..KyyKWWWWKyyK..', '.KyyyKWWWWKyyyK.', 'KyyyyKKKKKKyyyyK',
+    '.KBBBKKWWKKBBBK.', '..KBBBKWWKBBBK..', '...KBBBKKBBBK...', '....KBBKKBBK....',
+    '.....KK.K.KK....', '....K...K..K....', '...K.....K..K...', '.........K......'] },
   { day: '01-04', name: 'こま', grid: [
     '.......N', '.......N', '.......k', '....KKKK', '..KKRRRR', '.KRRRRRR', 'Kyyyyyyy', 'KBBBBBBB',
     '.KBBBBBB', '..KGGGGG', '...KGGGG', '....KKnn', '......Kn', '.......K', '.......A', '........'] },
   { day: '01-05', name: 'はごいた', grid: [
-    '..KKKKKK........', '.KnnnnnnK..RyG..', '.KnPPnnnK...KK..', '.KPPPPnnK...KK..',
-    '.KnPPnGnK.......', '.KnnnGGnK.......', '.KnnnnnnK.......', '.KnnRRnnK.......',
-    '.KnRyyRnK.......', '.KnnRRnnK.......', '.KnnnnnnK.......', '..KnnnnK........',
+    '..KKKKKK........', '.KnnnnnnK..KWK..', '.KnKPPKnK.KWWWK.', '.KPPPPPPK..KKK..',
+    '.KnKPPKPK...K...', '.KnnKKGGK.......', '.KnnGGnnK.......', '.KnKRRKnK.......',
+    '.KRyWWyRK.......', '.KnKRRKnK.......', '.KnnnnnnK.......', '..KnnnnK........',
     '...KnnK.........', '...KnnK.........', '...KnnK.........', '...KKKK.........'] },
   { day: '01-06', name: 'だるま', grid: [
     '......rr', '....rrRR', '...rRRRR', '..rRRWWW', '..rRWKKW', '.rRWWWWW', '.rRWKKWW', '.rRWKKWW',
     '.rRWWWWW', '.rRRWNNW', '.rRRRRWW', 'rRRRRRRR', 'rRRRyyyy', '.rRRRRRR', '..rrRRRR', '....rrrr'] },
   { day: '01-07', name: 'ななくさがゆ', note: 'ななくさ', grid: [
-    '.....a...a......', '......a...a.....', '.....a...a......', '................',
-    '.....WWWWWW.....', '...WWGWWWgWWW...', '..WgWWWWGWWWgW..', '.KKKKKKKKKKKKKK.',
-    '.KNNNNNNNNNNNNK.', '.KNNNNNNNNNNNNK.', '..KNNNNNNNNNNK..', '..KnNNNNNNNNnK..',
-    '...KnNNNNNNnK...', '....KKKKKKKK....', '.....KNNNNK.....', '.....KKKKKK.....'] },
+    '................', '................', '....KKKKKKKK....', '..KKWWWWWWWWKK..',
+    '.KWWGGWWWWWgWWK.', '.KWGgWWWGWWGGWK.', '.KWWWWWWWWWWWWK.', '.KKKKKKKKKKKKKK.',
+    '.KNNNNNNNNNNNNK.', '.KNNnNNNNNNnNNK.', '..KNNNNNNNNNNK..', '..KnnNNNNNNnnK..',
+    '...KNNNNNNNNK...', '....KKKKKKKK....', '.....KNNNNK.....', '.....KKKKKK.....'] },
   { day: '01-08', name: 'けんだま', grid: [
     '.....KKKKK......', '....KRRRRRK.....', '...KRRWRRRRK....', '...KRRRRRRRK....',
     '...KRRRRRRRK....', '....KRRRRRK.....', '.....KKKKK......', '......KnK.......',
@@ -85,9 +85,9 @@ const RAW = [
     '...KKKK.', '..KRRRRK', '..KRRRRK', '.KKRRRRK', 'KRKRRRRK', 'KRKRRRRK', 'KRRRRRRK', '.KRRRRRK',
     '.KRRRRRK', '.KRWRWRK', '.KRRRRRK', '.KKKKKKK', '.KWWWWWK', '.KaWaWaK', '.KWWWWWK', '.KKKKKKK'] },
   { day: '01-11', name: 'おしるこ', note: 'かがみびらき', grid: [
-    '.....a...a......', '......a...a.....', '.....a...a......', '................',
-    '....WWWW.WWWW...', '.KrWWWWnrWnWWrK.', '.KrrrrrrrrrrrrK.', '.KKKKKKKKKKKKKK.',
-    '.KkkkkkkkkkkkkK.', '..KkkRkkkkRkkK..', '..KkkkkkkkkkkK..', '...KkkkkkkkkK...',
+    '................', '................', '...KKKK.KKKK....', '..KWWWWKWWWWK...',
+    '.KrWWnnKrnnWWrK.', '.KrrrrrrrrrrrrK.', '.KrrrrrrrrrrrrK.', '.KKKKKKKKKKKKKK.',
+    '.KkkkkkkkkkkkkK.', '..KkkRRkkRRkkK..', '..KkkkkkkkkkkK..', '...KkkkkkkkkK...',
     '....KKKKKKKK....', '.....KkkkkK.....', '.....KKKKKK.....', '................'] },
   { day: '01-12', name: 'ストーブ', grid: [
     '.....KKK', '.....K..', '...KKKKK', '..KAaaaa', '..KAKKKK', '..KAKOOO', '..KAKOyy', '..KAKOyR',
@@ -98,29 +98,27 @@ const RAW = [
     '.KRWRRRRRRRRK.KK', '.KRWRRRRRRRRRKRK', 'KRRRRRRRRRRRRRK.', 'KRRRRRRRRRRRRK..',
     'KRRRRRRRRRRRRK..', '.KKKKKKKKKKKKK..', '................', '................'] },
   { day: '01-14', name: 'そり', grid: [
-    '................', '................', '................', '................',
-    '..............R.', '.............R..', '.nnnnnnnnnnnnR..', '.NNNNNNNNNNNNR..',
-    '..R...R...R..R..', '..R...R...R...R.', '..R...R...R...R.', 'RRRRRRRRRRRRRRR.',
-    '................', '................', '................', '................'] },
+    '................', '................', '................', '.............KK.',
+    '............KRRK', '.KKKKKKKKKKKKRRK', '.KnnnnnnnnnnKRRK', '.KNNNNNNNNNNKRRK',
+    '.KKKKKKKKKKKKRK.', '..KRK...KRK.KRK.', '..KRK...KRKKRRK.', 'KKRRRRRRRRRRRK..',
+    'KRRRRRRRRRRRKK..', '.KKKKKKKKKKK....', '................', '................'] },
   { day: '01-15', name: 'イチゴ', note: 'いちごの日', grid: [
-    '........', '....G.GG', '...GGGGG', '..RRRGGG', '.RRRRRRR', '.RyRRRyR', 'RRRRRRRR', 'RRyRRRRy',
-    '.RRRRyRR', '.RyRRRRR', '..RRRyRR', '..RRRRRR', '...RyRRR', '....RRRR', '......RR', '........'] },
+    '.....KKK', '...KKGKG', '..KGGGGG', '.KRRKKGG', '.KRRRRKK', 'KRWRRRyR', 'KRRRRRRR', 'KRyRRRRy',
+    'KRRRRyRR', '.KRyRRRR', '.KRRRRRR', '..KRRyRR', '..KRRRRR', '...KRyRR', '....KKRR', '......KK'] },
   { day: '01-16', name: 'こたつ', grid: [
     '................', '................', '.....KKK.KKK....', '....KOOOKOOOK...',
     '....KOOOKOOOK...', '..KKKKKKKKKKKK..', '.KNNNNNNNNNNNNK.', '.KKKKKKKKKKKKKK.',
     '.KRRRRRRRRRRRRK.', '.KRyRRRyRRRyRRK.', 'KRRRRRRRRRRRRRRK', 'KRRyRRRyRRRyRRRK',
     'KRRRRRRRRRRRRRRK', 'KRyRRRyRRRyRRRyK', '.KKKKKKKKKKKKKK.', '................'] },
   { day: '01-17', name: 'ゆきのけっしょう', grid: [
-    '.....W.L.W......', '......WWW.......', '..L....W....L...', '...W..WWW..W....',
-    '....W..W..W.....', 'W....W.W.W....W.', '.W.W..WLW..W.W..', 'LWWWWWLLLWWWWWL.',
-    '.W.W..WLW..W.W..', 'W....W.W.W....W.', '....W..W..W.....', '...W..WWW..W....',
-    '..L....W....L...', '......WWW.......', '.....W.L.W......', '................'] },
+    '......BW', '.....BWB', '.BB..BWB', 'BWBB.BWB', '.BWWBBWB', '..BWWBWL', 'BB.BWWWL', 'BWWBWLWW',
+    'BWWBWLWW', 'BB.BWWWL', '..BWWBWL', '.BWWBBWB', 'BWBB.BWB', '.BB..BWB', '.....BWB', '......BW'] },
   { day: '01-18', name: 'ゆきだるま', grid: [
-    '.....BBB', '.....BBB', '...BBBBB', '.....WWW', '....WWWW', '....WKWW', '....WWWO', '.....WWW',
-    '....RRRR', '..WWWWWW', '.WWWWWWW', '.WWWWWWK', '.WWWWWWW', '.WWWWWWK', '..WWWWWW', '....WWWW'] },
+    '....KKKK', '....KBBB', '..KKKBBB', '..KKKKKK', '...KWWWW', '..KWWKWW', '..KWWWWK', '..KWWWWO',
+    '...KRRRR', '..KWWWWW', '.KWWWWWW', '.KWWWWWK', '.KWWWWWW', '.KWWWWWK', '..KWWWWW', '...KKKKK'] },
   { day: '01-19', name: 'ネズミ', grid: [
-    '........', 'AAA.....', 'AppA....', 'AppAAAAA', '.AAAAAAA', '..AAAAAA', '.AAAAAAA', '.AAKAAAA',
-    '.AAAAAAA', '..AAAAAA', '...AAAAP', '....AAAA', '.....AAA', '........', '........', '........'] },
+    '.KKKK...', 'KAAAAK..', 'KAPPPKKK', 'KAPPKAAA', '.KKKAAAA', '..KAAAAA', '.KAAKAAA', '.KAAAAAA',
+    '.KAAAAAA', '..KAAAAA', '..KAAAAP', '...KAAAP', '....KAAA', '.....KKK', '........', '........'] },
   { day: '01-20', name: 'ニットぼうし', grid: [
     '......aWWa......', '.....aWWWWa.....', '......aWWa......', '....KKKKKKKK....',
     '...KRRRRRRRRK...', '..KRRRRRRRRRRK..', '..KWWWWWWWWWWK..', '.KRRRRRRRRRRRRK.',
@@ -132,55 +130,55 @@ const RAW = [
     '..KWWWWWWWWWKK..', '..KWWWWWWWWWWWK.', '..KKKKKKKKKKKKK.', '....A......A....',
     '.AAAAAAAAAAAAAA.', '................', '................', '................'] },
   { day: '01-22', name: 'カレーライス', note: 'カレーの日', grid: [
-    '................', '................', '................', '....aaaaaaaa....',
-    '..aaWWWWWNNNNaa.', '.aWWWWWWNNONNNa.', 'aWWWWWWNNNNNyNNa', 'aWWWWWWNyNNONNNa',
-    'aWWWWWNNNNNNNNNa', '.aWWWWNNNONNNNa.', '..aaWWNNNNNyaa..', '....aaaaaaaa....',
-    '................', '................', '................', '................'] },
+    '................', '................', '....KKKKKKKK....', '..KKWWWWWWWWKK..',
+    '.KWWWWWKKKKNNNK.', 'KWWWWWKNNNNNNNNK', 'KWWWWWKNONNNyNNK', 'KWWWWWKNNyNNONNK',
+    'KWWWWKNNNNNNNNNK', '.KWWWKNNONNNNNK.', '..KKWWNNNNNNKK..', '...KKKKKKKKKK...',
+    '..KaaaaaaaaaaK..', '...KKKKKKKKKK...', '................', '................'] },
   { day: '01-23', name: 'ゆきうさぎ', grid: [
-    '................', '................', '......GG.GG.....', '.....GgG.GgG....',
-    '.....GgG.GgG....', '......GG.GG.....', '....aWWWWWWa....', '...aWWWWWWWWa...',
-    '..aWRWWWWWWWWa..', '.aWWWWWWWWWWWWa.', '.aWWWWWWWWWWWWa.', 'aWWWWWWWWWWWWWWa',
-    'aaaaaaaaaaaaaaaa', 'NNNNNNNNNNNNNNNN', '................', '................'] },
+    '................', '.....KKK.KKK....', '....KGGGKGGGK...', '....KGgGKGgGK...',
+    '.....KKGKGKK....', '....KKWWWWKK....', '...KWWWWWWWWK...', '..KWRWWWWWWWWK..',
+    '.KWWWWWWWWWWWWK.', '.KWWWWWWWWWWWWK.', '.KWWaWWWWWWaWWK.', '.KKKKKKKKKKKKKK.',
+    'KNNNNNNNNNNNNNNK', '.KKKKKKKKKKKKKK.', '................', '................'] },
   { day: '01-24', name: 'えんぴつ', grid: [
-    '........', '.......K', '......nn', '.....nnn', '.....yYy', '.....yYy', '.....yYy', '.....yYy',
-    '.....yYy', '.....yYy', '.....yYy', '.....yYy', '.....AAA', '.....PPP', '.....PPP', '........'] },
+    '.......K', '......KK', '.....Knn', '....Knnn', '....KKKK', '....KyyY', '....KyyY', '....KyyY',
+    '....KyyY', '....KyyY', '....KyyY', '....KKKK', '....Kaaa', '....KPPP', '....KPPP', '....KKKK'] },
   { day: '01-25', name: 'ホットケーキ', note: 'ホットケーキの日', grid: [
-    '................', '................', '................', '......yyyy......',
-    '...nnnYyyYnnn...', '..nnnnnnnnnnnn..', '..oYoooooooooo..', '..nYnnnnnnnnnn..',
-    '..ooooooooooYo..', '..nnnnnnnnnnYn..', '..oooooooooooo..', '.aaaaaaaaaaaaaa.',
-    'aaaaaaaaaaaaaaaa', '................', '................', '................'] },
+    '................', '................', '.....KKKKKK.....', '....KyyyyyyK....',
+    '..KKnnnYYnnnKK..', '.KnnnnnnnnnnnnK.', '.KoooYooooooooK.', '.KnnnYnnnnnnnnK.',
+    '.KooooooooooYoK.', '.KnnnnnnnnnnYnK.', '.KooooooooooooK.', 'KKWWWWWWWWWWWWKK',
+    'KaaaaaaaaaaaaaaK', '.KKKKKKKKKKKKKK.', '................', '................'] },
   { day: '01-26', name: 'ほのお', grid: [
-    '.......R', '......RR', '......RR', '.....RRR', '..R..RRR', '..RRRROO', '..RRROOO', '.RRROOOO',
-    '.RRROOyy', 'RRROOyyy', 'RRROOyyy', 'RRROOyyy', '.RRROOyy', '.RRROOOO', '..RRRRRR', '....RRRR'] },
+    '......KK', '.....KRR', '.....KRR', '....KRRR', '.KK.KRRR', '.KRRKROO', '.KRRROOO', 'KRRROOOO',
+    'KRRROOyy', 'KRRROyyy', 'KRRROyyy', 'KRRROyyy', '.KRROOyy', '.KRRROOO', '..KRRRRR', '...KKKKK'] },
   { day: '01-27', name: 'にくまん', grid: [
-    '.....A...A......', '......A...A.....', '.....A...A......', '................',
-    '......aWWa......', '....aaWaaWaa....', '...aWWaWWaWWa...', '..aWWWWWWWWWWa..',
-    '.aWWWWWWWWWWWWa.', '.aWWWWWWWWWWWWa.', '.aWWWWWWWWWWWWa.', '..aaWWWWWWWWaa..',
-    '..nnnnnnnnnnnn..', '................', '................', '................'] },
+    '................', '.....KKKKKK.....', '...KKWWWWWWKK...', '..KWWWKWWKWWWK..',
+    '.KWWWWKWWKWWWWK.', '.KWWKWWWWWWKWWK.', 'KWWWWWWWWWWWWWWK', 'KWWWWWWWWWWWWWWK',
+    'KWWWWWWWWWWWWWWK', 'KWWWWWWWWWWWWWWK', '.KaaWWWWWWWWaaK.', '.KKKKKKKKKKKKKK.',
+    '..KnnnnnnnnnnK..', '..KKKKKKKKKKKK..', '................', '................'] },
   { day: '01-28', name: 'ダイコン', grid: [
-    '..G...G.', '...G..Gg', '....GGGg', '.....gGg', '....agWW', '....aWWW', '....aWWW', '....aWWW',
-    '....aWWW', '.....aWW', '.....aWW', '.....aWW', '......aW', '......aW', '.......a', '........'] },
+    '.KK...KK', '.KGK.KGK', '..KGGKGK', '...KGGGK', '...KKKKK', '...KWWWW', '...KWWWa', '...KWWWW',
+    '...KWWWa', '....KWWW', '....KWWa', '....KWWW', '.....KWW', '.....KWW', '......KW', '.......K'] },
   { day: '01-29', name: 'おでん', grid: [
     '.......n........', '.......K........', '......KAK.......', '.....KAAAK......',
     '....KAAAAAK.....', '...KKKKKKKKK....', '.....KNNNK......', '....KNNNNNK.....',
     '....KNNNNNK.....', '.....KNNNK......', '....KnnnnnK.....', '....KeeeeeK.....',
     '....KeeeeeK.....', '....KnnnnnK.....', '.......n........', '.......n........'] },
   { day: '01-30', name: 'キツネ', grid: [
-    '.O......', '.OO.....', '.OKO....', '.OOOO...', '.OOOOOOO', 'OOOOOOOO', 'OOOKOOOO', 'OOOOOOOO',
-    'WWOOOOOO', '.WWWOOOO', '..WWWOOO', '...WWWOO', '....WWWK', '......WW', '........', '........'] },
+    'KK......', 'KOK.....', 'KOKK....', 'KOOKK...', 'KOOOOKKK', 'KOOOOOOO', 'KOOOKOOO', 'KOOOOOOO',
+    'KWWOOOOO', '.KWWOOOO', '.KWWWOOO', '..KWWWOO', '...KWWWK', '....KWWK', '.....KKK', '........'] },
   { day: '01-31', name: 'ウシ', grid: [
-    'y.......', '.y......', '.yyWWWWW', '..WWKKWW', 'NNWWWWWW', '..WKWWWW', '..WWWWWW', '..WWWWWW',
-    '..pppppp', '..ppKppp', '..pppppp', '...ppppp', '........', '........', '........', '........'] },
+    'KK......', 'KyK.KKKK', 'KyyKWWKK', '.KKKWWKK', '.KWWWWWW', '.KWWKWWW', '.KWWWWWW', '.KWWWWWW',
+    '.Kpppppp', '.KppKppp', '.Kpppppp', '..Kppppp', '...KKKKK', '........', '........', '........'] },
   /* ---------- 2がつ ---------- */
   { day: '02-01', name: 'ふくまめ', grid: [
-    '................', '................', '......een.......', '....eneeneen....',
-    '..eneenenneene..', '.neeneeneeneenn.', '.KKKKKKKKKKKKKK.', '.KnnnnnnnnnnnnK.',
-    '.KKKKKKKKKKKKKK.', '.KNNNNNNNNNNNNK.', '.KNNNNRRRRNNNNK.', '.KNNNNRRRRNNNNK.',
-    '.KNNNNRRRRNNNNK.', '.KNNNNNNNNNNNNK.', '.KNNNNNNNNNNNNK.', '.KKKKKKKKKKKKKK.'] },
+    '................', '.....KKKKKK.....', '...KKeeenennK...', '..KeeeenneeenK..',
+    '.KneeneeneeneenK', '.KKKKKKKKKKKKKK.', '.KnnnnnnnnnnnnK.', '.KKKKKKKKKKKKKK.',
+    '.KNNNNNNNNNNNNK.', '.KNNNNRRRRNNNNK.', '.KNNNNRRRRNNNNK.', '.KNNNNRRRRNNNNK.',
+    '.KNNNNNNNNNNNNK.', '.KNNNNNNNNNNNNK.', '.KKKKKKKKKKKKKK.', '................'] },
   { day: '02-02', name: 'えほうまき', grid: [
-    '................', '................', '................', '................',
-    '..........KKKK..', '.KKKKKKKKKWWWWK.', 'KDKKKKKKKWWyyWWK', 'KKKKKKKKKWyRGyWK',
-    'KKKKDKKKKWyGRyWK', 'KKKKKKKKKWWyyWWK', '.KKKKKKKKKWWWWK.', '..........KKKK..',
+    '................', '................', '................', '.........KKKKK..',
+    '..KKKKKKKKWWWWK.', '.KkkkkkkKWWyyWWK', 'KkkkkkkkKWyRGyWK', 'KkkDkkkkKWyPGyWK',
+    'KkkkkkkkKWyGRyWK', '.KkkkkkkKWWyyWWK', '..KKKKKKKKWWWWK.', '.........KKKKK..',
     '................', '................', '................', '................'] },
   { day: '02-03', name: 'おに', note: 'せつぶん', move: 'setsubun', grid: [
     '...yy...', '...yyKKK', '..KykkKk', '.KkkkKkk', '.KRRRRRR', 'KRRRRRRR', 'KRKKRRRR', 'KRWKRRRR',
@@ -191,28 +189,28 @@ const RAW = [
     '...KgeeGGGGGGK..', '...KeeeGGGGGGGK.', '....KeeeGGGGKKKK', '.....KKKKKKK....',
     '.NNNNNNKNKNNNNN.', '..P.....NN...PP.', '.PpP.........PP.', '..P.............'] },
   { day: '02-05', name: 'うめ', grid: [
-    '......PP', '.....Ppp', '.....Ppp', '.....Ppp', '.PPPP.Pp', 'PppppPPP', 'PppppPRy', 'PppppPyR',
-    '.PpppPRy', '..PPPPPP', '..PpppP.', '.PppppP.', '.PppppP.', '.PppppP.', '..PPPP..', '........'] },
+    '.....KKK', '....KPPp', '....KPpp', '.KKKKPpp', 'KPPPpKPp', 'KPpppKPP', 'KPpppKRy', 'KPpppKyR',
+    '.KPppKRy', '..KKKPPP', '.KPpppKP', '.KPpppKP', '.KPpppKP', '..KPPPpK', '...KKKK.', '........'] },
   { day: '02-06', name: 'ブロッコリー', grid: [
-    '........', '.....DDD', '...DDGGD', '..DGGgGG', '.DGgGGDG', '.DGGGgGG', 'DGgGGGGg', 'DGGDGgGG',
-    '.DGGGGGD', '..DDggDD', '.....ggg', '.....ggg', '....gggg', '....gggg', '.....ggg', '........'] },
+    '....KKKK', '..KKDGGD', '.KDGGgGG', 'KDGgGGDG', 'KDGGGgGG', 'KDGgGGGG', 'KDGGDGgG', '.KDGGGGD',
+    '..KKDDKK', '....Kggg', '....Kggg', '...Kgggg', '...Kgggg', '...Kgggg', '....KKKK', '........'] },
   { day: '02-07', name: 'サル', grid: [
-    '........', '....NNNN', '..NNNNNN', '.NNNNNNN', '.NNnnnNN', 'nNnnnnnn', 'nNnKnnnn', 'nNnnnnnn',
-    '.Nnnnnnn', '.NNnnnnn', '..Nnnnnn', '..NnnKKK', '...Nnnnn', '....NNNN', '........', '........'] },
+    '...KKKKK', '..KNNNNN', 'KKNNNNNN', 'KnKNNnNN', 'KnKnnnnn', 'KnKnKnnn', '.KKnnnnn', '..Knnnnn',
+    '..Knnnnn', '..KnnKKK', '...Knnnn', '....KNNN', '.....KKK', '........', '........', '........'] },
   { day: '02-08', name: 'ハムスター', grid: [
     '........', '...KK...', '..KpOK..', '..KOOOKK', '.KOOOOOO', '.KOOKKOO', '.KOOKKOW', 'KOPPOOWW',
     'KOOOOWWK', 'KOOOWWWW', '.KOOWWNN', '.KOOWpNn', '..KOWWNN', '..KOOWWW', '...KKpKK', '........'] },
   { day: '02-09', name: 'フグ', note: 'ふくの日', grid: [
-    '.......KK.......', '......KLLK......', '....KKLLLKK.....', '...KLLLLLBLK....',
-    '..KKLBLLLLLLK..K', '.KWWLLLLLLLLKKKL', '.KWKLLLBLLBLLBBB', 'KLLLLLLLLLLLLLLL',
-    'KLLLBLLLLLLLLBBB', 'RRWWWWKLLWWWLLLL', '.KWWWWWKLLaWLKBB', '.KWWWaWWKKWWK.KL',
-    '..KWWWWWaWWK...K', '...KKWWWWWK.....', '.....KKKKK......', '................'] },
+    '......KKKK......', '....KKLLLLKK....', '...KLLBLLLLLK...', '..KLLLLLLLLLLK.K',
+    '.KWWLLLLLLLLLKKL', '.KWKLLLBLLLLLKKL', 'KLLLLLLLLLLLLKKL', 'KLLKWWWWWWLLLKKL',
+    'KRRWWWWWWWWLLKKL', '.KWWWWWWWWWWK.KK', '..KWWWWWWWWWKK..', '...KKWWWWWWKK...',
+    '.....KKKKKK.....', '................', '................', '................'] },
   { day: '02-10', name: 'カバ', grid: [
     '........', '..KK....', '.KApKKKK', '..KAAAAA', '..KAKAAA', '..KAAAAA', '.KAAAAAA', 'KAAAAAAA',
     'KAAKKAAA', 'KAAAAAAA', 'KAAAAAAA', 'KAKKKKKK', 'KAAAWAAA', '.KAAAAAA', '..KKKKKK', '........'] },
   { day: '02-11', name: 'ブタ', grid: [
-    '........', '.PP.....', '.PPP.ppp', '..PPpppp', '.ppppppp', '.ppppppp', 'pppppppp', 'pppKpppp',
-    'pppppppp', 'pppppPPP', 'pppppPKP', '.ppppPPP', '.ppppppp', '..pppppp', '....pppp', '........'] },
+    'KKK.....', 'KPPK.KKK', 'KPPPKppp', '.KPPpppp', '.Kpppppp', 'Kppppppp', 'KppKpppp', 'Kppppppp',
+    'KppppKKK', 'KppppKPK', '.KpppKPK', '.KpppKKK', '..Kppppp', '...Kpppp', '....KKKK', '........'] },
   { day: '02-12', name: 'レモン', grid: [
     '................', '................', '................', '...........GG...',
     '......KKKKKGGG..', '....KKyyyyyKK...', '...KyyWyyyyyyK..', '..KyyWyyyyyyyyK.',
@@ -227,18 +225,20 @@ const RAW = [
     '...KKKKK', '...KNNkN', '...KNNkN', '...Kkkkk', '...KNNkN', '...KNNkN', '...Kkkkk', '...KNNkN',
     '..Kaaaaa', '..KRRRRR', '..KRRWWR', '..KRRWWW', '..KRRRWW', '..KRRRRW', '..KRRRRR', '..KKKKKK'] },
   { day: '02-15', name: 'ハート', grid: [
-    '........', '........', '.RRRR...', 'RRRRRRR.', 'RRRRRRRR', 'RRRRRRRR', 'RRRRRRRR', 'RRRRRRRR',
-    '.RRRRRRR', '..RRRRRR', '...RRRRR', '....RRRR', '.....RRR', '......RR', '.......R', '........'] },
+    '................', '..KKKK....KKKK..', '.KRRRRK..KRRRRK.', 'KRWWRRRKKRRRRRRK',
+    'KRWRRRRRRRRRRRrK', 'KRRRRRRRRRRRRRrK', 'KRRRRRRRRRRRRRrK', 'KRRRRRRRRRRRRRrK',
+    '.KRRRRRRRRRRRrK.', '..KRRRRRRRRRrK..', '...KRRRRRRRrK...', '....KRRRRRrK....',
+    '.....KRRRrK.....', '......KRrK......', '.......KK.......', '................'] },
   { day: '02-16', name: 'ぼうえんきょう', grid: [
     '................', '............KKK.', '..........KKBBLK', '........KKBBBBLK',
     '......KKBBBBBBK.', '....KKBBBBBBKK..', '..KKBBBBBBKK....', '.KABBBBBKK......',
     '.KAABKKK........', '..KK..KAK.......', '......KAK.......', '.....KAKAK......',
     '....KAK.KAK.....', '...KAK...KAK....', '..KAK.....KAK...', '..KK.......KK...'] },
   { day: '02-17', name: 'アザラシ', grid: [
-    '................', '................', '................', '...KKKKK........',
-    '..KWWWWWK.......', '.KWWWWWWWK......', '.KWKWWWKWWKKKKKK', 'KWWKWWWKWWWWWWaa',
-    'KWWWWWWWWWWWWWWa', '.AWWWKWWWAWWWWWW', '.KWWKWKWWWWWWWWW', '..KWWWWWWWWWWWWW',
-    '...KKaaaaaaaaaaK', '.....KaaaaaaaaK.', '......KKKKKKKK..', '................'] },
+    '................', '................', '...KKKKKK.......', '..KWWWWWWK......',
+    '.KWWWWWWWWK.....', '.KWKWWWKWWWKKKK.', 'KWWWWWWWWWWWWWWK', 'KWWWKWWWKWWWWWWK',
+    '.KWWKKKKWWWaWWWK', '..KWWWWWWWWWWaWK', '...KKWWWaWWWWWK.', '..KKWWWWWWWWWK..',
+    '..KKKKKKKKKKKK..', '................', '................', '................'] },
   { day: '02-18', name: 'セイウチ', grid: [
     '................', '................', '..KKKK..........', '.KNNNNK.........',
     'KNKNNNNK........', 'KeeeNNNNKK......', 'KeAeeNNNNNKK....', 'KeeeKNNNNNNNKK..',
@@ -250,21 +250,19 @@ const RAW = [
     '....KWWWKKKWWWK.', '...KWWWWWWWWWWWK', '...KWWWWWWaWWWK.', '...KWWWWaaWWWWK.',
     '....KKKKKKKKKK..', 'LLLLLLLLLLLLLLLL', '.LL..LLL...LL...', '................'] },
   { day: '02-20', name: 'ツル', grid: [
-    '...KRK..........', 'AAKWWK..........', '...KKK..........', '....KK..........',
-    '....KK..........', '....KK..........', '....KWKKKK......', '...KWWWWWWKK....',
-    '...KWWWWWWWWKK..', '....KWWWWWKKKKK.', '.....KWWWKKKK.K.', '......KKKK......',
-    '.......K.K......', '.......K.K......', '.......K.K......', '......KK.KK.....'] },
+    '...KKK..........', '..KRRK..........', 'AAKWWK..........', '..KWWK..........',
+    '...KWK..........', '...KWWK.........', '...KWWKKKK......', '..KWWWWWWWKK....',
+    '..KWWWWWWWWWKK..', '...KWWWWWKKKKKK.', '....KWWWWKKKK.K.', '.....KKKKKKKK...',
+    '......KK.KK.....', '......K...K.....', '......K...K.....', '.....KK..KK.....'] },
   { day: '02-21', name: 'オオカミ', grid: [
-    '..........K.....', '.........KAK....', '........KAaAK...', '.......KAAaAK...',
-    '......KAAAAAAK..', '.....KAAyKAAAAK.', '..KKKAAAAAAAAAAK', 'KKAAAAAAAAAAAAAK',
-    'KAAAAAAAAAAAAAAK', '.KKaaaaaAAAAAAAK', '...KKaaaaAAAAAK.', '.....KKaaAAAAAK.',
-    '.......KaAAAAAAK', '......KaaAAAAAAK', '.....KaKaKAKAKAK', '................'] },
+    'KK......', 'KAK.....', 'KAaK....', 'KAAAKKKK', 'KAAAAAAA', 'KAAyKAAA', 'KAAAAAAA', 'KaaaaAAA',
+    '.KaaaAAA', '.KaaaaAA', '..KaaaaK', '...KaaaK', '....KKaK', '.....KKK', '........', '........'] },
   { day: '02-22', name: 'ネコ', note: 'ネコの日', grid: [
     '..KK....', '.KPKK...', '.KPPKKKK', '.KPPYYYY', '.KKYYYYY', 'KYYYYYYY', 'KYYKKYYY', 'KYYKKYYY',
     'KYYYYYYP', 'KYYPPYYY', '.KYYYYKK', '..KKYYYY', '....KKKK', '...KYYYY', '...KYYKY', '....KK.K'] },
   { day: '02-23', name: 'ふじさん', note: 'ふじさんの日', grid: [
-    '........', '........', '........', '........', '......WW', '.....WWW', '....WWWW', '...WWBWB',
-    '...BBBBB', '..BBBBBB', '.BBBBBBB', '.BBBBBBB', 'BBBBBBBB', 'BBBBBBBB', 'GGGGGGGG', 'GGGGGGGG'] },
+    '........', '........', '........', '.....KKK', '....KWWW', '...KWWWW', '..KWWBWB', '..KBBBBB',
+    '.KBBBBBB', '.KBBBBBB', 'KBBBBBBB', 'KBBBBBBB', 'KBBBBBBB', 'KGGGGGGG', 'KGGGGGGG', 'KKKKKKKK'] },
   { day: '02-24', name: 'ヤギ', grid: [
     '...KK...........', '....KK..........', '...KNNK.........', '..KWWWK.........',
     '.KWKWWWK........', 'KWWWWWWWKKKKKKK.', 'KpWWWWWWWWWWWWWK', '.KKWWWWWWWWWWWWK',
@@ -279,14 +277,14 @@ const RAW = [
     '.K......', '.KNK....', '.KNNKKKK', 'KNeeeeeN', 'KeyyyyeN', 'KeyKKyeN', 'KeyKKyeN', 'KNeyyeNO',
     'KNNeeNNO', 'KNnNnNNn', 'KNnnNnnN', 'KNnNnnNn', '.KNnnnnn', '..KKyKKK', 'NNNNNNNN', '........'] },
   { day: '02-27', name: 'シロクマ', note: 'ホッキョクグマの日', grid: [
-    '........', '.WWW....', 'WaaWWWWW', 'WaWWWWWW', '.WWWWWWW', '.WWWWWWW', 'WWWWWWWW', 'WWWKWWWW',
-    'WWWKWWWW', 'WWWWWaaa', 'WWWWaaKK', '.WWWaaaa', '.WWWWaaa', '..WWWWWW', '....WWWW', '........'] },
+    'KKKK....', 'KWWK....', 'KWaKKKKK', '.KWWWWWW', '.KWWWWWW', 'KWWWWWWW', 'KWWKWWWW', 'KWWWWWWW',
+    'KWWWWaaa', 'KWWWaKKK', '.KWWaaaa', '.KWWWaKa', '..KWWWWW', '...KWWWW', '....KKKK', '........'] },
   { day: '02-28', name: 'ビスケット', note: 'ビスケットの日', grid: [
-    '........', '..oooooo', '.onnnnnn', '.onnnnnn', '.onnNnNn', '.onnnnnn', '.onnnnnn', '.onnNnNn',
-    '.onnnnnn', '.onnnnnn', '.onnNnNn', '.onnnnnn', '.onnnnnn', '..oooooo', '........', '........'] },
+    '........', '.KK.KK.K', 'KnnKnnKn', 'Knnnnnnn', 'KnnKnKnK', 'Knnnnnnn', 'Knnnnnnn', 'KnnKnKnK',
+    'Knnnnnnn', 'Knnnnnnn', 'KnnKnKnK', 'Knnnnnnn', 'KnnKnnKn', '.KK.KK.K', '........', '........'] },
   { day: '02-29', name: 'カエル', note: 'うるうどし', grid: [
-    '........', '.GGG....', 'GWWWG...', 'GWKWGGGG', 'GWWWGGGG', 'GGGGGGGG', 'GGGGGGGG', 'GGGGGGGG',
-    'GPGGGGGG', 'GGKGGGGG', 'GGGKKKKK', '.GGGGGGG', '..GGGGGG', '..GGGGGG', '.GGG..GG', '........'] },
+    '.KKKK...', 'KGGGGK..', 'KGWWGK..', 'KGWKGKKK', 'KGWWGGGG', 'KGGGGGGG', 'KGGGGGGG', 'KGGGGGGG',
+    'KPGGGGGG', 'KGGKGGGG', 'KGGGKKKK', '.KGGGGGG', '..KGGGGG', '...KGGGG', '....KKKK', '........'] },
   /* ---------- 3がつ ---------- */
   { day: '03-01', name: 'ひしもち', grid: [
     '........', '........', '........', '....KKKK', '..KKPPPP', 'KKPPPPPP', 'KWWWWWWW', 'KWWWWWWW',
@@ -301,38 +299,38 @@ const RAW = [
     '..KKSSSS', '..KKRGWS', '..KRRRGW', '.KRRRRRG', '.KRRyRRR', 'KRRRRRRR', 'KRRRRyRR', 'KKKKKKKK'] },
   { day: '03-04', name: 'ひなあられ', grid: [
     '................', '................', '................', '................',
-    '................', '.......PW.......', '.....GyPWGy.....', '...PWGyPWGPWy...',
-    '..yPWGPWyGPWGP..', '.KKKKKKKKKKKKKK.', '..KNNNNNNNNNNK..', '...KNNNNNNNNK...',
-    '....KKKKKKKK....', '................', '................', '................'] },
+    '......KKKK......', '....KKPWPyKK....', '..KKGyPWGyPWKK..', '.KPyPWGPWyGPWyK.',
+    '.KKKKKKKKKKKKKK.', '..KNNNNNNNNNNK..', '...KNNNNNNNNK...', '....KKKKKKKK....',
+    '................', '................', '................', '................'] },
   { day: '03-05', name: 'たんぽぽ', grid: [
-    '..........aWa...', '..y.y.y..aW.Wa..', '...yyyyy.W.a.W..', '.yyyyyyyyaW.Wa..',
-    '..yyyYyy..aWa...', '.yyyyyyyy..G....', '...yyyyy...G....', '..y.y.y....G....',
-    '.....G.....G....', '.....G....G.....', '.....G....G.....', '.G...G...G...G..',
-    '.GG..G...G..GG..', '..GGGG..GG.GG...', '..GgGG.GGGGG....', '...GGGGGGGG.....'] },
+    '................', '....KKKKK.......', '..KKyyyyyKK.....', '.KyyYyyyyyyK....',
+    '.KyyYYyyyyyK....', '.KyyyyYyyyyK....', '..KKyyyyyKK.....', '....KKGKK.......',
+    '.....KGK........', '..KK.KGK.KK.....', '.KGGKKGKKGGK....', '.KGgGKGKGgGK....',
+    '..KGGKGKGGK.....', '...KGGGGGKK.....', '....KKKKKK......', '................'] },
   { day: '03-06', name: 'つくし', grid: [
-    '....NN..........', '...NnNN.....NN..', '...NNnN....NnNN.', '...NnNN....NNnN.',
-    '...NNnN....NnNN.', '....ee.....NNnN.', '...kkkk.....ee..', '....ee.....kkkk.',
-    '....ee......ee..', '....ee......ee..', '...kkkk.....ee..', '....ee.....kkkk.',
-    '....ee......ee..', '....ee......ee..', '.gg.ee.g..g.ee..', 'NNNNNNNNNNNNNNNN'] },
+    '....KKKK........', '...KNnNNK...KKKK', '...KNNnNK..KNnNK', '...KNnNNK..KNNnK',
+    '...KNNnNK..KNnNK', '....KkkK....KkkK', '....KeeK....KeeK', '....KkkK....KeeK',
+    '....KeeK....KkkK', '....KeeK....KeeK', '....KkkK....KeeK', '....KeeK....KkkK',
+    '....KeeK....KeeK', '.KKKKeeKKKKKKeeK', 'KNNNNNNNNNNNNNNK', 'KKKKKKKKKKKKKKKK'] },
   { day: '03-07', name: 'なのはな', grid: [
-    '..y.y.....y.y...', '.yyYyy...yyYyy..', '..yyy.....yyy...', '..yGy..y..yGy...',
-    '...G..yyy..G....', '...G.yyYyy.G....', '...G..yyy..G....', '...G...G...G....',
-    '..GG...G..GG....', '.GgG...G..GgG...', '...G..GG...G....', '...G.GgG...G....',
-    '...G...G...G....', '..GgG..G..GgG...', '...G...G...G....', '...G...G...G....'] },
+    '..KKKK....KKKK..', '.KyyYyK..KyyYyK.', '.KyyyyK..KyyyyK.', '..KKKK....KKKK..',
+    '...KGK.KK.KGK...', '...KGKyyyyKGK...', '...KGKyYyYKGK...', '...KGK.KK.KGK...',
+    '..KKGK.KGKKGK...', '.KGGGK.KGKGGGK..', '..KKGK.KGKKGK...', '...KGKKGGKKGK...',
+    '...KGKGGgGKGK...', '...KGK.KGKKGK...', '...KGK.KGKKGK...', '...KKK.KKK.KK...'] },
   { day: '03-08', name: 'ハチ', note: 'みつばちの日', grid: [
-    '.....K..', '......K.', '.LL...KK', 'LLLL.KKK', 'LLLLLKKK', '.LLLyyyy', '..yyyyyy', '..KKKKKK',
-    '.yyyyyyy', '.KKKKKKK', '.yyyyyyy', '..KKKKKK', '...yyyyy', '.....yyy', '.......K', '........'] },
+    '....KK..', '.....KK.', '.KKK..KK', 'KLLLK.KK', 'KLLLLKKK', '.KLLKyyy', '..KKyyyy', '.Kyyyyyy',
+    '.KKKKKKK', '.Kyyyyyy', '.KKKKKKK', '..Kyyyyy', '..KKKKKK', '...Kyyyy', '.....KKK', '.......K'] },
   { day: '03-09', name: 'てがみ', grid: [
-    '........', '........', '........', '........', 'AAAAAAAA', 'AAWWWWWW', 'AWAAWWWW', 'AWWWAAWW',
-    'AWWWWWAR', 'AWWWWWWW', 'AWWWWWWW', 'AWWWWWWW', 'AAAAAAAA', '........', '........', '........'] },
+    '........', '........', '........', 'KKKKKKKK', 'KKWWWWWW', 'KWKKWWWW', 'KWWWKKWW', 'KWWWWWRR',
+    'KWWWWWWK', 'KWWWWWWW', 'KWWWWWWW', 'KWWWWWWW', 'KKKKKKKK', '........', '........', '........'] },
   { day: '03-10', name: 'タンバリン', grid: [
     '....KKKKKKKK....', '...KRRRaWaRRK...', '..KRRRRKKKRRRK..', '.KRRRReeeeRRRRK.',
     'KRRReeWeeeeeRRRK', 'KKKKeWeeeeeeKKKK', 'KaWaWeeeeeeeaWaK', 'KKKKeeeeeeeeKKKK',
     'KRReeeeeeeeeeRRK', 'KRReeeeeeeeeeRRK', 'KRRReeeeeeeeRRRK', 'KRRReeeeeeeeRRRK',
     '.KRKKKeeeeKKKRK.', '..KaWaRRRRaWaK..', '...KKKRRRRKKK...', '....KKKKKKKK....'] },
   { day: '03-11', name: 'おうかん', grid: [
-    '........', '........', '.y.....y', '.yy...yy', '.yyy.yyy', '.yyyyyyy', '.yRyyyLy', '.yyyyyyy',
-    '.YYYYYYY', '.YYYYYYY', '........', '........', '........', '........', '........', '........'] },
+    '........', '........', '.KK...KK', 'KyyK.Kyy', 'KyyyKKyy', 'Kyyyyyyy', 'KyRyyyLy', 'Kyyyyyyy',
+    'KYYYYYYY', 'KYYYYYYY', 'KKKKKKKK', '........', '........', '........', '........', '........'] },
   { day: '03-12', name: 'さいふ', grid: [
     '................', '................', '...KKKK.KKKK....', '...KLLK.KyyK....',
     '.KKKKKKKKKKKKK..', '.KNNNNNNNNNNNK..', '.KNnNnNnNnNnNK..', '.KNNNNNNNKkkkkK.',
@@ -359,16 +357,16 @@ const RAW = [
     'yWWaWaWaWaWyKKKK', 'yWWaWaWaWaWyKKKK', 'yWWaWaWaWaWyKKKK', 'yWWaWaWaWaWyKKKK',
     'yWRRWaaaaWWyKKKK', 'yWRRWWWWWWWyKKKK', 'yyyyyyyyyyyyKyyK', 'KKKKKKKKKKKKKyyK'] },
   { day: '03-17', name: 'ヒヨコ', grid: [
-    '........', '......y.', '....yyyy', '...yyyyy', '..yyyyyy', '..yKyyyy', '..yyyyOO', '..yyyyyO',
-    '.yyyyyyy', 'yyyyyyyy', 'yyyyyyyy', 'yyyyyyyy', '.yyyyyyy', '..yyyyyy', '.....OO.', '........'] },
+    '.....KK.', '....KyyK', '...Kyyyy', '..Kyyyyy', '.KyyKyyy', '.KyyyyOO', '.KyyyyyO', 'Kyyyyyyy',
+    'Kyyyyyyy', 'Kyyyyyyy', 'Kyyyyyyy', '.Kyyyyyy', '..Kyyyyy', '...KKKKK', '....KOO.', '....KKK.'] },
   { day: '03-18', name: 'ツバメ', grid: [
     '................', '...........KK...', '..........KBK...', '.........KBBK...',
     '........KBBK....', '..KKK..KBBK.....', '.KBBBKKBBK......', 'KRKBBBBBBK......',
     'KRRWWWBBBBKK....', '.KKWWWWWBBBBKK..', '...KKWWWWBBBBBKK', '.....KKKKKKKBBBK',
     '............KBBK', '.............KBK', '..............KK', '................'] },
   { day: '03-19', name: 'チョウ', grid: [
-    '.....K..', '......K.', 'VVVV...K', 'VyyVV..K', 'VyyVVV.K', 'VVVVVVVK', '.VVVVVVK', '..VVVVVK',
-    '..PPPPPK', '.PPyPPPK', '.PPPPP.K', '..PPP..K', '........', '........', '........', '........'] },
+    '....KK..', '.....KK.', 'KKKK..KK', 'KVVVK..K', 'KVyyVK.K', 'KVyyVVKK', 'KVVVVVVK', '.KVVVVVK',
+    '..KKKKVK', '.KPPPPPK', 'KPPyPPPK', 'KPPPPP.K', '.KPPP..K', '..KKK..K', '........', '........'] },
   { day: '03-20', name: 'ぼたもち', note: 'しゅんぶんの日', move: 'spring', grid: [
     '................', '................', '................', '................',
     '...KKKKK.KKKKK..', '..KNkNNkKNkNNkK.', '..KkNNkNKNNkNNK.', '..KNNkNNKkNNkNK.',
@@ -385,40 +383,40 @@ const RAW = [
     'KNaKaKaNNNNNNNNK', 'KNaaaaaNNKKNKKNK', 'KNaKaKaNNKKNKKNK', 'KNaaaaaNNNNNNNNK',
     'KNNNNNNNNNNNNNNK', '.KKKKKKKKKKKKKK.', '..KK........KK..', '................'] },
   { day: '03-23', name: 'かざぐるま', grid: [
-    '..RRRRRR.....B..', '...RRRRR....BB..', '....RRRR...BBB..', '.....RRR..BBBB..',
-    '......RR.BBBBB..', '.......KKBBBBB..', '..GGGGGKK.......', '..GGGGG.yy......',
-    '..GGGG..yyy.....', '..GGG...yyyy....', '..GG....yyyyy...', '..G.....yyyyyy..',
-    '.......NN.......', '.......NN.......', '.......NN.......', '.......NN.......'] },
+    '.KKKKKKKK...KK..', '..KRRRRRK..KBBK.', '...KRRRRK.KBBBK.', '....KRRRK.KBBBK.',
+    '.....KRRKKBBBBK.', '......KKKBBBBBK.', '.KKKKKKKKBBBBBK.', '.KGGGGGGKKKKKK..',
+    '.KGGGGGKyyK.....', '.KGGGGKyyyK.....', '.KGGGKyyyyK.....', '.KGGKyyyyyK.....',
+    '..KK.KNNKK......', '.....KNNK.......', '.....KNNK.......', '.....KKKK.......'] },
   { day: '03-24', name: 'カメラ', grid: [
     '................', '................', '................', '...KKKKK........',
     '.KKKaaaKKKKKKKK.', 'KAAAAAKKKKAAAAAK', 'KAAAAKBBBBKAAyAK', 'KKKKKBLBBBBKKKKK',
     'KKKKKBBBBBBKKKKK', 'KAAAAKBBBBKAAAAK', 'KAAAAAKKKKAAAAAK', 'KAAAAAAAAAAAAAAK',
     '.KKKKKKKKKKKKKK.', '................', '................', '................'] },
   { day: '03-25', name: 'でんきゅう', note: 'でんききねんび', grid: [
-    '........', '....yyyy', '...yyyyy', '..yWyyyy', '..yWyyyy', '..yyyyyy', '..yyyyyy', '...yyyyy',
-    '....yyyy', '.....yyy', '.....AAA', '.....aaa', '.....AAA', '......KK', '........', '........'] },
+    '....KKKK', '...Kyyyy', '..KyWyyy', '..KyWyyy', '.Kyyyyyy', '.Kyyyyyy', '.Kyyyyyy', '..Kyyyyy',
+    '...Kyyyy', '....Kyyy', '....KKKK', '....KAAA', '....Kaaa', '....KAAA', '.....KKK', '........'] },
   { day: '03-26', name: 'おべんとう', grid: [
     '................', '................', 'KKKKKKKKKKKKKKKK', 'KWWWWWWKyyyYyyyK',
     'KWWWWWWKyyyYyyyK', 'KWWWRWWKKKKKKKKK', 'KWWRRRWKGGGKRRRK', 'KWWWRWWKGgGKRRRK',
     'KWWWWWWKGGGKRRRK', 'KWWWWWWKKKKKKKKK', 'KWWWWWWKOOOOOOOK', 'KWWWWWWKOOOOOOOK',
     'KKKKKKKKKKKKKKKK', '................', '................', '................'] },
   { day: '03-27', name: 'さくら', note: 'さくらの日', grid: [
-    '........', '......p.', '.....ppp', '.....ppp', '..pppppp', '.ppppppp', '..ppppPP', 'ppppppPy',
-    '.ppppPyy', '..ppppPy', '...pppPP', '..pppppp', '..pppppp', '..pppppp', '....ppp.', '........'] },
+    '.....KK.', '....KppK', '....Kppp', '.KKKKppp', 'Kppppppp', 'KpppppPP', 'KpppppPy', '.KpppPyy',
+    '..KpppPy', '..KpppPP', '.Kpppppp', '.Kpppppp', '..KppppK', '...KKppK', '....KKK.', '........'] },
   { day: '03-28', name: 'たけのこ', grid: [
-    '.......G', '......Gg', '......nG', '.....nnn', '.....Nnn', '....nNnn', '....nnNn', '...Nnnnn',
-    '...nNnnN', '..nnnnNn', '..NnnnnN', '.nnNnnnn', '.nnnNnnn', '.eeeeeee', '..eReeRe', '...eeeee'] },
+    '......KK', '.....KGg', '.....KnG', '....Knnn', '....KNnn', '...KnNnn', '...KnnNn', '..KNnnnn',
+    '..KnNnnN', '.KnnnnNn', '.KNnnnnN', 'KnnNnnnn', 'KnnnNnnn', 'Keeeeeee', '.KeReeRe', '..KKKKKK'] },
   { day: '03-29', name: 'スミレ', grid: [
-    '........', '....vv..', '...vVVv.', '...vVVVV', '.vvVVVVV', 'vVVVVVVV', 'vVVVVVVy', '.vVVVuVV',
-    '..VVuuVV', '...VVVVV', '.....VVV', '.......G', '..GG...G', '.GGGG..G', '.GgGGG.G', '..GGGGGG'] },
+    '...KKK..', '..KvVVKK', '.KvVVVVV', 'KvVVVVVV', 'KvVVVVVy', 'KvVVVuVV', '.KVVuuVV', '..KVVVVV',
+    '...KKKVV', '......KK', '.KKK..KG', 'KGGGK.KG', 'KGgGGKKG', 'KGGGGGGG', '.KKKKKKK', '........'] },
   { day: '03-30', name: 'しゃぼんだま', grid: [
-    '................', '...LLLv.........', '..L...vv........', '.L.WW...v.......',
-    '.L.W....v.......', '.L......P.......', '.L......P.......', '..L....P........',
-    '...LLPP.....LLv.', '...........LW.vv', '...........L..P.', '..LL.......L..P.',
-    '.LW.L.......LPP.', '.L..L...........', '..LL............', '................'] },
+    '................', '...BBBB.........', '..BllllB........', '.BlWWlllB.......',
+    '.BlWllllB.......', '.BlllllpB.......', '.BlllllPB.......', '..BllPPB........',
+    '...BBBB.....BBB.', '...........BlWlB', '...........BllPB', '..BBB......BllPB',
+    '.BlWlB......BBB.', '.BllPB..........', '..BBB...........', '................'] },
   { day: '03-31', name: 'ききゅう', grid: [
-    '.....RRy', '...RRRyy', '..RRRRyy', '.yRRRRyy', '.yRRRRyy', 'yyRRRRyy', 'yyRRRRyy', '.yRRRRyy',
-    '.yyRRRyy', '..yRRRyy', '...yRRyy', '.....A..', '.....A..', '.....NNN', '.....NNN', '........'] },
+    '....KKKK', '..KKRRyy', '.KRRRRyy', '.KyRRRyy', 'KyyRRRyy', 'KyyRRRyy', 'KyyRRRyy', '.KyRRRyy',
+    '.KyyRRyy', '..KyRRyy', '...KKRyy', '....KKKK', '....K...', '....KNNN', '....KNNN', '....KKKK'] },
   /* ---------- 4がつ ---------- */
   { day: '04-01', name: 'ランドセル', grid: [
     '....KKKKKK......', '...K......K.....', '..KKKKKKKKKKK...', '.kKRRRRRRRRRRK..',
@@ -429,8 +427,8 @@ const RAW = [
     '.......K', '......KR', '.....KRR', '.....KWW', '.....KWK', '.....KWW', 'KKKKKKKK', 'Keeeeeee',
     'KeLLeLLe', 'KeLLeLLe', 'Keeeeeee', 'KeLLeeKK', 'KeLLeeKk', 'KeeeeeKk', 'KKKKKKKK', '........'] },
   { day: '04-03', name: 'チューリップ', grid: [
-    '........', '...R...R', '...RR.RR', '...RRRRR', '...RRRRR', '...RRRRR', '....RRRR', '.....RRR',
-    '.......G', '.GG....G', '..GG...G', '...GG..G', '....GG.G', '.....GGG', '.......G', '........'] },
+    '..KK..KK', '..KRKKRK', '..KRRRRK', '..KRRRRR', '..KRRRRR', '..KRRRRR', '...KRRRR', '....KKKK',
+    '......KG', '.KK...KG', 'KGGK..KG', '.KGGK.KG', '..KGGKKG', '...KGGGG', '....KKKG', '......KK'] },
   { day: '04-04', name: 'さくらもち', grid: [
     '................', '................', '.....KKKKKK.....', '...KKPpPPpPKK...',
     '..KPPPPpPPPPpK..', '.KPpPPPPPpPPPPK.', '.KPPPpPPPPPPpPK.', 'KDDPPPPpPPPPPPPK',
@@ -445,16 +443,14 @@ const RAW = [
     '.NNNN......Kyy..', '.N..N.......Kyy.', '.NNNN........Kyy', '.N..N........Kyy',
     '.NNNN........KKK', '.N..N...........', '.N..N...........', 'gggggggggggggggg'] },
   { day: '04-07', name: 'メロンパン', grid: [
-    '......oooo......', '....ooynynoo....', '...oyynyyynyo...', '..onynynynynyo..',
-    '.oyynyyynyyynyo.', 'onynynynynynynyo', 'oynyyynyyynyyyno', 'onynynynynynynyo',
-    'oyyynyyynYYYnyyo', 'onynynynYnYnYnyo', 'oynyyynYYYnYYYno', '.oynynynYnYnYno.',
-    '.oyynyyYnYYYnYo.', '..onynynYnYnYo..', '...oyynyyynyo...', '....oooooooo....'] },
+    '.....KKK', '...KKynn', '..Kyynyy', '.Knynyny', '.Kyynyyy', 'Knynynyn', 'Kyynyyyn', 'Knynynyn',
+    'KyynyyyY', 'KnynynYn', 'KyynyYYn', '.KnynYnY', '.KyyYYnY', '..KnYnYn', '...KKYYY', '.....KKK'] },
   { day: '04-08', name: 'イースターエッグ', grid: [
     '......KK', '.....KLL', '....KLLL', '...KLWLW', '...KLLLL', '..KPPPPP', '..KPyPyP', '..KyyyyY',
     '..KyyyyY', '..KGGGGG', '..KGWGWG', '...KGGGG', '....KLLL', '.....KKK', '........', '........'] },
   { day: '04-09', name: 'よつば', grid: [
-    '........', '..GGG...', '.GGGGG..', '.GGgGGG.', '..GGGgGG', '...GGGGG', '.......G', '...GGGGG',
-    '..GGGgGG', '.GGgGGG.', '.GGGGG..', '..GGG...', '.......G', '.......G', '.......G', '........'] },
+    '.KKKK...', 'KGGGGK..', 'KGGgGGK.', 'KGGGgGGK', '.KGGGGGK', '..KKKKKG', '..KGGGGK', '.KGGGgGK',
+    'KGGgGGGK', 'KGGGGGK.', '.KKKKK.K', '......KG', '......KG', '......KG', '......KG', '......KK'] },
   { day: '04-10', name: 'そらまめ', grid: [
     '................', '................', '................', 'D...............',
     'DKKKK.KKKK.KKK..', 'KGGGGKGGGGKGGGK.', 'KGgGGGGgGGGGgGGK', 'KGGGGGGGGGGGGGGK',
@@ -466,14 +462,14 @@ const RAW = [
     'KRRK..KBBK..KGGK', 'KRRK..KBBK..KGGK', 'KRRK..KBBK..KGGK', 'KWWK..KWWK..KWWK',
     'KRRK..KBBK..KGGK', 'KKKK..KKKK..KKKK', '................', '................'] },
   { day: '04-12', name: 'しょくパン', note: 'パンの日', grid: [
-    '........', '...NNNN.', '..NeeeeN', '.Neeeeee', 'Neeeeeee', 'Neeeeeee', '.Neeeeee', '.Neeeeee',
-    '.Neeeeee', '.Neeeeee', '.Neeeeee', '.Neeeeee', '.Neeeeee', '.Neeeeee', '.NNNNNNN', '........'] },
+    '..KKKKK.', '.KNNNNNK', 'KNeeeeeN', 'KNeeeeee', 'KNeeeeee', '.KNeeeee', '.KNeeeee', '.KNeeeee',
+    '.KNeeeee', '.KNeeeee', '.KNeeeee', '.KNeeeee', '.KNeeeee', '.KNNNNNN', '..KKKKKK', '........'] },
   { day: '04-13', name: 'モグラ', grid: [
     '........', '........', '....KKKK', '...Kkkkk', '..Kkkkkk', '..KkKkkk', '..Kkkkkp', 'W.KkkkpP',
     'KpK.Kkkk', 'KppKKkkk', 'KpppKkkk', '.NnNNNNN', 'NNNNnNNN', 'NnNNNNnN', 'NNNNNNNN', '........'] },
   { day: '04-14', name: 'オムライス', grid: [
-    '........', '........', '........', '........', '....yyyy', '..yyyyyy', '.yyyRyyy', 'yyyyyRyy',
-    'YyyyyyyR', 'YYyyyyyy', 'aaYYYYYY', 'aaaaaaaa', '.aaaaaaa', '........', '........', '........'] },
+    '........', '........', '........', '...KKKKK', '..Kyyyyy', '.KyyRyyy', 'KyyyyRyy', 'KyyyyyyR',
+    'KYyyyyyy', 'KKYYYYYY', 'KWWYYYYY', 'Kaaaaaaa', '.Kaaaaaa', '..KKKKKK', '........', '........'] },
   { day: '04-15', name: 'キツツキ', grid: [
     '................', '................', '................', 'NNNN.....KKK....',
     'NkNN....KRRRK...', 'NNNNAAAKWKRRK...', 'NNkN...KWWWKK...', 'NNNN...KKWWWKK..',
@@ -513,10 +509,10 @@ const RAW = [
     'BGGGLLLLLLGLLLLB', 'BGGGGLLLLGGGLLLB', 'BLGGGGLLLGGGGLBB', '.BLGGLLLLLGGGBB.',
     '.BLWWLLLLLLGBBB.', '..BLLWLLLLLBBB..', '...BBLLLLLBBB...', '.....BBBBBB.....'] },
   { day: '04-23', name: 'ほん', note: 'せかい 本の日', grid: [
-    '................', '...rrRRRRRRRR...', '...rrRRRRRRRRW..', '...yyRyyyyyyRW..',
-    '...rrRyNNNNyRW..', '...rrRyyyyyyRW..', '...rrRRRRRRRRW..', '...rrRRRRRRRRW..',
-    '...rrRRRRRRRRW..', '...rrRRRRRRRRW..', '...rrRRRRRRRRW..', '...yyRRRRRRRRW..',
-    '...rrRRRRRRRRW..', '....aWWWWWWWWa..', '.....aaaaaaaaa..', '................'] },
+    '................', '..KKKKKKKKKKKK..', '..KrrRRRRRRRRK..', '..KyyRyyyyyyRWK.',
+    '..KrrRyNNNNyRWK.', '..KrrRyyyyyyRWK.', '..KrrRRRRRRRRWK.', '..KrrRRRRRRRRWK.',
+    '..KrrRRRRRRRRWK.', '..KrrRRRRRRRRWK.', '..KrrRRRRRRRRWK.', '..KyyRRRRRRRRWK.',
+    '..KrrRRRRRRRRWK.', '...KWWWWWWWWWWK.', '....KKKKKKKKKK..', '................'] },
   { day: '04-24', name: 'おんぷ', grid: [
     '................', '.....KKKKKKKKKK.', '.....KKKKKKKKKK.', '.....K........K.',
     '.....K........K.', '.....K........K.', '.....K........K.', '.....K........K.',
@@ -538,13 +534,13 @@ const RAW = [
     'KKyyyyyyyyyyyyyK', '..KKKKKKKKKKyyyK', '............KKyK', '..............KK',
     '................', '................', '................', '................'] },
   { day: '04-28', name: 'ふうせん', grid: [
-    '......rrrr......', '.....rWRRRr.....', '....WWRRRRRr....', '...rWRRRRRRRr...',
-    '...rWRRRRRRRr...', '...rRRRRRRRRr...', '...rRRRRRRRRr...', '...rRRRRRRRRr...',
-    '...rRRRRRRRrr...', '....rRRRRRRr....', '....rrRrrrrr....', '......rrrr......',
-    '.......rr.......', '........K.......', '.......K........', '........K.......'] },
+    '.....KKKKKK.....', '....KRRRRRRK....', '...KRWWRRRRRK...', '..KRWWRRRRRRRK..',
+    '..KRWRRRRRRRrK..', '..KRRRRRRRRRrK..', '..KRRRRRRRRRrK..', '..KRRRRRRRRRrK..',
+    '..KRRRRRRRRrK...', '...KRRRRRRrK....', '....KRRRRrK.....', '.....KKRKK......',
+    '......KRK.......', '.......K........', '......K.........', '.......K........'] },
   { day: '04-29', name: 'ふたば', grid: [
-    '........', '........', '........', '.GGG....', 'GgggG...', 'GggggG..', '.GgggGG.', '...GGGGG',
-    '.......G', '.......G', '.......G', '...NNNNN', '..NNNNNN', '.NNNNNNN', '........', '........'] },
+    '........', '........', '.KKKK...', 'KGGGGK..', 'KGgggGK.', 'KGggggGK', '.KGgggGK', '..KKKKKG',
+    '......KG', '......KG', '...KKKGG', '..KNNNNN', '.KNNNNNN', '.KNNNNNN', '.KKKKKKK', '........'] },
   { day: '04-30', name: 'ショベルカー', grid: [
     '................', '.........KKKK...', '........KyyyyK..', '.......KyyKKyyK.',
     '..KKKKKyyK..KyK.', '..KLLLKyK...KyK.', '..KLLLKyK..KKKKK', '..KLLLKyK..KAAAK',
@@ -552,10 +548,10 @@ const RAW = [
     '.KKKKKKKKKK.....', 'KAAAAAAAAAAK....', '.KKKKKKKKKK.....', '................'] },
   /* ---------- 5がつ ---------- */
   { day: '05-01', name: 'すずらん', grid: [
-    '................', '................', '......DDD.......', '.....D.D.DD.....',
-    '....D.WWW.DD....', '....D.WWWWWWD...', '....D.WaWWWW.D..', '....D....WaWWWW.',
-    '.G..D.......WWW.', 'GGG.D..G....WaW.', 'GGG.D.GGG.......', 'GGGGD.GGGG......',
-    '.GGGD.GGGG......', '.GGGDGGGG.......', '..GG.GGG........', 'NNNNNNNNNNNNNNNN'] },
+    '................', '.....KKKKKK.....', '....KDDDDDDK....', '...KDKKWWKKDK...',
+    '...KDKWWWWKDK...', '...KDKWWWWKDK...', '..KKDKaWWaKDK...', '.KGGDKKKKKKWKK..',
+    'KGGGD.KGGKWWWWK.', 'KGGGDKGGGGKWWWK.', 'KGGGDKGGGGKaWaK.', '.KGGDKGGGGKKKK..',
+    '.KGGDKGGGK......', '..KKDKGGK.......', 'KKKKKKK.KKKKKKKK', 'NNNNNNNNNNNNNNNN'] },
   { day: '05-02', name: 'きゅうす', note: 'はちじゅうはちやの ころ', grid: [
     '................', '................', '.......KK.......', '......KnnK......',
     '....KKKKKKKK....', '...KNNNNNNNNK...', 'K..KNnNNNNNNK...', 'KK.KNnNNNNNNKKKK',
@@ -565,37 +561,35 @@ const RAW = [
     'y.......', 'yy......', '.yy.....', '..yy..yy', '...yyyyy', '..KKKKKK', '.KBBBaBB', 'KBBaBBBB',
     'KBBBBBaB', 'KyyyyyyY', 'KBBBKkkk', 'KyyyKkkk', 'KBBBKkkk', 'KyyyKKKK', '.KKKK...', '........'] },
   { day: '05-04', name: 'き', note: 'みどりの日', grid: [
-    '......GG', '....GGGG', '...GGGGG', '..GGGgGG', '.GGgGGGG', '.GGGGGGG', 'GGGGGGgG', 'GGgGGGGG',
-    'GGGGGGGG', '.GGGGGGG', '..GGGGGG', '......NN', '......NN', '......NN', '.....NNN', '....NNNN'] },
+    '....KKKK', '..KKGGGG', '.KGGgGGG', 'KGGGgGGG', 'KGGGGGGg', 'KGgGGGGG', 'KGGGGGGG', 'KGGGGgGG',
+    '.KGGGGGG', '..KKGGGG', '....KKKK', '.....KNN', '.....KNN', '....KNNN', '...KNNNN', '...KKKKK'] },
   { day: '05-05', name: 'こいのぼり', note: 'こどもの日', grid: [
-    '................', 'y...............', 'K...............', 'K..RRRRRRRRRRR..',
-    'K.RRWWRRyRRyRR.R', 'KRRWKWRRRRRRRRRR', 'KRRWWRRyRRyRR.RR', 'K.RRRRRRRRRRR...',
-    'K..BBBBBBBBBBB..', 'K.BBWWBBLBBLBB.B', 'KBBWKWBBBBBBBBBB', 'K.BBWWBBLBBLBB.B',
-    'K..BBBBBBBBBBB..', 'K...............', 'K...............', 'K...............'] },
+    'KK..............', 'KyK.KKKKKKKKK...', 'KKKRRRRRRRRRRK..', '.KWRKRRRRRRKRRK.',
+    '.KKRRRRRRRKRRK..', '.KKRRRRRRRRKRRK.', '.KKKKKKKKKKKKK..', '.KK.KKKKKKKKK...',
+    '.KKBBBBBBBBBBK..', '.KWKBBBBBBKBBBK.', '.KKBBBBBBBKBBK..', '.KKBBBBBBBBKBBK.',
+    '.KKKKKKKKKKKKK..', '.KK.............', '.KK.............', '.KK.............'] },
   { day: '05-06', name: 'かしわもち', grid: [
-    '................', '................', '....DDDDDDD.....', '..DDGGgGGGGDD...',
-    '.DGGGGgGGGgGGD..', 'DGGgGGGgGGgGGGD.', 'DGGGgGGGgGGGGGGD', 'DGaWWWWWWWWWWaGD',
-    'DaWWWWWWWWWWWWaD', 'DaWWWWWWWWWWWWaD', 'DGaWWWWWWWWWWaGD', '.DGaaaaaaaaaaGD.',
-    '..DDGGGGGGGGDD..', '....DDDDDDDD....', '................', '................'] },
+    '....KKKK', '..KKGGGG', '.KGgGGgG', 'KGGGGGGG', 'KGGKKKKK', 'KGWKKKKW', 'KWWWWWWW', 'KWWWWWWW',
+    'KWWWWWWW', 'KWWWWWWW', 'KGGWWWWW', '.KGGGGGG', '..KKGGGG', '....KKKK', '........', '........'] },
   { day: '05-07', name: 'テントウムシ', grid: [
-    '........', '.....K..', '......K.', '.....KKK', '...KKKKK', '..RRRRRK', '.RRKKRRK', '.RRKKRRK',
-    'RRRRRRRK', 'RKKRRRRK', 'RKKRRRRK', 'RRRRKKRK', '.RRRKKRK', '.RRRRRRK', '...RRRRK', '........'] },
+    '....KK..', '.....KK.', '....KKKK', '...KKKKK', '..KKKKKK', '.KRRRRKK', 'KRRKRRRK', 'KRRKRRRK',
+    'KRRRRRRK', 'KRRRRKRK', 'KRRRRKRK', 'KRRKRRRK', '.KRRRRKK', '..KRRRKK', '...KKKKK', '........'] },
   { day: '05-08', name: 'バラ', grid: [
     '.....KKKKKK.....', '....KRRrrRRK....', '...KRrRRRRrRK...', '...KRrRrrRrRK...',
     '...KRRrRRrRRK...', '...KrRRrrRRrK...', '....KrRRRRrK....', '.....KrrrrK.....',
     '.....GGGGGG.....', '.......G........', '..GG...G........', '.GgGG..G..GG....',
     '..GGG..G.GgGG...', '.......G.GGG....', '.......G........', '.......G........'] },
   { day: '05-09', name: 'ソフトクリーム', note: 'アイスクリームの日', grid: [
-    '.......W', '......WW', '.....WWW', '....WWWW', '...WWWWW', '..WWWWWW', '.WWWWWWW', '..WWWWWW',
-    '..nnnnnn', '...nnNnn', '...nNnnn', '....nnNn', '....nnnn', '.....nnn', '......nn', '.......n'] },
+    '......KK', '.....KWW', '....KWWW', '...KWWWW', '..KWWWWW', '.KWWWWWW', 'KWWWWWWW', 'KWWWWWWW',
+    '.KKKKKKK', '..KnnOnn', '..KOnnOn', '...KnnOn', '...KOnnO', '....KnnO', '.....KnO', '......KK'] },
   { day: '05-10', name: 'カーネーション', note: 'ははの日', move: 'sun-5-2', grid: [
-    '...R.RR.', '.RRRRRRR', 'R.RrRRRr', 'RRRRrRRR', '.RrRRRrR', 'RRRRRRRR', '.R.RRRRR', '...RRRRR',
-    '.....GGG', '.....GGg', '......GG', '.......G', '..G....G', '..GG...G', '...GG..G', '.......G'] },
+    '.KK.KK.K', 'KRRKRRKR', 'KRRRRRRR', 'KRRrRRrR', 'KRRRRRRR', '.KRRrRRR', '..KRRRRR', '...KKKKK',
+    '....KGGG', '.....KGG', '......KG', '...KK.KG', '..KGGKKG', '...KKGKG', '......KG', '......KK'] },
   { day: '05-11', name: 'ヨット', grid: [
-    '................', '.......K........', '......WK........', '.....WWK........',
-    '....WWWKR.......', '...WWWWKRR......', '..WWWWWKRRR.....', '.WWWWWWKRRRR....',
-    'WWWWWWWKRRRRR...', '.......K........', 'NNNNNNNNNNNNNNNN', '.NNNNNNNNNNNNNN.',
-    '..NNNNNNNNNNNN..', 'LLLLLLLLLLLLLLLL', 'LLLLLLLLLLLLLLLL', '................'] },
+    '.......KK.......', '......KWWK......', '.....KWWWK......', '....KWWWWK......',
+    '...KWWWWWK.KK...', '..KWWWWWWKKRRK..', '.KWWWWWWWKRRRRK.', 'KWWWWWWWWKRRRRRK',
+    'KKKKKKKKKKKKKKKK', '.KNNNNNNNNNNNNK.', '..KNNNNNNNNNNK..', '...KKKKKKKKKK...',
+    'BBBBBBBBBBBBBBBB', 'LLLLLLLLLLLLLLLL', 'BBBBBBBBBBBBBBBB', '................'] },
   { day: '05-12', name: 'ばんそうこう', grid: [
     '........', '........', '........', '........', '........', '..KKKKKK', '.KSSNSWW', 'KSNSSSWW',
     'KSSSNSWW', '.KSNSSWW', '..KKKKKK', '........', '........', '........', '........', '........'] },
@@ -620,46 +614,40 @@ const RAW = [
     '..KBBBBBBBBBBK..', '..KBBBBBBRRWBK..', '..KBBBBBBRRWBK..', '..KBBBBBBBBBBK..',
     '..KBBBBBBBBBBK..', '..KKKKKKKKKKKK..', '...KK......KK...', '................'] },
   { day: '05-17', name: 'フライドポテト', grid: [
-    '...y...Y', '...y.y.Y', '..Yy.yYY', '..YyyyYY', '..YyYyYy', '.KKKKKKK', '.KRRRRRR', '..KRRRRR',
-    '..KRRRRR', '..KRRRRR', '...KRRRR', '...KRRRR', '...KKKKK', '........', '........', '........'] },
+    '.KK.KK.K', 'KyyKyyKy', 'KyyKyyKy', 'KyyKyyKy', 'KyyKyyKy', 'KKKKKKKK', 'KRRRRRRR', '.KRRRRRR',
+    '.KRRRRRR', '.KRRRRRR', '..KRRRRR', '..KRRRRR', '..KRRRRR', '...KKKKK', '........', '........'] },
   { day: '05-18', name: 'きょうりゅう', note: 'はくぶつかんの日', grid: [
     '................', '..KKK...........', '.KGGGK..........', '.KGKGGK.........',
     '..KKGGK.........', '....KGK.........', '....KGK.........', '....KGGK........',
     '....KGGKKKKKK...', '...KGGGGGGGGGKK.', '..KGGgGGGgGGGGGK', '..KGGGGGGGGGGKKK',
     '..KGGKKKKKKGGK..', '..KGGK....KGGK..', '..KKKK....KKKK..', '................'] },
   { day: '05-19', name: 'メロン', grid: [
-    '.......KK.......', '.....DDDDDD.....', '....KKKggKKK....', '...KgegegegeK...',
-    '..KgegggegggeK..', '.KgegegegegegeK.', '.KegggegggegggK.', '.KgegegegegegeK.',
-    'KgggegggegggeggK', 'KegegegegegegegK', '.KegggegggegggK.', '.KgegegegegegeK.',
-    '.KggegggegggegK.', '..KegegegegegK..', '...KggegggegK...', '....KKKegKKK....'] },
+    '......KK', '.....KDD', '....KKKK', '..KKgGgG', '.KgGgGgG', '.KGgGgGg', 'KgGgGgGg', 'KGgGgGgG',
+    'KgGgGgGg', 'KGgGgGgG', 'KgGgGgGg', '.KGgGgGg', '.KgGgGgG', '..KKgGgG', '....KKKK', '........'] },
   { day: '05-20', name: 'キウイ', grid: [
-    '.......NN.......', '....NNNGGNNN....', '...NGGGGGGGGN...', '..NGGGGggGGGGN..',
-    '.NGGGggKgggGGGN.', '.NGGgKgggKggGGN.', '.NGGKggeeggKGGN.', 'NGGgggeeeegggGGN',
-    'NGGgggeeeegggGGN', '.NGGKggeeggKGGN.', '.NGGggKgggKgGGN.', '.NGGGgggKggGGGN.',
-    '..NGGGGggGGGGN..', '...NGGGGGGGGN...', '....NNNGGNNN....', '.......NN.......'] },
+    '....KKKK', '..KKNNNN', '.KNNGGGG', '.KNGGGgG', 'KNGGgKgg', 'KNGgKgee', 'KNGggKee', 'KNGgKgee',
+    'KNGgKgee', 'KNGggKee', 'KNGgKgee', 'KNGGgKgg', '.KNGGGgG', '.KNNGGGG', '..KKNNNN', '....KKKK'] },
   { day: '05-21', name: 'ハチドリ', grid: [
     '................', '..........K.....', '.........KLK....', '........KLLK....',
     '.....KKKLLK.....', '....KGGKLK......', 'KKKKGKGGGK......', '....KRRGGGK.....',
     '.....KGGGGGK....', '......KGGGGGK...', '.......KGGGKK...', '........KKKGK...',
     '..........KGK...', '...........KK...', '................', '................'] },
   { day: '05-22', name: 'ほうせき', grid: [
-    '.............W..', '............WWW.', '....WWLLLLBB.W..', '...WWWLLLLBBB...',
-    '..WWLLLLLLLLBB..', '.WLLLLLLLLLLLLB.', '..WLLLLLLLLLLB..', '...WLLLLLLLLB...',
-    '....WLLLLLLB....', '.....WLLLLB.....', '......WLLB......', '.......LB.......',
-    '................', '................', '................', '................'] },
+    '................', '...KKKKKKKKKK...', '..KLLLLLLLLLLK..', '.KLWWLLLLLLBBLK.',
+    'KLWLLLLLLLLBBBLK', 'KKKKKKKKKKKKKKKK', '.KLLLLLLLLBBBLK.', '..KLLLLLLBBBLK..',
+    '...KLLLLBBBLK...', '....KLLBBBLK....', '.....KBBBLK.....', '......KBBK......',
+    '.......KK.......', '................', '................', '................'] },
   { day: '05-23', name: 'カメ', note: 'せかいカメの日', grid: [
-    '................', '................', '................', '................',
-    '.....GGGGG......', '...GGgGGgGGG....', '..GGgggGgggGG...', '.GGGGgGGGgGGGnn.',
-    '.GGGGGGGGGGGGnKn', '.NNNNNNNNNNNNnnn', '..nn......nn....', '................',
-    '................', '................', '................', '................'] },
+    '................', '................', '................', '....KKKKKKK.....',
+    '..KKGGGGGGGKK...', '.KGGDGGDGGDGGK..', '.KGGDGGDGGDGGKK.', 'KGGGGGGGGGGGGnKK',
+    'KKKKKKKKKKKKnnKn', 'KNNNNNNNNNNKnnnK', '.KKKKKKKKKKKKKK.', '..KnnK....KnnK..',
+    '..KKKK....KKKK..', '................', '................', '................'] },
   { day: '05-24', name: 'サッカーボール', grid: [
     '........', '.....KKK', '...KKWWK', '..KWWWKK', '.KWWWWWK', '.KKWWWWW', 'KKKKWWWW', 'KKKWWWKK',
     'KWWWWKKK', 'KWWWWWKK', 'KWWWWWWW', '.KKWWWWW', '.KKKWWWK', '..KKWWKK', '...KKWWK', '.....KKK'] },
   { day: '05-25', name: 'プリン', grid: [
-    '........N.......', '.......RR.......', '......WRrW......', '.....NNNNNN.....',
-    '....NnnNNNNN....', '....NNNNNNNN....', '....yNNyyyNY....', '...yWyNyyyyYY...',
-    '...yWyyyyyyyY...', '...yyyyyyyyyY...', '..yWyyyyyyyyYY..', '..yyyyyyyyyyYY..',
-    '..YYYYYYYYYYYY..', '.WWWWWWWWWWWWWW.', '..aaaaaaaaaaaa..', '................'] },
+    '......KK', '.....KRR', '.....KRR', '....KKKK', '...KNNNN', '..KNNNNN', '..Kyyyyy', '..KyyWyy',
+    '.Kyyyyyy', '.Kyyyyyy', '.Kyyyyyy', 'Kyyyyyyy', 'KKKKKKKK', 'KWWWWWWW', '.Kaaaaaa', '..KKKKKK'] },
   { day: '05-26', name: 'イルカ', grid: [
     '................', '................', '................', '.......K........',
     '......KLK.......', '.....KLLK.......', '..KKKLLLLKKK....', '.KLLLLLLLLLLKK.K',
@@ -689,10 +677,10 @@ const RAW = [
     '........', '...KKKK.', '.KKLLLLK', 'KLLLLLLL', 'KLLLLLLL', 'KLLKLLLL', '.KKKLLLL', '...KLLLy',
     '...KLLLL', '...KLLLL', '...KLLLL', '...KLLLL', '...KLLLL', '...KLLLL', '...KKKKK', '........'] },
   { day: '06-02', name: 'カタツムリ', grid: [
-    '................', '................', '................', '.......OOOO.....',
-    '.....OOOOOOOO...', '....OONNNNNOOO..', '....ONOOOONNOO..', 'K..KONONNOONOO..',
-    '.K.KONONOONOOO..', '..nnONOONNOOOO..', '.nnnnOOOOOOOOnn.', 'nnnnnnnnnnnnnnnn',
-    '.nnnnnnnnnnnnnn.', '................', '................', '................'] },
+    '................', '................', '......KKKKKK....', '....KKOOOOOOKK..',
+    '...KOOOKKKKOOOK.', '..KOOOKOOOOOKOK.', 'K.KOOOKOKKKOKOK.', 'K.KOOOKOKOKOKOK.',
+    'KKKOOOKOOOOOKOK.', 'KnKOOOOOKKKOOOK.', 'KnnKOOOOOOOOOK..', 'KnnnKKKKKKKKKK..',
+    'KnnnnnnnnnnnnnK.', '.KKKKKKKKKKKKK..', '................', '................'] },
   { day: '06-03', name: 'アジサイ', grid: [
     '.....KKKKKK.....', '...KKBvvLLLKK...', '..KLWLLBWvWLWK..', '.KLLLLBBvvLLLLK.',
     'KBWvWLWLLBWvWLWK', 'KBvvLLLLBBvvLLLK', 'KLLBWvWLWLLBWvWK', 'KLBBvvLLLLBBvvLK',
@@ -712,11 +700,13 @@ const RAW = [
     '..KyyyyK........', '..KyyyyKKKK.....', '..KyyyyyyyyKK...', '..KyyyyyyyyyyK..',
     '..KYYYYYYYYYYYK.', '..KKKKKKKKKKKKK.', '................', '................'] },
   { day: '06-07', name: 'サクランボ', grid: [
-    '......GN', '......N.', '.....N..', '....N...', '...N....', '..N.....', '.RRRR...', 'RRWRRR..',
-    'RWRRRR..', 'RRRRRR..', 'RRRRRR..', '.RRRR...', '........', '........', '........', '........'] },
+    '.......KK.......', '......KGGK......', '.....KGGGGK.....', '....KKK..KKK....',
+    '...KGK....KGK...', '..KGK......KGK..', '..KKK......KKK..', '.KRRRK....KRRRK.',
+    'KRWWRRK..KRWWRRK', 'KRWRRRK..KRWRRRK', 'KRRRRRK..KRRRRRK', 'KRRRRrK..KRRRRrK',
+    '.KRRrK....KRRrK.', '..KKK......KKK..', '................', '................'] },
   { day: '06-08', name: 'ホタル', grid: [
-    '....K...', '.....K..', '......KK', '.....KRR', '.....KRR', '.....KKK', '..K.KKKK', '....KkKK',
-    '..K.KkKK', '....KkKK', '...yyyyy', '..yyyYYY', '..yyyYYY', '...yyyyy', '.....yyy', '........'] },
+    '.....KK.', '......KK', '....KKKK', '...KRRRR', '...KRKKR', '..KKKKKK', '.KKKKKKK', '.KKKWWKK',
+    '.KKKKKKK', '..KKKKKK', '..Kyyyyy', '.Kyyyyyy', '.KyyWyyy', '..Kyyyyy', '...KKKKK', '........'] },
   { day: '06-09', name: 'ドラム', grid: [
     '..N..........N..', '...N........N...', '....N......NN...', '.....NKKKKNN....',
     '..KKKWNWWWNKKK..', '.KWWWWWNWNWWWWK.', 'KWWWWWWWWWWWWWWK', 'KRWWWWWWWWWWWWRK',
@@ -728,10 +718,8 @@ const RAW = [
     '.RWWWWWWWWWWWWR.', '.RWWWWWWWWWWWWR.', '..RWWWWWWWWWWR..', '...RWWWKKWWWR...',
     '....RRRRRRRR....', '...KK......KK...', '................', '................'] },
   { day: '06-11', name: 'かさ', note: 'にゅうばいの ころ', grid: [
-    '................', '.......KK.......', '....RRRRRRRR....', '..RRRRRRRRRRRR..',
-    '.RRRRRRRRRRRRRR.', 'RRRRRRRRRRRRRRRR', 'RRRRRRRRRRRRRRRR', 'R...RR.KK.RR...R',
-    '.......KK.......', '.......KK.......', '.......KK.......', '.......KK.......',
-    '.......KK.......', '...KK..KK.......', '....KKKK........', '................'] },
+    '.......K', '.....KKK', '...KKRRR', '..KRRRRR', '.KRRRRRR', 'KRRRRRRR', 'KRRRRRRR', 'KKKKKKKK',
+    '.......K', '.......K', '.......K', '.......K', '.....K.K', '.....K.K', '.....KKK', '........'] },
   { day: '06-12', name: 'てるてるぼうず', grid: [
     '.......K', '.......K', '.....KKK', '....KWWW', '...KWWWW', '...KWWWW', '...KWWWW', '....KWWW',
     '.....RRR', '....KWWW', '...KWWWW', '..KWWWWW', '.KWWWWWW', 'KWaWWaWW', 'KK.KK.KK', '........'] },
@@ -739,24 +727,26 @@ const RAW = [
     '.KK.....', 'KRRK....', 'KRKRK...', 'KRRRK..K', '.KRRRKKR', '...KRKRR', '....KRRR', '..K.KrRR',
     '...KKRRR', '..K.KrRR', '....KRRR', '....KrRR', '.....KRR', '....KRRR', '...KRRrR', '...KKKKK'] },
   { day: '06-14', name: 'サカナ', grid: [
-    '................', '................', '................', '......LLLL......',
-    '....LLLLLLLL...L', '..LLLLLLLLLLL.LL', '.LLWKLLLBLLLLLLL', 'LLLWWLLBLLLLLLL.',
-    'LLLLLLLBLLLLLLL.', '.LLLLLLLBLLLLLLL', '..LLLLLLLLLLL.LL', '....LLLLLLLL...L',
-    '......LLLL......', '................', '................', '................'] },
+    '................', '................', '................', '......KKKKK.....',
+    '....KKLLLLLKK...', '...KLLLLLLLLLK.K', '..KLLWLLLLLLLKBL', '.KLLKWLLLLLLLKKL',
+    'KLLLLLLLLLLLLKKL', '.KLLLLLLLLLLLKKL', '..KLLLLLLLLLLKBL', '...KLLLLLLLLLK.K',
+    '....KKLLLLLKK...', '......KKKKK.....', '................', '................'] },
   { day: '06-15', name: 'レインコート', grid: [
     '....KKKK', '...Kyyyy', '..KyyKKK', '..KyKkkk', '..KyKkkk', '..KyyKKK', '.KyyyyyK', 'KyKyyyyB',
     'KyKyyyyK', 'KyKyyyyB', 'KyKyyyyK', 'KKKyyyyB', '..KyyyyK', '.KyyyyyB', '.KKKKKKK', '........'] },
   { day: '06-16', name: 'にじ', grid: [
-    '........', '........', '........', '.....RRR', '...RROOO', '..RROyyy', '..ROyyGG', '.ROyyGLL',
-    '.ROyGLVV', 'ROyyGLV.', 'ROyGLV..', 'WWWWW...', 'WWWWWW..', '.WWWW...', '........', '........'] },
+    '................', '................', '....KKKKKKKK....', '..KKRRRRRRRRKK..',
+    '.KRRROOOOOORRRK.', '.KRROOyyyyOORRK.', 'KRROOyyGGyyOORRK', 'KROOyGGBBGGyOORK',
+    'KROOyGBKKBGyOORK', 'KKKKyGB..BGyKKKK', 'KWWWKGB..BGKWWWK', 'KWWWWK....KWWWWK',
+    'KWWWWK....KWWWWK', '.KKKK......KKKK.', '................', '................'] },
   { day: '06-17', name: 'ネクタイ', note: 'ちちの日', move: 'sun-6-3', grid: [
     'KaWWWWKKKKWWWWaK', '.KaWWKBBBBKWWaK.', '..KaWKBBBBKWaK..', '...KaKBBBBKaK...',
     '....KKKBBKKK....', '.....KByBBK.....', '....KByBBByK....', '....KyBBByBK....',
     '...KyBBByBBBK...', '...KBBByBBByK...', '...KBByBBByBK...', '...KByBBByBBK...',
     '....KBBByBBK....', '.....KByBBK.....', '......KBBK......', '.......KK.......'] },
   { day: '06-18', name: 'おにぎり', note: 'おにぎりの日', grid: [
-    '........', '.......W', '......WW', '.....WWW', '....WWWW', '....WWWW', '...WWWWW', '...WWWWW',
-    '..WWWWWW', '..WWWKKK', '.WWWWKKK', '.WWWWKKK', 'WWWWWKKK', 'WWWWWKKK', '.WWWWKKK', '........'] },
+    '......KK', '.....KWW', '....KWWW', '...KWWWW', '..KWWWWW', '..KWWWWW', '.KWWWWWW', '.KWWWWWW',
+    'KWWWWKKK', 'KWWWWKKK', 'KWWWWKKK', 'KWWWWKKK', 'KWWWWKKK', '.KKKKKKK', '........', '........'] },
   { day: '06-19', name: 'みずでっぽう', grid: [
     '................', '................', '................', '...KKK..........',
     '..KLLLK.........', '..KLLLKKKKKKK...', '.KGGGGGGGGGGGK.L', '.KGGGGGGGGGGGKL.',
@@ -768,10 +758,8 @@ const RAW = [
     '.KRRrrraKrrrRRK.', '.KRRrraaaarrRRK.', '.KRRrraaaarrRRK.', '.KRRrrraarrrRRK.',
     '..KRRrrrrrrRRK..', '..KRRRrrrrRRRK..', '...KRRRRRRRRK...', '....KKRRRRKK....'] },
   { day: '06-21', name: 'たいよう', note: 'げしの ころ', grid: [
-    '.......OO.......', '.......OO.......', '..OO........OO..', '..OO.YYyyYY.OO..',
-    '....YWWyyyyY....', '...YWWyyyyyyY...', '...YyyyyyyyyY...', 'OO.yyyyyyyyyy.OO',
-    'OO.yyyyyyyyyy.OO', '...YyyyyyyyyY...', '...YyyyyyyyyY...', '....YyyyyyyY....',
-    '..OO.YYyyYY.OO..', '..OO........OO..', '.......OO.......', '.......OO.......'] },
+    '......KK', '......KO', '.KK..KKK', '.KOKKyyy', '..KKyyyy', '..KyyWyy', 'KKKyyyyy', 'KOOyyyyy',
+    'KOOyyyyy', 'KKKyyyyy', '..Kyyyyy', '..KKyyyy', '.KOKKyyy', '.KK..KKK', '......KO', '......KK'] },
   { day: '06-22', name: 'アイスキャンディー', grid: [
     '...KKKKKK.......', '..KLLLLLLK......', '..KLlLLLLLK.....', '..KLlLLLLLLK....',
     '..KLlLLLLLLLKK..', '..KLlLLLLLLLLK..', '..KLLLLLLLLLLK..', '..KLLLLLLLLLLK..',
@@ -783,10 +771,8 @@ const RAW = [
     'KRRRRRrrrrRRRRRK', 'KRRRRRrrrrRRRRRK', '.KRRRRRrrRRRRRK.', '.KRRRRRRRRRRRRK.',
     '.KRRRRRRRRRRRRK.', '..KRRRRRRRRRRK..', '..KRRRRRRRRRRK..', '...KKKKKKKKKK...'] },
   { day: '06-24', name: 'ユーフォー', note: 'ユーフォーの日', grid: [
-    '................', '................', '................', '................',
-    '......LLLL......', '.....LWLLLL.....', '....LWLLLLLL....', '....LLLLLLLL....',
-    '..aaaaaaaaaaaa..', '.aWaaaaaaaaaaaA.', 'AAyAAAyAAAyAAAyA', '.AAAAAAAAAAAAAA.',
-    '....AAAAAAAA....', '................', '................', '................'] },
+    '.....KKK', '....KLLL', '...KLWLL', '...KLLLL', '..KKKKKK', '.KAAAAAA', 'KAAAAAAA', 'KAyAAyAA',
+    'KAAAAAAA', '.Kaaaaaa', '..KKKKKK', '........', '........', '........', '........', '........'] },
   { day: '06-25', name: 'サンダル', grid: [
     '.....KKK', '....KLLL', '...KLLLR', '...KLLRL', '...KLRLL', '...KRLLL', '...KLLLL', '....KLLL',
     '....KLLL', '....KLLL', '...KLLLL', '...KLLLL', '...KLLLL', '....KLLL', '.....KKK', '........'] },
@@ -826,10 +812,8 @@ const RAW = [
     '..W........BLLB.', '...........BLLLB', 'BB........BLLLLB', 'LLBBB...BBLLLLLL',
     'LLLLLBBBLLLLLLLL', 'LLLLLLLLLLLLLLLL', 'BBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBB'] },
   { day: '07-04', name: 'ハンバーガー', grid: [
-    '................', '....YYYYYYYY....', '..YYYYYYYYYYYY..', '.YYYWYYYYYWYYYY.',
-    '.YYYYYYYYYYYYYY.', 'YYYYYYYYYYYYYYYY', 'GGGGGGGGGGGGGGGG', '.GGRRRRRRRRRRGG.',
-    'RRRRRRRRRRRRRRRR', 'YYYYYYYYYYYYYYYY', 'NNNNNNNNNNNNNNNN', 'NNNNNNNNNNNNNNNN',
-    '.YYYYYYYYYYYYYY.', '..YYYYYYYYYYYY..', '....YYYYYYYY....', '................'] },
+    '....KKKK', '..KKOOOO', '.KOOWOOO', 'KOOOOOOO', 'KKKKKKKK', 'KGgGGgGG', 'KRRRRRRR', 'Kyyyyyyy',
+    'KNNNNNNN', 'KNNNNNNN', 'KKKKKKKK', '.KOOOOOO', '..KOOOOO', '...KKKKK', '........', '........'] },
   { day: '07-05', name: 'ふうりん', grid: [
     '.......K', '.......K', '.....KKK', '....Klll', '...Kllll', '...Kllll', '..KRlRlR', '..Klllll',
     '..KLLLLL', '.......K', '.......K', '.......y', '.......y', '.......y', '.......y', '........'] },
@@ -839,13 +823,13 @@ const RAW = [
     '.KBBBBvvvvBBBBK.', '.KBBBvvBBvvBBBK.', '..KBBvBBBBvBBK..', '...KvvBBBBvvK...',
     '...GKBBBBBBKGG..', '.GGG.KKGKKKGGG..', '..GG...G....G...', '.......G........'] },
   { day: '07-07', name: 'ささかざり', note: 'たなばた', grid: [
-    '.......D........', '...GGG.D.GGG....', '..R..GGDGG...y..', '..R....D.....y..',
-    '..R.GGGDGGG..y..', '.....B.D.P......', '..GG.B.DDP.GG...', '...GGB.D.PGG....',
-    '...y...D....R...', '...y.GGDGG..R...', '...y...D....R...', '.GGG...D...GGG..',
-    '...GG..D..GG....', '.......D........', '.......D........', '.......D........'] },
+    '.......KK.......', '.....KKGGK......', '....KGGKGK.KK...', '....KK.KGKKGGK..',
+    '..KKK..KGKGGK...', '.KRRK..KGKKK....', '.KRRK..KGK.KKK..', '..KKK..KGKKyyK..',
+    '.......KGKKyyK..', '..KKK..KGK.KKK..', '.KLLK..KGK......', '.KLLK..KGK.KKK..',
+    '..KKK..KGKKPPK..', '.......KGKKPPK..', '.......KGK.KKK..', '.......KKK......'] },
   { day: '07-08', name: 'ほし', grid: [
-    '.......y', '.......y', '......yy', '......yy', '.....yyy', 'yyyyyyyy', '.yyyyyyy', '..yyyyyy',
-    '...yyyyy', '...yyyyy', '..yyyyyy', '..yyy...', '.yyy....', '.yy.....', 'y.......', '........'] },
+    '.......K', '......Ky', '......Ky', '.....Kyy', '.....KyW', 'KKKKKyyW', 'Kyyyyyyy', '.Kyyyyyy',
+    '..Kyyyyy', '...Kyyyy', '..KyyyyY', '..KyyyyY', '.KyyyKYY', '.KyyK.KY', '.KKK...K', '........'] },
   { day: '07-09', name: 'ほおずき', grid: [
     '.......NN.......', '......KNNK......', '.....KyOOOK.....', '....KyoOOoOK....',
     '...KyoOooOoOK...', '..KyooOooOooOK..', '.KyyoOOooOOoOOK.', 'KyyooOOooOOooOOK',
@@ -874,11 +858,11 @@ const RAW = [
     '........', '....KKKK', '...KAkkk', '...KKkkk', '..KlKkkk', '.KllKkkk', 'KlllKkkk', 'KlKlKkkk',
     'KllKlKkk', 'KlllKKkk', 'KllllKkk', '.KlllKkk', '.KllllKk', '..KlllKK', '...KKKK.', '........'] },
   { day: '07-16', name: 'トウモロコシ', grid: [
-    '......KK', '.....KyY', '.....KyY', '....KyYy', '....KYyY', '....KyYy', '..G.KYyY', '..GGKyYy',
-    '...GGYyY', '...GGGyY', '....GGGy', '....GGGG', '.....GGG', '.....GGG', '......GG', '.......G'] },
+    '......KK', '.....Kyy', '....KyYy', '....KYyy', '....KyYy', '....KYyy', '..KKKyYy', '.KGGKYyy',
+    '.KGGKyYy', '..KGGKyy', '..KGGKyy', '...KGGKy', '...KGGGG', '....KGGG', '.....KGG', '......KK'] },
   { day: '07-17', name: 'ハス', grid: [
-    '.......P', '......PP', '..P..PpP', '..PP.PpP', '..PPPPpP', '.P.PpPpP', '.PPPpPPP', '..PPPPPP',
-    '...PPPPP', '.GGG..GG', 'GGgGGGGG', 'GGGGGgGG', '.GGGGGGG', 'LLLLLLLL', 'LLLLLLLL', '........'] },
+    '......KK', '.....KPP', '...KKKPP', '..KPPKPP', '.KPPpKPP', 'KPPppKPP', 'KPPPpKPP', '.KPPPPPP',
+    '..KKKKKK', '.KGGGGGG', 'KGGgGGGG', 'KGGGGGGG', 'KKKKKKKK', 'LLLLLLLL', 'BBBBBBBB', '........'] },
   { day: '07-18', name: 'エダマメ', grid: [
     '................', '................', 'D...............', 'DKKK..KKK..KKK..',
     'KGgGKKGgGKKGgGK.', 'KGGGGGGGGGGGGGK.', '.KKKKKKKKKKKKK..', '................',
@@ -890,11 +874,11 @@ const RAW = [
     'KDGGGGGGGGGGGGDK', '.KDDDDDDDDDDDDK.', '..KKKKKKKKKKKK..', '................',
     '................', '................', '................', '................'] },
   { day: '07-20', name: 'ロケット', note: '人が はじめて 月に ついた日', grid: [
-    '.......R', '......RR', '.....RRR', '.....WWW', '....WWWW', '....WWLL', '....WLLW', '....WWLL',
-    '....WWWW', '...RWWWW', '..RRWWWW', '.RRRWWWW', 'RRRR.WWW', 'RR...KKK', '......YY', '.......R'] },
+    '.......K', '......KR', '.....KRR', '....KRRR', '....KKKK', '....KWWW', '....KWWL', '....KWLW',
+    '....KWWL', '...KKWWW', '..KRKWWW', '.KRRKWWW', 'KRRRKWWW', 'KKKKKKKK', '.....KOO', '......Ky'] },
   { day: '07-21', name: 'クラゲ', grid: [
-    '........', '....KKKK', '..KKllll', '.Kllllll', 'Kllvvlll', 'Kllvvlll', 'Klllllll', '.KlKlKlK',
-    '..v..v.v', '...v.v..', '..v..v.v', '...v..v.', '..v..v.v', '...v..v.', '........', '........'] },
+    '....KKKK', '..KKllll', '.KlWllll', 'Klllllll', 'KllLllll', 'Klllllll', 'Klllllll', '.KKKKKKK',
+    '..KvKvKv', '.KvKvKvK', '..KvKvKv', '.KvKvKvK', '..KvKvKv', '.KvKvKvK', '..KK.K.K', '........'] },
   { day: '07-22', name: 'むぎわらぼうし', grid: [
     '................', '................', '......KKKK......', '.....KyyyyK.....',
     '....KyyyynyK....', '...KyynyyyyyK...', '...KyyyyyynyK...', '..KKRRRRRRRRKK..',
@@ -904,8 +888,8 @@ const RAW = [
     '.......D', '......DD', '....DGGG', '...DGDGD', '....Kuuu', '...Kuuuu', '...Kuuuu', '..Kuvuuu',
     '..Kuvuuu', '..Kuvuuu', '..Kuuuuu', '..Kuuuuu', '..Kuuuuu', '...Kuuuu', '....KKKK', '........'] },
   { day: '07-24', name: 'イカ', grid: [
-    '......WW', '.....WWW', '...WWWWW', '..WWWWWW', 'WWWWWWWW', '..WWWWWW', '...WWWWW', '...WKWWW',
-    '...WWWWW', '...WWWWW', '...WW.WW', '..W..W.W', '..W..W.W', '.W...W..', '........', '........'] },
+    '......KK', '.....KWW', '....KWWW', '...KWWWW', '..KWWWWW', '.KWWWWWW', 'KWWWWWWW', '.KKKWWWW',
+    '...KWWWW', '...KWWKW', '...KWWWW', '...KKKKK', '..KWKWKW', '.KWKWKWK', '.KK.K.K.', '........'] },
   { day: '07-25', name: 'かきごおり', note: 'かきごおりの日', grid: [
     '........', '......WW', '....WWRR', '...WRRRR', '..WRRRRW', '.WRRRWRR', '.WWRRRRR', 'KKKKKKKK',
     '.Kllllll', '..Klllll', '...Kllll', '....KKKK', '......Kl', '....KKll', '...KKKKK', '........'] },
@@ -915,8 +899,10 @@ const RAW = [
     'KkkkkkkkkkkkkkkK', '.KkRkkkkkkkkRkK.', '.KkkkkkkkkkkkkK.', '..KkkkkkkkkkkK..',
     '...KKKKKKKKKK...', '....KkkkkkkK....', '....KKKKKKKK....', '................'] },
   { day: '07-27', name: 'スイカ', note: 'スイカの日', grid: [
-    '........', '........', '........', '........', 'RRRRRRRR', 'RRRKRRRR', 'WRRRRRKR', 'GWRRRRRR',
-    '.GWRRKRR', '.GWWRRRR', '..GWWRRR', '...GWWWW', '....GGGG', '........', '........', '........'] },
+    '................', '................', '................', 'KKKKKKKKKKKKKKKK',
+    'KRRRRRRRRRRRRRRK', 'KRRKRRRKRRRKRRRK', '.KRRRRRRRRRRRRK.', '.KRRRKRRRRKRRRK.',
+    '..KRRRRRRRRRRK..', '..KWWWWWWWWWWK..', '...KGGGGGGGGK...', '....KGGGGGGK....',
+    '.....KKKKKK.....', '................', '................', '................'] },
   { day: '07-28', name: 'むしかご', grid: [
     '................', '....KKKKKKKK....', '...K........K...', '..KKKKKKKKKKKK..',
     '..KGGGGGGGGGGK..', '..KG.a.a.a.aGK..', '..KG.a.a.a.aGK..', '..KG.akka.a.GK..',
@@ -939,61 +925,59 @@ const RAW = [
     '......KK......KK', '................', 'LLLLLLLLLLLLLLLL', 'BBBBBBBBBBBBBBBB'] },
   /* ---------- 8がつ ---------- */
   { day: '08-01', name: 'はなび', grid: [
-    '.......W........', '.....W.W..W.....', '..W..L.y..O..W..', '...W..Ly.O..W...',
-    '....P.Ly.O.v....', '.Wy..PLyOOv..yW.', '...yyyPLOvyyy...', '.....yyyyyy.....',
-    'WWRRRRRyyyyRRRWW', '...yyyvOyPyyy...', '.Wy..vOOyLP..yW.', '....v.O.yL.P....',
-    '...W..O.yL..W...', '..W..O..y.L..W..', '.....W..W.W.....', '........W.......'] },
+    '....KKKK', '..KKBBBB', '.KBBByBB', 'KBBPBBBy', 'KBBBBPBy', 'KBBWBBBy', 'KBBBBWBy', 'KBRRByyW',
+    'KBRRByyW', 'KBBBBWBy', 'KBBWBBBy', 'KBBBBPBy', 'KBBPBBBy', '.KBBByBB', '..KKBBBB', '....KKKK'] },
   { day: '08-02', name: 'カニ', grid: [
-    '........', '.RR.....', 'R..R....', 'RRRR....', '.RR..K..', '..R..R..', '..RRRRRR', '.RRRRRRR',
-    'RRRRRRRR', 'RRRRRRRR', '.RRRRRRR', 'R.RRRRRR', 'R..R.R..', '...R.R..', '........', '........'] },
+    '.KK.KK..', 'KRKKRK..', 'KRRRRK.K', 'KRRRRKKW', '.KKRRK.K', '...KKKRR', '..KRRRRR', '.KRRRRRR',
+    'KKRRRRRR', 'K.KRRRRR', 'KKKRRRRR', 'K..KRRRR', 'KK..KKKK', '..K.K...', '..K.K...', '........'] },
   { day: '08-03', name: 'はさみ', note: 'はさみの日', grid: [
-    '...A....', '...AA...', '....AA..', '.....AA.', '......AA', '.......K', '......AA', '.....RR.',
-    '....RR..', '..RRRRR.', '.RR...R.', '.R....R.', '.RR...R.', '..RRRRR.', '........', '........'] },
+    '....KK..', '....KAK.', '....KAAK', '.....KAK', '.....KAA', '......KA', '......KK', '......KK',
+    '....KKRK', '...KRRRK', '..KRRKRR', '..KRK.KR', '..KRRKRR', '...KRRRK', '....KKK.', '........'] },
   { day: '08-04', name: 'はし', note: 'はしの日', grid: [
     '................', '.............RR.', '............RR..', '...........RR.RR',
     '..........RR.RR.', '.........NN.RR..', '........NN.RR...', '.......NN.NN....',
     '......NN.NN.....', '.....NN.NN......', '....NN.NN.......', '...NN.NN........',
     '..NN.NN...AAA...', '.NN.NN...AAAAA..', '...NN...........', '..NN............'] },
   { day: '08-05', name: 'タコ', grid: [
-    '........', '....RRRR', '..RRRRRR', '.RRRRRRR', '.RRRRRRR', 'RRRRRRRR', 'RRWWRRRR', 'RRWKRRRR',
-    'RRRRRRRR', '.RRRRRRR', 'RRRRRRRR', 'RR.RR.RR', 'R..R..R.', 'RR.RR.R.', '........', '........'] },
+    '....KKKK', '..KKRRRR', '.KRWWRRR', '.KRWRRRR', 'KRRRRRRR', 'KRRRRRRR', 'KRRWWRRR', 'KRRWKRRR',
+    'KRRRRRRR', '.KRRRRRR', '..KKRRRR', '.KRKRRRR', 'KRKRKRRK', 'KRKRKRRK', '.K.K.KK.', '........'] },
   { day: '08-06', name: 'ひまわり', grid: [
-    '......yy', '...y.yyy', '..yyyyyy', '.yyyyNNN', 'yyyyNNNN', 'yyyyNNNN', '.yyyyNNN', '..yyyyyy',
-    '...y.yyy', '.......G', '..GG...G', '...GG..G', '.....GGG', '.......G', '.......G', '........'] },
+    '....KK.K', '..KKyyKy', '.KyyKKyy', '.KyKNNNN', 'KyyKNNkN', 'KyKNNkNN', 'KyyKNNkN', '.KyKNNNN',
+    '.KyyKKyy', '..KKyyKy', '....KKKK', '...KK.KG', '..KGGKKG', '...KGGGG', '......KG', '......KK'] },
   { day: '08-07', name: 'バナナ', note: 'バナナの日', grid: [
-    '................', '................', '............NN..', '...........yyN..',
-    '..........yyy...', '.........yyyy...', '........yyyyY...', '.......yyyyY....',
-    '......yyyyY.....', '....yyyyyY......', '.yyyyyyYY.......', 'NyyyyYY.........',
-    '.YYYY...........', '................', '................', '................'] },
+    '................', '................', '............KK..', '...........KNNK.',
+    '..........KyyK..', '..........KyyK..', '.........KyyyK..', '........KyyyyK..',
+    '.......KyyyyK...', '......KyyyyK....', '....KKyyyyK.....', '..KKyyyyyK......',
+    '.KyyyyyyK.......', '.KYYYYKK........', '..KKKK..........', '................'] },
   { day: '08-08', name: 'そろばん', note: 'そろばんの日', grid: [
     '................', '................', 'NNNNNNNNNNNNNNNN', 'Nkk.kk.aa.kk.kkN',
     'Naa.aa.kk.aa.aaN', 'NNNNNNNNNNNNNNNN', 'Nkk.aa.kk.kk.aaN', 'Nkk.kk.kk.kk.kkN',
     'Naa.kk.aa.kk.kkN', 'Nkk.kk.kk.aa.kkN', 'Nkk.kk.kk.kk.aaN', 'NNNNNNNNNNNNNNNN',
     '................', '................', '................', '................'] },
   { day: '08-09', name: 'クジラ', grid: [
-    '...L..L.........', '....LLL.........', '.....L..........', '................',
-    '..BBBBBBB.......', '.BBBBBBBBBB.....', 'BBBBBBBBBBBB...B', 'BBKBBBBBBBBBB.BB',
-    'BBBBBBBBBBBBBBB.', 'WWWWWBBBBBBBBB..', '.WWWWWWBBBBBB...', '..WWWWWWWBB.....',
-    '................', '................', '................', '................'] },
+    '......KK.KK.....', '.....KLLKLLK....', '......KKLKK.....', '.......KLK......',
+    '...KKKKKKKK.....', '..KBBBBBBBBKK...', '.KBBBBBBBBBBBK.K', 'KBBBBBBBBBBBBKKB',
+    'KBBWBBBBBBBBBBKB', 'KBBKBBBBBBBBBBKB', 'KWWWWWWBBBBBBKK.', 'KWWWWWWWBBBBK...',
+    '.KKKKKKKKKKK....', '................', '................', '................'] },
   { day: '08-10', name: 'ライオン', note: 'せかいライオンの日', grid: [
-    '..OO.OOO', '.OOOOOOO', 'OOOOOOOO', 'OOOyyyyy', 'OOyyyyyy', 'OOyKyyyy', 'OOyKyyyy', 'OOyyyyyy',
-    'OOyyyyyN', 'OOyyyyyK', 'OOOyyyyy', 'OOOOyyyy', '.OOOOOOO', '..OOOOOO', '....OOOO', '........'] },
+    '..KK.KK.', '.KOOKOO.', 'KOOOKOOO', 'KOOKyyyy', 'KOOKyyyy', 'KOOKyKyy', 'KOOKyyyy', 'KOOKyyyK',
+    'KOOKyyyy', 'KOOKyyKK', 'KOOKyyyy', 'KOOOKyyy', '.KOOOKKK', '..KKOKOO', '....KK.K', '........'] },
   { day: '08-11', name: 'テント', note: '山の日', grid: [
     '........', '........', '.......K', '......KO', '.....KOO', '....KOOO', '...KOOOk', '...KOOkk',
     '..KOOOkk', '..KOOkkk', '.KOOOkkk', '.KOOkkkk', 'KOOOkkkk', 'KKKKKKKK', 'GGGGGGGG', '........'] },
   { day: '08-12', name: 'トンボ', grid: [
-    '......KK', '.....KBB', '......KR', 'KlllllKR', '.KllllKR', '......KR', 'KlllllKR', '.KllllKR',
-    '......KR', '......KR', '......KR', '......KR', '......KR', '......KR', '......KR', '.......K'] },
+    '.....KKK', '.....KBB', 'KKKK.KBB', 'KlllKKRR', 'KllllKRR', '.KKKKKRR', 'KKKK.KRR', 'KlllKKRR',
+    'KllllKRR', '.KKKKKRR', '......KR', '......KR', '......KR', '......KR', '......KR', '......KK'] },
   { day: '08-13', name: 'マンボウ', grid: [
-    '........BBB.....', '........BAAB....', '.......BAAAB....', '....BBBAAAAB....',
-    '...BAAAAAAAAAB..', '..BAAAAAAAAAAaB.', '.BaWKaaaaaaaaaaB', '.BaaaaaaaaaaaaB.',
-    'BKaaaaaAAaaaaaaB', '.BaaaaaAaaaaaaB.', '.BaWWWWWWWWaaaaB', '..BWWWWWWWWWaaB.',
-    '...BWWWWWWWWAB..', '....BBBAAAAB....', '........BAAB....', '........BBB.....'] },
+    '.......KKK......', '......KAAK......', '.....KAAAK......', '....KAAAAK......',
+    '...KAAAAAAK.....', '..KAAAAAAAAKK...', '.KAAWAAAAAAAAK..', 'KAAKWAAAAAAAAAK.',
+    'KAAAAAAAAAAAAAK.', '.KAAAAAAAAAAAaK.', '..KAAAAAAAAAAK..', '...KAAAAAAKK....',
+    '....KAAAAK......', '.....KAAAK......', '......KAAK......', '.......KKK......'] },
   { day: '08-14', name: 'そうめん', grid: [
     '................', '................', '................', '................',
-    '...lWWaWWaWWl...', '..lWaWWGWWaWWl..', '.lWWaWWaWWRWaWl.', 'KKKKKKKKKKKKKKKK',
-    '.KllllllllllllK.', '..KllllllllllK..', '...KllllllllK...', '....KKKKKKKK....',
-    '................', '................', '................', '................'] },
+    '....KKKKKKKK....', '..KKWWWWWWWWKK..', '.KWWGWWWRWWGWWK.', 'KKKKKKKKKKKKKKKK',
+    'KLLLLLLLLLLLLLLK', '.KLLLLLLLLLLLLK.', '..KLLLLLLLLLLK..', '...KKKKKKKKKK...',
+    '....KLLLLLLK....', '....KKKKKKKK....', '................', '................'] },
   { day: '08-15', name: 'たいこ', grid: [
     '.n............n.', '..n..........n..', '...n........n...', '..KKKKKKKKKKKK..',
     '.KeeeeeRReeeeeK.', '.KKKKKKKKKKKKKK.', 'KkNNkNNkNNkNNkNK', 'KNNNNNNNNNNNNNNK',
@@ -1005,13 +989,11 @@ const RAW = [
     'KRRRRRRRRRRKKK..', '.KROOOOORRRRORK.', '.KROOOOORRRORROK', '..KKRRRRKRORRORK',
     '....KKKKKORRORRK', '.........KRORROK', '..........KKKKK.', '................'] },
   { day: '08-17', name: 'パイナップル', note: 'パイナップルの日', grid: [
-    '.....G..G..G....', '......GgGgG.....', '...G..GgGGG..G..', '....GGgGGgGGG...',
-    '......GGGG......', '.......oo.......', '.....ooOyoo.....', '....oyOyOyOo....',
-    '....oOyyyOyo....', '...oOyOyOyOyo...', '...oyyyOyyyOo...', '...oOyOyOyOyo...',
-    '...oyOyyyOyyo...', '....oyOyOyOo....', '....ooyOyyoo....', '......oooo......'] },
+    '....KK.K', '....KGKG', '...KKGGK', '..KGGGGG', '....KKKK', '...KyyYy', '..KyYyyY', '..KyyYyy',
+    '..KyYyyY', '..KyyYyy', '..KyYyyY', '..KyyYyy', '..KyYyyY', '...KyyYy', '....KKKK', '........'] },
   { day: '08-18', name: 'サボテン', grid: [
-    '......PP', '.....GGG', '.....GGG', '.G...GGG', 'GG...GGG', 'GG...GgG', 'GGG.GGGG', '.GGGGGGG',
-    '.....GGG', '.....GGG', '.....GGG', '...OOOOO', '...OOOOO', '....OOOO', '....OOOO', '........'] },
+    '......KK', '.....KPP', '.....KKK', '.....KGG', '.KK..KGG', 'KGGK.KGG', 'KGGK.KGG', 'KGGKKKGG',
+    '.KGGGGGG', '..KKKGGG', '.....KGG', '...KKKKK', '...KOOOO', '...KOOOO', '....KOOO', '....KKKK'] },
   { day: '08-19', name: 'せんぷうき', grid: [
     '....KKAAAAKK....', '...KAALLaaAAK...', '..KAALLLaaaAAK..', '..KAaLLLaaaaAK..',
     '.KAaaaLLaaaLLAK.', '.KAaaaaKKLLLLAK.', '.KAaaaaKKLLLLAK.', '.KAaaaLLaaaLLAK.',
@@ -1023,13 +1005,13 @@ const RAW = [
     '.K.KK..N..KK.K..', '.......N........', '.......N........', '.......N........',
     '.......N........', '.......N........', 'nnnnnnnNnnnnnnnn', 'nnnnnnnnnnnnnnnn'] },
   { day: '08-21', name: 'トマト', grid: [
-    '........', '.......G', '....G.GG', '..RRRRGG', '.RRRRRRR', 'RRWRRRRR', 'RWRRRRRR', 'RRRRRRRR',
-    'RRRRRRRR', 'RRRRRRRR', 'RRRRRRRR', '.RRRRRRR', '..RRRRRR', '....RRRR', '........', '........'] },
+    '......KK', '...KKKGG', '...KGGGG', '..KKKKKK', '.KRRRRRR', 'KRWWRRRR', 'KRWRRRRR', 'KRRRRRRR',
+    'KRRRRRRR', 'KRRRRRRR', 'KRRRRRRR', '.KRRRRRR', '..KRRRRR', '...KKKKK', '........', '........'] },
   { day: '08-22', name: 'かみなり', grid: [
-    '.......YYYYYY...', '......YYYYYY....', '.....YYYYYY.....', '....YYYYYY......',
-    '...YYYYYY.......', '..YYYYYYYYYYY...', '.....YYYYYYY....', '......YYYYY.....',
-    '.....YYYYY......', '....YYYYY.......', '....YYYY........', '...YYYY.........',
-    '...YYY..........', '..YYY...........', '..YY............', '..Y.............'] },
+    '.......KKKKKKK..', '......KyyyyyyK..', '.....KyyyyyyK...', '....KyyyyyyK....',
+    '...KyyyyyyK.....', '..KyyyyyyyKKKK..', '..KyyyyyyyyyyK..', '...KKKKKyyyyK...',
+    '.......KyyyK....', '......KyyyK.....', '.....KyyyK......', '....KyyyK.......',
+    '...KyyyK........', '..KyyyK.........', '..KyyK..........', '..KKK...........'] },
   { day: '08-23', name: 'ピーマン', grid: [
     '.......D', '......DD', '..KKKKDK', '.KGGgKGG', 'KGGgGGKG', 'KGgGGGGG', 'KGgGGGKG', 'KGGGGGKG',
     'KGGGGGKG', 'KGGGGGKG', 'KGGGGGGG', '.KGGGGGG', '..KGGKGG', '...KK.KK', '........', '........'] },
@@ -1067,19 +1049,19 @@ const RAW = [
     '.KWWKKAAAAK.....', 'yKWKWWWWWWWKKK..', 'yyKWWWWWWWWWWWK.', '..KWWWWWWWWWKK..',
     '...KKKKKKKKK....', '................', '................', '................'] },
   { day: '08-31', name: 'ニンジン', note: 'やさいの日', grid: [
-    '............G...', '..........G.gGG.', '...........GGg.G', '.........o..GGg.',
-    '........oOo..GG.', '........oOOo..GG', '.......oOOOOo...', '......oOOOOOOo..',
-    '......oOOoOoo...', '.....oOOOOo.....', '.....oOooo......', '....oOOo........',
-    '...oOoo.........', '...oo...........', '..oo............', '................'] },
+    '...........KK...', '..........KGGK..', '........KKGGK...', '.......KGGKKGGK.',
+    '........KKKGGK..', '.......KOOOKK...', '......KOOOOOK...', '.....KOOoOOOK...',
+    '....KOOOOOOK....', '...KOOoOOOK.....', '..KOOOOOOK......', '..KOOoOOK.......',
+    '.KOOOOOK........', '.KOOOK..........', '.KOOOK..........', '.KKKK...........'] },
   /* ---------- 9がつ ---------- */
   { day: '09-01', name: 'ヘルメット', note: 'ぼうさいの日', grid: [
     '........', '........', '........', '.....KKK', '...KKyyy', '..KyyyyY', '.KyWyyyG', '.KyWyyGG',
     '.KyyyyyG', 'KKKKKKKK', 'KyyyyyyY', '.KKKKKKK', '........', '........', '........', '........'] },
   { day: '09-02', name: 'めだまやき', grid: [
-    '................', '................', '......aaaa......', '....aaWWWWaa....',
-    '...aWWWWWWWWa...', '..aWWWWWWWWWWaa.', '.aWWWWyyyyWWWWa.', '.aWWWyWyyyYWWWa.',
-    'aWWWWyyyyyYWWWWa', 'aWWWWyyyyYYWWWa.', '.aWWWWYYYYWWWa..', '.aWWWWWWWWWWWa..',
-    '..aWWWWWWWWWa...', '...aaWWWWWaa....', '.....aaaaa......', '................'] },
+    '................', '....KKKKKK......', '..KKWWWWWWKK....', '.KWWWWWWWWWWKK..',
+    '.KWWWWKKKKWWWWK.', 'KWWWWKyyyyKWWWWK', 'KWWWKyyWyyyKWWWK', 'KWWWKyyyyyyKWWWK',
+    'KWWWWKyyyYKWWWWK', 'KWWWWWKKKKWWWWWk', '.KWWWWWWWWWWWWK.', '..KWWWWWWWWWWK..',
+    '...KKWWWWWWKK...', '.....KKKKKK.....', '................', '................'] },
   { day: '09-03', name: 'クリ', grid: [
     '........', '........', '.......K', '......KN', '.....KNN', '....KNNN', '...KNnNN', '..KNnNNN',
     '..KNNNNN', '.KNNNNNN', '.KNNNNNN', '.Keeeeee', '..Keneee', '...KKKKK', '........', '........'] },
@@ -1127,15 +1109,15 @@ const RAW = [
     '......KK', '......KW', '.....KWW', '....KWWW', '...KWWWW', '..KKKKKK', '..KWWWWW', '..KLLLLL',
     '..KLLLLL', '..KWWWWW', '..KWWWWW', '..KWWWWW', '..KWWWWW', '..KWWWWW', '..KKKKKK', '........'] },
   { day: '09-13', name: 'ブドウ', grid: [
-    '.......N.Gg.....', '.......NGgG.....', '.......N.GGG....', 'vVV.vVV.vVV.vVV.',
-    'VVu.VVu.VVu.VVu.', 'Vuu.Vuu.Vuu.Vuu.', '..vVV.vVV.vVV...', '..VVu.VVu.VVu...',
-    '..Vuu.Vuu.Vuu...', '....vVV.vVV.....', '....VVu.VVu.....', '....Vuu.Vuu.....',
-    '......vVV.......', '......VVu.......', '......Vuu.......', '................'] },
+    '......KK.KK.....', '.....KNNKGGK....', '...KKKKKKKKKK...', '..KVVVKVVVKVVK..',
+    '.KVWVVKVVVKVVK..', '.KVVVVVVVVVVVK..', '..KKVVVVVVVKK...', '...KVVVKVVVK....',
+    '...KVWVKVVVK....', '....KVVVVVK.....', '....KKVVVKK.....', '.....KVVVK......',
+    '.....KVVVK......', '......KVK.......', '.......K........', '................'] },
   { day: '09-14', name: 'くるま', grid: [
-    '................', '................', '................', '................',
-    '....RRRRRRR.....', '...RLLLRLLLLR...', '..RRLLLRLLLLRR..', 'RRRRRRRRRRRRRRRR',
-    'YRRRRRRRRRRRRRRR', 'RRRRRRRRRRRRRRRR', 'RRKKKRRRRRRKKKRR', '.KKaKK....KKaKK.',
-    '..KKK......KKK..', '................', '................', '................'] },
+    '................', '................', '................', '....KKKKKKKK....',
+    '...KRRRRRRRRK...', '..KRKLLKKLLKRK..', '.KRRKLLKKLLKRRK.', 'KRRRRRRRRRRRRRRK',
+    'KRRRRRRRRRRRRRyK', 'KRRRRRRRRRRRRRRK', 'KRRKKKKRRKKKKRRK', '.KKKaaKKKKaaKKK.',
+    '...KaaK..KaaK...', '....KK....KK....', '................', '................'] },
   { day: '09-15', name: 'ダンゴムシ', grid: [
     '........', '........', '...K....', '....KKKK', '...KKAAA', '..KAaAAA', '..KKKKKK', '.KAaAAAA',
     '.KKKKKKK', '.KAaAAAA', '.KKKKKKK', '.KAaAAAA', '..KKKKKK', '..KAAAAA', '...KKKKK', '........'] },
@@ -1148,18 +1130,20 @@ const RAW = [
     '...KNnNnNnNnK...', '...KnNnNnNnNK...', '...KnnnnnnnnK...', '...KnnnnnnnnK...',
     '....KnnnnnnK....', '....KKKKKKKK....', '................', '................'] },
   { day: '09-18', name: 'ヒガンバナ', grid: [
-    '...R..rr.r..R...', '..R.R..r...R.R..', '..R.r.rR.r.r.R..', '...r.RRRRRR.r...',
-    '..Rr.RRRRRR.rRR.', '..r.RRRRRRRRr...', '...rRRRrrRR.r...', '....R.rrrr.R....',
-    '.......Gr.......', '.......G........', '.......G........', '.......G........',
-    '.......G........', '.......G........', '.......G........', '.......G........'] },
+    '.....KK.KK......', '..KK.KRKRK.KK...', '.KRRKKRRRKKRRK..', 'KRRRRKRRRKRRRRK.',
+    '.KKRRRRRRRRRKK..', '..KRRKRRRKRRK...', '...KKKRRRKKK....', '......KDK.......',
+    '......KGK.......', '......KGK.......', '......KGK.......', '......KGK.......',
+    '......KGK.......', '......KGK.......', '......KGK.......', '......KKK.......'] },
   { day: '09-19', name: 'バスケットボール', grid: [
     '.....KKKKKK.....', '...KKOOKOOOKK...', '..KOKOOKOOOKOK..', '.KOOKKOKOOKKOOK.',
     '.KOOOKOKOOKOOOK.', 'KOOOOKOKOOKOOOOK', 'KOOOOOKKOKOOOOOK', 'KKKKKKKKKKKKKKKK',
     'KOOOOOKKOKOOOOOK', 'KOOOOOKKOKOOOOOK', 'KOOOOKOKOOKOOOOK', '.KOOOKOKOOKOOOK.',
     '.KOOKKOKOOKKOOK.', '..KOKOOKOOOKOK..', '...KKOOKOOOKK...', '.....KKKKKK.....'] },
   { day: '09-20', name: 'バス', note: 'バスの日', grid: [
-    '........', '........', '........', '.yyyyyyy', 'yyyyyyyy', 'yLLyLLyL', 'yLLyLLyL', 'yyyyyyyy',
-    'yGGGGGGG', 'yyyyyyyy', 'yyKKKyyy', '.KKaKK..', '..KKK...', '........', '........', '........'] },
+    '................', '................', '................', '.KKKKKKKKKKKKKK.',
+    'KyyyyyyyyyyyyyyK', 'KyKLLKKLLKKLLKyK', 'KyKLLKKLLKKLLKyK', 'KyyyyyyyyyyyyyyK',
+    'KGGGGGGGGGGGGGGK', 'KyyyyyyyyyyyyyyK', 'KyyKKKKyyKKKKyyK', '.KKKaaKKKKaaKKK.',
+    '...KaaK..KaaK...', '....KK....KK....', '................', '................'] },
   { day: '09-21', name: 'キリン', grid: [
     '...K.K..........', '...NKN..........', '..KyyyK.........', 'KKyKyyyK........',
     'KyyyyyyK........', '.KKKyyyK........', '....KyNyK.......', '....KyyNK.......',
@@ -1176,23 +1160,21 @@ const RAW = [
     'KkkkNkkkYyyyYyyK', 'KNkkkNkkKYyyyYyK', '.KNkkkNkKyYyyyYK', '..KNkkkK.KyYyyK.',
     '...KKKK...KKKK..', 'aaaaaaaaaaaaaaaa', '.aaaaaaaaaaaaaa.', '................'] },
   { day: '09-24', name: 'ススキ', grid: [
-    '..........yyy...', '.........yyyyy..', '..nn.....yyyyy..', '.neen....yyyyy..',
-    '.neeen....yyy...', '..neeen.nn......', '...neNn.neen....', '....nN.neeen....',
-    '.....N.neeNn....', '.....N..nN......', '.....N..N.......', '....GN..N.......',
-    '...G.G..NG......', '.....G..G.G.....', '.....G..G..G....', '.....G..G.......'] },
+    '..........KKKK..', '.........KyyyyK.', '..KKK....KyyyyK.', '.KnnnK...KyyyyK.',
+    '.KnnKK....KKKK..', '.KnnK..KKK......', '..KKGKKnnnK.....', '....KGKnnK......',
+    '....KGKKGK......', '....KGK.KGK.....', '...KGGK.KGK.....', '...KGK..KGGK....',
+    '....KGK.KGK.....', '....KGK.KGK.....', '....KKK.KKK.....', '................'] },
   { day: '09-25', name: 'つきみだんご', note: 'じゅうごや', move: 'moon', grid: [
-    '................', '......AAAA......', '......AWWA......', '.....AAWWAA.....',
-    '....AWWAAWWA....', '....WWWaWWWa....', '..AAAAAAAAAAAA..', '..AWWAAWWAAWWA..',
-    '..WWWaWWWaWWWa..', '..AWaAAWaAAWaA..', '.KKKKKKKKKKKKKK.', '.nnnnnnnnnnnnnn.',
-    '..NNNNNNNNNNNN..', '...nnKKnnKKnn...', '...nnKKnnKKnn...', '...KKKKKKKKKK...'] },
+    '......KK', '.....KWW', '....KKKK', '...KWWKW', '...KKKKK', '..KWWKWW', '..KKKKKK', '.KWWKWWK',
+    '.KKKKKKK', 'KNNNNNNN', 'KKKKKKKK', '.KNNNNNN', '.KNKKKNN', '.KNNNNNN', '.KK...KK', '........'] },
   { day: '09-26', name: 'ウサギ', grid: [
-    '..WW....', '.WpW....', '.WpW....', '.WpW....', '.WWWWWWW', '.WWWWWWW', 'WWWWWWWW', 'WWWKWWWW',
-    'WWWKWWWW', 'WpWWWWWW', 'WWWWWWWP', '.WWWWWWK', '.WWWWWWW', '..WWWWWW', '....WWWW', '........'] },
+    '..KK....', '.KWWK...', '.KWPWK..', '.KWPWK..', '.KWPWKKK', '.KWWWWWW', 'KWWWWWWW', 'KWWKWWWW',
+    'KWWWWWWW', 'KWPWWWWW', 'KWWWWWWP', '.KWWWWWW', '..KWWWWW', '...KKKKK', '........', '........'] },
   { day: '09-27', name: 'おつきさま', grid: [
-    '................', '.....yyyy.......', '...yyyyy........', '..yyyyy.....y...',
-    '.yyyyy.....yyy..', '.yyyy.......y...', 'yyyyy...........', 'yyyyy...........',
-    'yyyyy...........', 'yyyyy.......y...', '.yyyy.......y...', '.yyyyy..........',
-    '..yyyyy.........', '...yyyyy........', '.....yyyy.......', '................'] },
+    '......KKKK......', '....KKyyyyK.....', '...KyyyyyK......', '..KyyyyKK...KK..',
+    '.KyyyyK....KyyK.', '.KyyyK......KK..', 'KyyyyK..........', 'KyyyyK..........',
+    'KyyyyK.....KK...', '.KyyyK....KyyK..', '.KyyyyK....KK...', '..KyyyyKK.......',
+    '...KyyyyyK......', '....KKyyyyK.....', '......KKKK......', '................'] },
   { day: '09-28', name: 'ジャガイモ', grid: [
     '................', '................', '................', '....KKKKKKKK....',
     '...KnnnnnnnnK...', '..KnnnnnnnnnnK..', '.KnnNnnnnnnnnnK.', 'KnnnnnnnnnnnNnnK',
@@ -1204,10 +1186,8 @@ const RAW = [
     '..KRRRRyRRRRK...', '.KWWWWWyWWWWWK..', '.KWWKKKKKKWWWK..', '.KWWKyyyyKWWWK..',
     '.KWWKyYYyKWWWK..', '.KWWKyyyyKWWWK..', '.KWWWKKKKWWWWK..', '..KKKKKKKKKKK...'] },
   { day: '09-30', name: 'クッキー', grid: [
-    '......oooo......', '....oonnnnoo....', '...onnnnnnnno...', '..onnnnnnnnnno..',
-    '.onnnkknnnnnnno.', '.onnnnnnnnknnno.', 'onnnnnnknnnnnnno', 'onnknnnnnnnnnnno',
-    'onnnnnnnkknnnnno', 'onnnnnnnnnnnnnno', '.onnnknnnnnnkno.', '.onnnnnnnnknnno.',
-    '..onnnnnnnnnno..', '...onnnnnnnno...', '....oonnnnoo....', '......oooo......'] },
+    '....KKKK', '..KKnnnn', '.Knkknnn', '.Knnnnnn', 'Knnnnkkn', 'Knnnnnnn', 'Knnkknnn', 'Knnnnnnn',
+    'Knnnnnkk', 'Knnkknnn', 'Knnnnnnn', '.Knnnnkn', '.Knnkknn', '..KKnnnn', '....KKKK', '........'] },
   /* ---------- 10がつ ---------- */
   { day: '10-01', name: 'ホイッスル', grid: [
     '................', '................', '................', '................',
@@ -1218,8 +1198,8 @@ const RAW = [
     '........', '.......K', '.......N', '....KKKK', '...KkNkN', '..KNkNkN', '..KkNkNk', '..KKKKKK',
     '..KOOOOO', '..KOoOOO', '..KOoOOO', '...KOOOO', '...KOOOO', '....KOOO', '.....KOO', '......KK'] },
   { day: '10-03', name: 'トロフィー', grid: [
-    '........', '..yyyyyy', 'yyyyyyyy', 'y.yyyyyy', 'y.yyyyyy', '.yyyyyyy', '..yyyyyy', '...yyyyy',
-    '.....yyy', '......yy', '......yy', '....YYYY', '...NNNNN', '...NNNNN', '...NNNNN', '........'] },
+    '........', '.KKKKKKK', 'KyyKyyyy', 'KyyKyWyy', 'KyyKyyyy', '.KKKyyyy', '...Kyyyy', '....Kyyy',
+    '.....Kyy', '......Ky', '......Ky', '....KKyy', '...KNNNN', '..KNNNNN', '..KKKKKK', '........'] },
   { day: '10-04', name: 'イワシ', note: 'いわしの日', grid: [
     '................', '................', '................', '................',
     '................', '....KKKKKKKKK..K', '..KKBBBBBBBBBKKB', '.KBKBBBBBBBBBBBK',
@@ -1231,10 +1211,8 @@ const RAW = [
     '......NN...aa...', '......NN..aWWa..', '......NN..aWWa..', '......NN...aa...',
     '......NN........', '......NN........', '....KKKKKK......', '....KKKKKK......'] },
   { day: '10-06', name: 'いちょう', grid: [
-    '................', '...oo.oooo.oo...', '.ooyyoyyyyoyyoo.', 'oyyyyyyyyyyyyyyo',
-    'oyYyyyyYYyyyyYyo', '.oyYyyyYYyyyYyo.', '..oyYyyYYyyYyo..', '...oyYyYYyYyo...',
-    '....oyYYYYyo....', '.....oyYYyo.....', '......oyyo......', '.......N........',
-    '.......N........', '.......N........', '.......N........', '................'] },
+    '..KK.KK.', '.KyyKyyK', 'KyyyKyyy', 'Kyyyyyyy', 'Kyyyyyyy', '.KyyYyyy', '.KyyyyYy', '..Kyyyyy',
+    '...Kyyyy', '....Kyyy', '.....Kyy', '......KN', '......KN', '......KN', '......KK', '........'] },
   { day: '10-07', name: 'もみじ', grid: [
     '................', '.......KK.......', '......KRrK......', '......KRrK......',
     '.KKKKKKRrKKKKKK.', 'KRRRRRRRrRRRRRRK', '.KrrrrRRrRrrrrK.', '..KKRRrrrrRRKK..',
@@ -1244,20 +1222,18 @@ const RAW = [
     '........', '........', '........', '......K.', '......KK', 'K.....KK', 'KK...KKK', 'KKK.KKWK',
     'KKKKKKKK', '.KKKKKKK', '..KK.KKK', '...K..KK', '.......K', '........', '........', '........'] },
   { day: '10-09', name: 'はた', grid: [
-    '..KK............', '..KKRRRRRRRR....', '..KKRRRRRRRRRR..', '..KKRRYYYYRRRRR.',
-    '..KKRYYYYYYRRRR.', '..KKRRYYYYRRRRR.', '..KKRRRRRRRRRR..', '..KKRRRRRRRR....',
-    '..KK............', '..KK............', '..KK............', '..KK............',
-    '..KK............', '.KKKK...........', 'KKKKKK..........', 'GGGGGGGGGGGGGGGG'] },
+    '..KK............', '.KAAKKKKKKKK....', '.KAAKRRRRRRRK...', '.KAAKRRyyyyRRK..',
+    '.KAAKRyyyyyyRK..', '.KAAKRRyyyyRRK..', '.KAAKRRRRRRRK...', '.KAAKKKKKKKK....',
+    '.KAAK...........', '.KAAK...........', '.KAAK...........', '.KAAK...........',
+    'KKAAKK..........', 'KAAAAK..........', 'KKKKKK..........', '................'] },
   { day: '10-10', name: 'めがね', note: 'めのあいごデー', grid: [
     '................', '................', '................', '................',
     '................', '.KKKKK....KKKKK.', 'KLLLWLKKKKLLLWLK', 'KLLWLLK..KLLWLLK',
     'KLLLLLK..KLLLLLK', 'KLLLLLK..KLLLLLK', '.KKKKK....KKKKK.', '................',
     '................', '................', '................', '................'] },
   { day: '10-11', name: 'リンゴ', grid: [
-    '........NN......', '.......NN.GGG...', '.......N.GGGGG..', '....RRRR.GGGG...',
-    '..RRRRRRRRRRRR..', '.RRRRWWRRRRRRRR.', '.RRRWWRRRRRRRRR.', 'RRRRRRRRRRRRRRRR',
-    'RRRRRRRRRRRRRRRR', 'RRRRRRRRRRRRRRRR', 'RRRRRRRRRRRRRRRR', '.RRRRRRRRRRRRRR.',
-    '.RRRRRRRRRRRRRR.', '..RRRRRRRRRRRR..', '...RRRR..RRRR...', '................'] },
+    '.......K', '......KN', '....KKNG', '..KKRRKK', '.KRRRRRR', 'KRWWRRRR', 'KRWRRRRR', 'KRRRRRRR',
+    'KRRRRRRR', 'KRRRRRRR', 'KRRRRRRR', '.KRRRRRR', '.KRRRRRR', '..KRRRRR', '...KKRKK', '........'] },
   { day: '10-12', name: 'マラカス', grid: [
     '...KKK.....KK...', '..KRRyK...KGyK..', '.KRRyRRK.KGyyGK.', 'KRRyRRyRKGyyGyyK',
     'KRyRRyRRKyyGyyGK', 'KyRRyRRyKyGyyGyK', '.KRyRRyKKNyyGyK.', '..KRRyNNNNKGyK..',
@@ -1270,22 +1246,20 @@ const RAW = [
     '.KVuVVVK........', '..KKKKK.........', 'N...............', '................'] },
   { day: '10-14', name: 'しんかんせん', note: 'てつどうの日', grid: [
     '................', '................', '................', '................',
-    '................', '.......WWWWWWWWW', '....WWWWWWWWWWWW', '..WWLLLWLLWLLWLL',
-    '.WWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWW', 'BBBBBBBBBBBBBBBB', '.WWWWWWWWWWWWWWW',
-    '...KK....KK....K', 'AAAAAAAAAAAAAAAA', '................', '................'] },
+    '......KKKKKKKKKK', '....KKWWWWWWWWWK', '..KKWWKLLKLLKWWK', '.KWWWWWWWWWWWWWK',
+    'KBBBBBBBBBBBBBBK', 'KWWWWWWWWWWWWWWK', 'KBBBBBBBBBBBBBBK', '.KKKKKKKKKKKKKKK',
+    '..KaaK....KaaK..', '..KKKK....KKKK..', '................', '................'] },
   { day: '10-15', name: 'クマ', grid: [
-    '........', '.NNN....', 'NnnNNNNN', 'NnNNNNNN', '.NNNNNNN', '.NNNNNNN', 'NNNNNNNN', 'NNNKNNNN',
-    'NNNKNNNN', 'NNNNNnnn', 'NNNNnnKK', '.NNNnnnn', '.NNNNnnn', '..NNNNNN', '....NNNN', '........'] },
+    '.KKK....', 'KNNNK...', 'KNnNKKKK', '.KNNNNNN', '.KNNNNNN', 'KNNNNNNN', 'KNNKNNNN', 'KNNNNNNN',
+    'KNNNNnnn', 'KNNNnKKK', '.KNNnnnn', '.KNNnKKn', '..KNNNNN', '...KNNNN', '....KKKK', '........'] },
   { day: '10-16', name: 'いね', grid: [
-    '................', '...Yy..Yy..Yy...', '...Yy..Yy..Yy...', '....Yy..Yy..Yy..',
-    '....Yy..Yy..Yy..', '.....Yy..Yy..Yy.', '...GGYyGGYyGGYy.', '...G...G...G....',
-    '...G...G...G....', '...G...G...G....', '...G...G...G....', '...G...G...G....',
-    '...G...G...G....', '...G...G...G....', '...G...G...G....', 'NNNNNNNNNNNNNNNN'] },
+    '.KKK.KKK.KKK....', 'KyyK.KyyK.KyyK..', 'KyYK.KyYK.KyYK..', '.KKGKKKGKKKGK...',
+    '...KGK.KGK.KGK..', '...KGK.KGK.KGK..', '...KGK.KGK.KGK..', '..KKGK.KGK.KGK..',
+    '.KGGGK.KGK.KGK..', '..KKGK.KGKKGGK..', '...KGK.KGKGGK...', '...KGK.KGKKK....',
+    '...KGK.KGK......', 'KKKKGKKKGKKKKKKK', 'KNNNNNNNNNNNNNNK', 'KKKKKKKKKKKKKKKK'] },
   { day: '10-17', name: 'キノコ', grid: [
-    '................', '.....rrrrrr.....', '...rrRRRRRRrr...', '..rRRWWRRRRRRr..',
-    '.rRRWWWRRRWWRRr.', '.rRRRWWRRRRWWRr.', 'rRWWRRRRRRRRRRRr', 'rRWWRRRWWRRRRRRr',
-    'rRRRRRRWWRRRRRRr', '.rrrrrrrrrrrrrr.', '.....aWWWWa.....', '.....aWWWWa.....',
-    '....aWWWWWWa....', '....aWWWWWWa....', '.....aaaaaa.....', '................'] },
+    '....KKKK', '..KKRRRR', '.KRRWWRR', 'KRRWWRRR', 'KRRRRRRR', 'KRWRRRRW', 'KRRRRRRR', 'KKKKKKKK',
+    '....KWWW', '....KWWW', '....KWWW', '....KWWW', '....KWWW', '....KWWW', '.....KKK', '........'] },
   { day: '10-18', name: 'ブーツ', grid: [
     '................', '..KKKKKK........', '..KWWWWK........', '..KNNNNK........',
     '..KNNNNK........', '..KNNNNK........', '..KNNNNK........', '..KNNNNK........',
@@ -1293,12 +1267,12 @@ const RAW = [
     '..KkkK.KKKKKKK..', '..KKKK..........', '................', '................'] },
   { day: '10-19', name: 'ハンバーグ', grid: [
     '................', '................', '................', '................',
-    '....KKKKKKK.....', '...KrrrrrrrK....', '..KrrRrrrRrrK...', '..KNNNNNNNNNK.GG',
-    '.aKkNNNNNNNkKGGG', 'aaaKKKKKKKKKaOOa', 'aaaaaaaaaaaaaaaa', '.aaaaaaaaaaaaaa.',
-    '................', '................', '................', '................'] },
+    '....KKKKKKK.....', '...KNNNNNNNK....', '..KNkNNNNNkNK...', '..KNNNNNNNNNK...',
+    '.KKNNNNNNNNNKGGK', 'KWWKKKKKKKKKKOOK', 'KWWWWWWWWWWWWWWK', '.KaaaaaaaaaaaaK.',
+    '..KKKKKKKKKKKK..', '................', '................', '................'] },
   { day: '10-20', name: 'コアラ', grid: [
-    '........', 'AAA.....', 'AWWA....', 'AWWAAAAA', 'AAAAAAAA', '.AAAAAAA', '.AAKAAAA', '.AAAAAKK',
-    '.AAAAKKK', '.AAAAKKK', '.AAAAAKK', '..AAAAAA', '...AAAAA', '.....AAA', '........', '........'] },
+    'KKKK....', 'KAAAK...', 'KAWWKKKK', 'KAWAAAAA', '.KAAAAAA', '.KAAAAAA', 'KAAKAAAA', 'KAAAAAKK',
+    'KAAAAAKK', 'KAAAAAKK', '.KAAAAKK', '.KAAAAAA', '..KAAAAA', '...KAAAA', '....KKKK', '........'] },
   { day: '10-21', name: 'ミノムシ', grid: [
     '.......K', '.......K', '.......K', '......kN', '.....kNn', '.....NnN', '....kNkn', '....nNNk',
     '....NkNn', '....kNnN', '....NnkN', '.....NkN', '.....kNn', '......Nk', '.......k', '........'] },
@@ -1308,15 +1282,13 @@ const RAW = [
     '..KyKKKyK.......', '.W.K...KNK......', '........KNK.....', '.........KNK....',
     '....P.....KNK...', '...........KNK..', '............KNK.', '.............KNK'] },
   { day: '10-23', name: 'クモのす', grid: [
-    '.......a........', '......aaaa......', '..a.aaaa.aaa.a..', '...a...aa...a...',
-    '..a.aaaa.aaa.a..', '..a.aa.aa.aa.a..', '.aa.a.a.aa.a.aa.', '.a.a.a.aa.a.a.a.',
-    'aaaaaaaaaaKaaKaa', '.aa.a.a.aaKKKaa.', '..a.aa.aa.aKKK..', '..a.aaa.aaKa.K..',
-    '...a...aa...a...', '..a.aaa.aaaa.a..', '......aaaa......', '........a.......'] },
+    'K......K......K.', '.K.....K.....K..', '..K.KK.K.KK.K...', '...K..KKK..K....',
+    '..K..K.K.K..K...', '..K.K..K..K.K...', '...K...K...K....', 'KKKKKKKKKKKKKKKK',
+    '...K...K...K....', '..K.K..K..K.K...', '..K..K.KKK..K...', '...K..KKKKK.K...',
+    '..K.KK.KKK.KK...', '.K.....K..K..K..', 'K......K......K.', '................'] },
   { day: '10-24', name: 'ドーナツ', grid: [
-    '......NNNN......', '....NNnnnnNN....', '..NNPPPPPPPPNN..', '..NPPyPPPWPPPN..',
-    '.NnPPPLNNPPPgnN.', '.NnWPPN..NPPPnN.', 'NnnPPN....NPLnnN', 'NnPyPN....NPPPnN',
-    'NPPPPN....NPPyPN', '.NPPPN....NPPPN.', '.NPPLPNNNNPWPPN.', '.NnPPPPPPPPPPnN.',
-    '..NnnPPyPLPnnN..', '...NNnPPPPnNN...', '.....NNNNNN.....', '................'] },
+    '....KKKK', '..KKPPPP', '.KPPyPPW', '.KPPPPPP', 'KPLPPKKK', 'KPPPK...', 'KPPPK...', 'KPPPK...',
+    'KPPPK...', 'KPPPK...', 'KnPPKKKK', '.KnnPPnn', '.Knnnnnn', '..KKnnnn', '....KKKK', '........'] },
   { day: '10-25', name: 'キャンドル', grid: [
     '.......y', '......yy', '......yO', '.......K', '.....KKK', '.....KRR', '.....KRR', '.....KRR',
     '.....KRR', '.....KRR', '.....KRR', '.....KRR', '..KKKKKK', '.KyyyyyY', '..KKKKKK', '........'] },
@@ -1331,23 +1303,23 @@ const RAW = [
     'KAAlllllllAAK...', '.KAlllllllAK....', '..KAAlllAAkk....', '...KAAAAAKkkk...',
     '....KKKKK..kkk..', '............kkk.', '.............kkk', '..............k.'] },
   { day: '10-28', name: 'パンダ', note: 'パンダが 日本に 来た日', grid: [
-    '........', '.KKK....', 'KKKKWWWW', 'KKWWWWWW', '.WWWWWWW', '.WWWWWWW', 'WWKKKWWW', 'WKKWKWWW',
-    'WKKKKWWW', 'WWKKWWWW', 'WWWWWWKK', '.WWWWWWK', '.WWWWWWW', '..WWWWWW', '....WWWW', '........'] },
+    '.KKK....', 'KKKKK...', 'KKKKKKKK', '.KWWWWWW', '.KWWWWWW', 'KWWKKWWW', 'KWKKKWWW', 'KWKKKWWW',
+    'KWWKKWWW', 'KWWWWWWK', 'KWWWWWWK', '.KWWWWWW', '..KWWWWW', '...KWWWW', '....KKKK', '........'] },
   { day: '10-29', name: 'まじょのぼうし', grid: [
     '..........K.....', '.........KuK....', '........KuuK....', '.......KuuuK....',
     '......KuuuuK....', '......KuuuuuK...', '.....KuuuuuuK...', '.....KyyyyyyyK..',
     '....KuuuuuuuuK..', '.KKuuuuuuuuuuKK.', 'KuuuuuuuuuuuuuuK', '.KKKKKKKKKKKKKK.',
     '................', '................', '................', '................'] },
   { day: '10-30', name: 'おばけ', grid: [
-    '........', '.....aaa', '...aaWWW', '..aWWWWW', '.aWWWWWW', '.aWWKKWW', 'aWWWKKWW', 'aWWPWWWK',
-    'aWWWWWWW', 'aWWWWWWW', 'aWWWWWWW', 'aWWWWWWW', 'aWWWWWWW', 'aWWaaWWa', '.aa..aa.', '........'] },
+    '.....KKK', '...KKWWW', '..KWWWWW', '.KWWWWWW', '.KWWWWWW', 'KWWKWWWW', 'KWWKWWWW', 'KWPWWWWW',
+    'KWWWWWWK', 'KWWWWWWW', 'KWWWWWWW', 'KWWWWWWW', 'KWWWWWWW', 'KWWKWWKW', '.KK.KK.K', '........'] },
   { day: '10-31', name: 'かぼちゃおばけ', note: 'ハロウィン', grid: [
-    '.......G', '.......G', '...OOOOO', '.OOOOOOO', 'OOOOOOOO', 'OOOKOOOO', 'OOKKOOOO', 'OOOOOOOK',
-    'OOOOOOOO', 'OOKKKKKK', 'OOOKKOKK', '.OOOOOOO', '..OOOOOO', '....OOOO', '........', '........'] },
+    '......KK', '......KG', '...KKKKK', '..KOOOOO', '.KOOOOOO', 'KOOOKOOO', 'KOOKKKOO', 'KOOOOOOO',
+    'KOOOOOOK', 'KOOKOOOO', 'KOOOKKKK', 'KOOOKOKK', '.KOOOOOO', '..KOOOOO', '...KKKKK', '........'] },
   /* ---------- 11がつ ---------- */
   { day: '11-01', name: 'イヌ', note: 'イヌの日', grid: [
-    '........', '.NNN....', 'NNNNnnnn', 'NNNnnnnn', 'NNnnnnnn', 'NNnnKnnn', 'NNnnKnnn', 'NNnnnnnn',
-    '.NnnnnWW', '..nnnWWK', '..nnnWWW', '...nnnWP', '....nnnn', '........', '........', '........'] },
+    'KKK.....', 'KNNK.KKK', 'KNNKKnnn', 'KNNKnnnn', 'KNNKnnnn', 'KNNKnKnn', 'KNNKnnnn', '.KKKnWWn',
+    '..KnWWKK', '..KnWWWK', '..KnWWPP', '...Knnnn', '....KNNN', '.....KKK', '........', '........'] },
   { day: '11-02', name: 'まつぼっくり', grid: [
     '................', '......KKKK......', '....KKnkkNKK....', '...KnNkNNkNNK...',
     '...KkkNkkNkkK...', '..KNkkNkkNkkNK..', '..KkNNkNnkNNkK..', '..KNkknkkNkkNK..',
@@ -1395,10 +1367,8 @@ const RAW = [
     '.KWWWWKKWWWWKaK.', '.KWWWWKKWWWWKaK.', '.KWWWWWWWWWWKaK.', '.KWKKWWWWKKWKaK.',
     '.KWKKWWWWKKWKaK.', '.KWWWWWWWWWWKK..', '.KKKKKKKKKKKK...', '................'] },
   { day: '11-12', name: 'ピザ', grid: [
-    '......NNNN......', '....NNnnnnNN....', '...NnyyyyyynN...', '..NnyryGyyyynN..',
-    '.NnyRRryyyRRynN.', '.NyyRRyyyrRRyyN.', 'NnyyyyyyyyryyynN', 'NnyyyyyyyyyyGynN',
-    'NnyyyGyyyyyyyynN', 'NnyrryyyyyyryynN', '.NyRRryyGyRRryN.', '.NnrryyrryRRynN.',
-    '..NnyyyRRyyynN..', '...NnyyRRyynN...', '....NNnnnnNN....', '......NNNN......'] },
+    '....KKKK', '..KKnnnn', '.KnnOyyy', '.KnOyyRy', 'KnOyyRRy', 'KnOyGyyy', 'KnOyyyRy', 'KnOyyyyy',
+    'KnOyRyyG', 'KnOyyRRy', 'KnOyyyyy', '.KnOyyRy', '.KnnOyyy', '..KKnnnn', '....KKKK', '........'] },
   { day: '11-13', name: 'アライグマ', grid: [
     '........', '.KK.....', 'KaAK.KKK', 'KAAKKAAA', '.KWWWAAA', 'KAKKKKAA', 'KAKWKKAW', 'KAAKKWWW',
     '.KAAWWWK', '..KAWWWW', '...KKKKK', '........', '........', '........', '........', '........'] },
@@ -1413,17 +1383,17 @@ const RAW = [
     '..KWWWWWWRRRWK..', '..KWWGGGWWWWWK..', '..KWGGGGGWWWWK..', '..KWWGGGWWOWWK..',
     '..KWWWWWWOOOWK..', '..KWWWWWWOOOWK..', '..KWWWWWWWWWWK..', '..KWWWWWWWWWWK..'] },
   { day: '11-16', name: 'ヒツジ', grid: [
-    '........', '...WW.WW', '..WWWWWW', '.WWWWWWW', 'NNWWnnnn', 'NNnnnnnn', '..nnKnnn', '..nnnnnn',
-    '...nnnnn', '...nnnnP', '....nnnn', '.....nnn', '........', '........', '........', '........'] },
+    '....KKKK', '..KKWWWW', '.KWWWWWW', 'KKWWWWWW', 'KnKWWKKK', 'KnnKnnnn', '.KKKnKnn', '..Knnnnn',
+    '..Knnnnn', '..KnnnnP', '...KnnPP', '...Knnnn', '....Knnn', '.....KKK', '........', '........'] },
   { day: '11-17', name: 'おうち', grid: [
-    '........', '.......R', '......RR', '.....RRR', '....RRRR', '...RRRRR', '..RRRRRR', '.RRRRRRR',
-    'RRRRRRRR', '.nnnnnnn', '.nLLnnNN', '.nLLnnNN', '.nnnnnNN', '.nnnnnNN', 'GGGGGGGG', '........'] },
+    '.......K', '......KR', '.....KRR', '....KRRR', '...KRRRR', '..KRRRRR', '.KRRRRRR', 'KKKKKKKK',
+    '.Knnnnnn', '.KnLLnnK', '.KnLLnnN', '.KnnnnnN', '.KnnnnnN', '.KnnnnnN', '.KKKKKKK', '........'] },
   { day: '11-18', name: 'たまねぎ', grid: [
     '.......N', '.......N', '......No', '.....Koo', '....KoOo', '...KoOoo', '..KoOooo', '.KooOooo',
     '.KoOoooo', '.KoOoooo', '.KooOooo', '..KooOoo', '...KKooo', '....KKKK', '.....n.n', '....n..n'] },
   { day: '11-19', name: 'ゾウ', grid: [
-    '........', '........', '....AAAA', 'AA.AAAAA', 'AAAAAAAA', 'AAAAAAAA', 'AaaAKAAA', 'AaaAAAAA',
-    'AaaAAAAA', 'AAAAAAAA', '.AA...AA', '......AA', '......AA', '......AA', '........', '........'] },
+    'KKKK....', 'KAAAKKKK', 'KAAKAAAA', 'KAAKAAAA', 'KAAKAAAA', 'KAAKAAKA', 'KAAKAAAA', '.KKKAAAA',
+    '...KAAAA', '....KAAA', '.....KAA', '.....KAA', '.....KAA', '.....KAA', '......KK', '........'] },
   { day: '11-20', name: 'ピーナッツ', grid: [
     '........', '....KKKK', '...Knnnn', '..Knnnen', '..Knnnnn', '..Knennn', '...Knnnn', '....Knnn',
     '...Knnnn', '..Knnenn', '..Knnnnn', '..Knnnen', '...Knnnn', '....KKKK', '........', '........'] },
@@ -1434,8 +1404,8 @@ const RAW = [
     'KKKKKKKKKKKKKKKK', '................', '................', '................'] },
   { day: '11-22', name: 'かぎ', grid: [
     '................', '................', '................', '................',
-    '................', '..YYYY..........', '.YY..YY.........', '.Y....YYYYYYYYYY',
-    '.Y....YYYYYYYYYY', '.YY..YY.....YY.Y', '..YYYY......YY..', '................',
+    '..KKKKK.........', '.KyyyyyK........', 'KyyKKKyyKKKKKKKK', 'KyK...KyyyyyyyyK',
+    'KyK...KyyyyyyyyK', 'KyyKKKyyKKKKyKKy', '.KyyyyyK...KyKKy', '..KKKKK....KKKKK',
     '................', '................', '................', '................'] },
   { day: '11-23', name: 'ハンマー', note: 'きんろうかんしゃの日', grid: [
     '................', '................', '...KKKKKKKKK....', '..KAAAAAAAAAK...',
@@ -1456,34 +1426,34 @@ const RAW = [
     'LLWWLWWLLLLLLLWL', 'WWWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWW', 'aaaaaaaaaaaaaaaa',
     'KaaaaaaaaaaaaaaK', 'KKKKKKKKKKKKKKKK', '...K........K...', '................'] },
   { day: '11-27', name: 'ロボット', grid: [
-    '.......R', '.......A', '...AAAAA', '...AAAAA', '...AALLA', '...AAAAA', '...AARRR', '...AAAAA',
-    '..BBBBBB', 'AABBBByy', 'A.BBBBBB', 'A.BBBBBB', '..BBBBBB', '....AA..', '...AAA..', '........'] },
+    '......KK', '......KR', '...KKKKK', '...KAAAA', '...KAAyA', '...KAAAA', '...KAAKK', '...KKKKK',
+    '.KKKBBBB', 'KAAKBBBy', 'KAAKBBBB', '.KKKBBBB', '...KKKKK', '...KAAKA', '...KAAKA', '...KKKKK'] },
   { day: '11-28', name: 'シカ', grid: [
     'N.N.....', 'N.N.N...', '.NNN....', '...NN...', 'KnK.KNNN', '.KnKNNNN', '..KNNNNN', '..KNKNNN',
     '...KNNNN', '....KNNe', '....KNee', '.....KeK', '......KK', '........', '........', '........'] },
   { day: '11-29', name: 'ほねつきにく', note: 'いいにくの日', grid: [
-    '.............Wa.', '............aWWa', '.......KKKKaWWW.', '.....KKNNNNKWWa.',
-    '....KNNNNNNNK...', '...KNNNoNNNNNK..', '..KNNooooNNNNK..', '..KNNooooNNNNK..',
-    '..KNNNoNNNNNNK..', '..KNNNNNNNNNNK..', '..KNNNNNNNNNK...', '.aaWNNNNNNNK....',
-    '.WWWKNNNNKK.....', 'aWWa.KKKK.......', '.WWa............', '................'] },
+    '................', '............KKK.', '...........KWWWK', '.....KKKKKKWWWK.',
+    '...KKNNNNNKWWK..', '..KNNNNNNNNKK...', '.KNNkNNNNNNNK...', '.KNNNNNNkNNNK...',
+    '.KNNNNkNNNNNK...', '.KNNNNNNNNNNK...', '..KNNkNNNNNK....', '.KKNNNNNNKK.....',
+    'KWWKkkkkK.......', 'KWWWK...........', '.KKK............', '................'] },
   { day: '11-30', name: 'ポインセチア', grid: [
     '........', '....KK..', '...KRRK.', '...KRRRK', '...KRRRR', '...KKRRR', '.KKRRRRR', 'KRRRRRRy',
     'KRRRRRRy', '.KKRRRRR', '...KKRRR', '...KRRRR', '...KRRRK', '...KRRK.', '....KK..', '........'] },
   /* ---------- 12がつ ---------- */
   { day: '12-01', name: 'ポップコーン', note: 'えいがの日', grid: [
-    '...WW.WW', '..WeWWeW', '.WWWeWWW', '.WeWWWeW', '.KKKKKKK', '.KRRWWRR', '.KRRWWRR', '..KRWWRR',
-    '..KRWWRR', '..KRWWRR', '..KRWWRR', '...KWWRR', '...KWWRR', '...KKKKK', '........', '........'] },
+    '..KKKK.K', '.KWWWWKW', 'KWWWWWWW', 'KWWyWWyW', 'KKKKKKKK', '.KRRWWRR', '.KRRWWRR', '.KRRWWRR',
+    '..KRWWRR', '..KRWWRR', '..KRWWRR', '..KRWWRR', '..KRWWRR', '..KKKKKK', '........', '........'] },
   { day: '12-02', name: 'カレンダー', grid: [
     '................', '...K..K..K..K...', '.KKKKKKKKKKKKKK.', '.KRRRRRRRRRRRRK.',
     '.KRRRRRRRRRRRRK.', '.KWWWWWWWWWWWWK.', '.KWAWAWAWAWAWWK.', '.KWWWWWWWWWWWWK.',
     '.KWAWAWAWAWAWWK.', '.KWWWWWWWWWWWWK.', '.KWAWAWAWRWAWWK.', '.KWWWWWWWWWWWWK.',
     '.KWAWAWAWAWAWWK.', '.KWWWWWWWWWWWWK.', '.KKKKKKKKKKKKKK.', '................'] },
   { day: '12-03', name: 'ミカン', note: 'みかんの日', grid: [
-    '........', '.....GGN', '....OOOO', '..OOOOOO', '.OOWOOOO', '.OWOOOOO', 'OOOOOOOO', 'OOOOOOOO',
-    'OOOOOOOO', 'OOOOOOOO', 'OOOOOOOO', '.OOOOOOO', '.OOOOOOO', '..OOOOOO', '....OOOO', '........'] },
+    '......KK', '.....KGG', '...KKKKK', '..KOOOOO', '.KOOOOOO', 'KOOWOOOO', 'KOOOOOOO', 'KOOOOOOO',
+    'KOOOOOOO', 'KOOOOOOO', 'KOOOOOOO', '.KOOOOOO', '.KOOOOOO', '..KOOOOO', '...KKKKK', '........'] },
   { day: '12-04', name: 'ネギ', grid: [
-    '.GG.....', '..GG....', '..GGG...', '...GGG..', '....GGGG', '.....GgG', '......Gg', '......gW',
-    '......aW', '......aW', '......aW', '......aW', '......aW', '......aW', '.....n.n', '....n..n'] },
+    '.KK.....', 'KGGK....', '.KGGK...', '..KGGK..', '...KGGKK', '....KGGG', '.....KGG', '.....KWW',
+    '.....KWW', '.....KWW', '.....KWW', '.....KWW', '.....KWW', '.....KKK', '....KnKn', '........'] },
   { day: '12-05', name: 'トナカイ', grid: [
     'N...N...', 'N.N.N...', 'NNNNN...', '..NN....', 'KK..KKKK', 'KnKKNNNN', '.KKNNNNN', '...KNKNN',
     '...KNNNN', '....KNNn', '....KNnn', '....KnRR', '.....KKK', '........', '........', '........'] },
@@ -1493,16 +1463,16 @@ const RAW = [
     '........KRWWK...', '........KWWRK...', '........KWRRK...', '........KRRWK...',
     '........KRWWK...', '........KWWRK...', '........KWRRK...', '........KRRWK...'] },
   { day: '12-07', name: 'リース', grid: [
-    '.....DDDDDD.....', '....DGGGGGDD....', '...DGRDGGGGGD...', '..DGGGGGGRGGGD..',
-    '.DGGGDGGGGGGRGD.', 'DDGGGGDDDDGGGGGD', 'DRGGDD....DDGGGD', 'DGGGGD....DGGGRD',
-    'DGGDGD....DGGGGD', 'DRGGGD....DGGDGD', 'DGDGGGDDDDGGGGGD', '.DGGGRRGGRRGDRD.',
-    '..DGGGRrrRGGGD..', '...DDRRGGRRDD...', '....DGRDGRGD....', '.....RDDDDR.....'] },
+    '....KKKK', '..KKGGGG', '.KGGyGGG', '.KGGGGGG', 'KGRGKKKK', 'KGGK....', 'KGGK....', 'KGGK....',
+    'KGGK....', 'KGgK....', 'KGGKKKKK', '.KGGGRRR', '.KGGGRRR', '..KKGRKR', '....KKKK', '........'] },
   { day: '12-08', name: 'ベル', grid: [
-    '.....RRR', '......RR', '......yy', '.....yyy', '....yyyy', '....yyyy', '...yyyyy', '...yyyyy',
-    '...yyyyy', '..yyyyyy', '.yyyyyyy', 'YYYYYYYY', '......NN', '........', '........', '........'] },
+    '......KK', '.....KRR', '....KKKK', '...Kyyyy', '...KyWyy', '..Kyyyyy', '..Kyyyyy', '..Kyyyyy',
+    '.Kyyyyyy', '.Kyyyyyy', 'Kyyyyyyy', 'Kyyyyyyy', 'KKKKKKKK', '......KO', '......KK', '........'] },
   { day: '12-09', name: 'どせい', grid: [
-    '........', '........', '........', '.....yyy', '....yyyy', '...yyyyy', '...yyyyy', 'nnnnnnnn',
-    '.nnnnnnn', '...yyyyy', '....yyyy', '.....yyy', '........', '........', '........', '........'] },
+    '................', '................', '................', '.....KKKKKK.....',
+    '....KyyyyyyK....', '...KyyyyyyyyK...', '..KKyyyyyyyyKK..', 'KKOOyyyyyyyyOOKK',
+    'KOOOOOOOOOOOOOOK', 'KKOOyyyyyyyyOOKK', '..KKyyyyyyyyKK..', '...KyyyyyyyyK...',
+    '....KyyyyyyK....', '.....KKKKKK.....', '................', '................'] },
   { day: '12-10', name: 'メダル', grid: [
     '...BBB....RRR...', '....BBB..RRR....', '.....BBBRRR.....', '......BBRR......',
     '.....KKKKKK.....', '....KyyyyyyK....', '...KyyyyyyyyK...', '...KyyyYYyyyK...',
@@ -1524,10 +1494,10 @@ const RAW = [
     '.......KRRK.....', '.......KRRRKKK..', '........KRYyyYKK', '.........KYyYyYY',
     '.........KYYYyYy', '.........KYyYYyY', '..........KYYyYy', '..........KYyYyY'] },
   { day: '12-14', name: 'スノーボード', grid: [
-    '.W.......W...W..', '...W..W.......W.', 'W.......W..W....', '................',
-    '................', '....KKK...KKK...', '....KBK...KBK...', '....KAK...KAK...',
-    '...KBBK..KBBK...', 'K.KBBBKKKBBBK..K', 'KRKKKKKKKKKKKKRK', '.KRRRRyyyyRRRRK.',
-    '..KKKKKKKKKKKK..', 'W.W..........W.W', 'aWWWaWWWWaWWWWWa', 'WWWWWWWWWWWWWWWW'] },
+    '................', '................', '................', '................',
+    '.....KK...KK....', '....KBBK.KBBK...', '....KBBKKKBBK...', '...KBBBBBBBBBK..',
+    '..KBBBBBBBBBBBK.', '.KRRRRRRRRRRRRRK', '..KKKKKKKKKKKKK.', '.KWWWWWWWWWWWWWK',
+    'KWWWWWWaaWWWWWWK', 'KWWWWWWWWWWWWWWK', 'KKKKKKKKKKKKKKKK', '................'] },
   { day: '12-15', name: 'はがき', grid: [
     '................', '..KKKKKKKKKKKK..', '..KWWWWWWWWWWK..', '..KGGWRWRWRWRK..',
     '..KGGWWWWWWWWK..', '..KWWWWWWWWWWK..', '..KWWWaWWaWWWK..', '..KWWWaWWaWWWK..',
@@ -1539,16 +1509,16 @@ const RAW = [
     '..KRRRKKKKRRRK..', '..KRRKWAWWKRRK..', '.KRRRKWKKWKRRRK.', '.KRRRKWAWWKRRRK.',
     '.KRRRRKKKKRRRRK.', '.KKKKKKKKKKKKKK.', '................', '................'] },
   { day: '12-17', name: 'ひこうき', note: 'ひこうきの日', grid: [
-    '.......B', '.......W', '.......W', '.......W', '......WW', '....WWWW', '.WWWWWWW', 'WWWWWWWW',
-    'BB.....W', '.......W', '.......W', '.....WWW', '....BWWW', '.......W', '........', '........'] },
+    '......KK', '......KW', '......KW', '......KW', '.....KWW', '....KWWW', '..KKWWWW', 'KKBBBBWW',
+    'KWWWWWWW', '.KKKKKWW', '......KW', '......KW', '....KKWW', '...KWWWW', '...KKKKK', '........'] },
   { day: '12-18', name: 'エビフライ', grid: [
     '................', '............RRR.', '............RRR.', '............RRR.',
     '.........KKK.R..', '.......KKnonK...', '.....KKnnnnonK..', '....KnnonnnnK...',
     '...KnnnnonnnK...', '..KnonnnnonK....', '.KnnnonnnnK.....', '.KnnnnonnK......',
     '.KonnnnKK.......', '..KKKKK.........', '................', '................'] },
   { day: '12-19', name: 'かまくら', grid: [
-    '........', '........', '........', '....aaaa', '..aaWWWW', '.aWWWWWW', 'aWWWWWWW', 'aWWWWWKK',
-    'aWWWWKkk', 'aWWWWKkO', 'aWWWWKkk', 'aWWWWKkO', 'WWWWWWWW', 'aaaaaaaa', '........', '........'] },
+    '........', '........', '....KKKK', '..KKWWWW', '.KWWWWWW', 'KWWWWWWW', 'KWWWWWWK', 'KWWWWWKk',
+    'KWWWWWKk', 'KWWWWWKk', 'KWWWWWKk', 'KWWWWWKk', 'KWWWWWKk', 'KKKKKKKK', '........', '........'] },
   { day: '12-20', name: 'スノードーム', grid: [
     '......KKKK......', '....KKllllKK....', '...KlWllllllK...', '..KlllllllWllK..',
     '..KllllWlllllK..', '.KlWlllGGlllllK.', '.KlllllGGlllWlK.', '.KllllGGGGllllK.',
@@ -1568,14 +1538,14 @@ const RAW = [
     '...KRRRRK.......', '...KRRRRRKK.....', '...KRRRRRRRKK...', '...KRRRRRRRRRK..',
     '....KWRRRRRWWK..', '.....KKKKKKKK...', '................', '................'] },
   { day: '12-24', name: 'ケーキ', note: 'クリスマスイブ', grid: [
-    '........', '.......G', '......RR', '.....RRR', '..WWWWWW', '.WWWWWWW', 'WWWWWWWW', 'yyyyyyyy',
-    'yyyyyyyy', 'WWWWWWWW', 'WRRWRRWR', 'yyyyyyyy', 'yyyyyyyy', 'WWWWWWWW', 'AAAAAAAA', '........'] },
+    '......KK', '.....KGG', '....KRRR', '....KRRR', '..KKKKKK', '.KWWWWWW', 'KWWWWWWW', 'Kyyyyyyy',
+    'KWWWWWWW', 'KWRRWRRW', 'Kyyyyyyy', 'KWWWWWWW', 'KKKKKKKK', 'Kaaaaaaa', '.KKKKKKK', '........'] },
   { day: '12-25', name: 'クリスマスツリー', note: 'クリスマス', grid: [
-    '.......y', '......yy', '......GG', '.....GGG', '....GRGG', '...GGGGG', '....GGGG', '...GGGyG',
-    '..GGGGGG', '.GRGGGGG', '...GGLGG', '.GGGGGGG', 'GGLGGGGG', '......NN', '......NN', '....RRRR'] },
+    '......KK', '.....Kyy', '.....KKK', '....KGGG', '...KGRGG', '..KGGGGG', '...KGGGG', '..KGGGyG',
+    '.KGGGGGG', 'KGRGGGGG', '..KGGLGG', '.KGGGGGG', 'KGLGGGGG', 'KKKKKKKK', '.....KNN', '...KKKKK'] },
   { day: '12-26', name: 'プレゼント', grid: [
-    '........', '........', '....yy.y', '...y..yy', '.RRRRRRy', '.RRRRRRy', 'yyyyyyyy', '.RRRRRRy',
-    '.RRRRRRy', '.RRRRRRy', '.RRRRRRy', '.RRRRRRy', '.RRRRRRy', '.RRRRRRy', '........', '........'] },
+    '........', '...KK.KK', '..KyyKyy', '..KyyKyy', '.KKKKKKK', '.KRRRRKy', '.KRRRRKy', '.Kyyyyyy',
+    '.KRRRRKy', '.KRRRRKy', '.KRRRRKy', '.KRRRRKy', '.KRRRRKy', '.KRRRRKy', '.KKKKKKK', '........'] },
   { day: '12-27', name: 'バケツ', grid: [
     '........', '....KKKK', '...K....', '..K.....', 'KKKKKKKK', 'KBlBBBBB', '.KBlBBBB', '.KBlBBBB',
     '.KBBBBBB', '..KBBBBB', '..KBBBBB', '..KBBBBB', '...KKKKK', '........', '........', '........'] },
@@ -1585,8 +1555,8 @@ const RAW = [
     '..KNNNNNNNNNK...', '..KNkNNNNNkNK...', '...KNNNNNNNK....', '....KNNNNNK.....',
     '...KNNNNNNNK....', '..KNNNNNNNNNK...', '..KKKKKKKKKKK...', '................'] },
   { day: '12-29', name: 'しめかざり', grid: [
-    '......OO', '.....OOO', '..GG.KKK', '.GGnNnNn', '.nNnNnNn', '..nNnNnN', '...WW..W', '....WW.W',
-    '...WW..W', '....WW.W', '......nn', '......nn', '.....nnn', '.....n.n', '........', '........'] },
+    '.....KKK', '....KOOO', '..KKKKOO', '.KGGKnNn', 'KGGnNnNn', '.KKnNnNn', '..KKWWKW', '...KWWKW',
+    '..KKWWKW', '...KWWKW', '....KKnn', '.....Knn', '....Knnn', '....KnKn', '....KK.K', '........'] },
   { day: '12-30', name: 'じゅうばこ', grid: [
     '........', '........', '..KKKKKK', '.KRRRRRR', '.KRRRRRy', '.KKKKKKK', '.KRRRRRR', '.KRRRRRR',
     '.KKKKKKK', '.KRRRRRR', '.KRRRRRR', '.KKKKKKK', '.KRRRRRR', '.KRRRRRR', '.KKKKKKK', '........'] },
