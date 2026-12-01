@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>何に なる？ 絵の一覧（デバッグ用）</title>
+  <!--
+    デバッグ用: study.html の「今日は 何に なる？」で出る 366枚の絵を、その年のカレンダーどおりに並べて見る。
+    ・年を変えると、節分・春分・母の日・十五夜などの入れかわりも その年の日付で表示される
+    ・絵をクリックすると study.html?date=… を開いて、その日のアニメーションを確かめられる
+    ・?year=2027 で年を指定、?month=12 で その月だけ表示
+  -->
+  <style>
+    :root { --ink: #1c2a4a; --board: #2f5d4f; --paper: #fffaf0; --wood: #b9824e; --chalk: #fdfdfa; --note: #ffd84a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0 16px 40px; background: var(--board); color: var(--chalk);
+      font-family: 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif; }
+    header { position: sticky; top: 0; z-index: 2; margin: 0 -16px; padding: 10px 16px; background: rgba(28, 42, 74, .95);
+      display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    h1 { margin: 0; font-size: 1.05rem; }
+    label { font-size: .85rem; display: inline-flex; gap: 6px; align-items: center; }
+    select, input { font: inherit; font-size: .85rem; padding: 3px 6px; border-radius: 6px; border: 1px solid #8a97b5; }
+    input[type=search] { width: 10em; }
+    .count { font-size: .8rem; opacity: .8; }
+    h2 { margin: 22px 0 8px; font-size: 1.1rem; color: var(--note); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cell, 132px), 1fr)); gap: 12px; }
+    a.pic { display: block; color: inherit; text-decoration: none; padding: 6px; border-radius: 8px; border: 2px solid transparent; }
+    a.pic:hover, a.pic:focus-visible { border-color: var(--note); outline: none; background: rgba(255, 255, 255, .06); }
+    a.pic.today { border-color: #f472b6; background: rgba(244, 114, 182, .15); }
+    canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 4px; }
+    .day { margin-top: 4px; font-size: .78rem; opacity: .8; }
+    .day .moved { color: #8fd3ff; }
+    .name { font-size: .92rem; font-weight: 700; word-break: keep-all; }
+    .note { font-size: .74rem; color: var(--note); }
+    .note.off { color: #b8c2bc; text-decoration: line-through; }
+    .idx { float: right; font-size: .7rem; opacity: .55; }
+    .error { margin-top: 20px; color: #ffb4a8; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>何に なる？ 絵の一覧</h1>
+    <label>年 <select id="year"></select></label>
+    <label>月 <select id="month"><option value="0">ぜんぶ</option></select></label>
+    <label>大きさ <select id="size"><option value="96">小</option><option value="132" selected>中</option><option value="200">大</option></select></label>
+    <label>さがす <input id="q" type="search" placeholder="名前・ひとこと"></label>
+    <span class="count" id="count"></span>
+  </header>
+  <main id="list"></main>
+
+  <script type="module">
+    import { ART, COLORS } from './nani-art.js';
+    import { pictureFor } from './nani.js';
+
+    const BG = '#A9CDBF', S = 8;           // background block color and pixels per block in the canvas
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+
+    // Year choices: this year ± a few, plus a leap year to see 2/29
+    const thisYear = now.getFullYear();
+    for (let y = thisYear - 2; y <= thisYear + 8; y++) $('year').add(new Option(`${y}年${y % 4 === 0 ? '（うるう年）' : ''}`, y));
+    $('year').value = params.get('year') || thisYear;
+    for (let m = 1; m <= 12; m++) $('month').add(new Option(`${m}月`, m));
+    $('month').value = params.get('month') || 0;
+
+    // Each picture is drawn once and reused
+    const images = ART.map((p) => {
+      const c = document.createElement('canvas');
+      c.width = c.height = 16 * S;
+      const ctx = c.getContext('2d');
+      p.grid.forEach((row, y) => [...row].forEach((ch, x) => {
+        ctx.fillStyle = COLORS[ch] || BG;
+        ctx.fillRect(x * S + 0.5, y * S + 0.5, S - 1, S - 1);
+      }));
+      return c;
+    });
+
+    function render() {
+      const year = +$('year').value, month = +$('month').value, q = $('q').value.trim();
+      document.documentElement.style.setProperty('--cell', `${$('size').value}px`);
+      const list = $('list');
+      list.textContent = '';
+      let shown = 0, grid = null, cur = 0;
+      const days = new Date(year, 1, 29).getMonth() === 1 ? 366 : 365;
+      for (let i = 0; i < days; i++) {
+        const date = new Date(year, 0, 1 + i);
+        const m = date.getMonth() + 1, d = date.getDate();
+        if (month && m !== month) continue;
+        const { index, note } = pictureFor(ART, date);
+        const p = ART[index];
+        if (q && !(p.name.includes(q) || (p.note || '').includes(q))) continue;
+        if (m !== cur) {
+          cur = m;
+          const h = document.createElement('h2'); h.textContent = `${m}月`;
+          grid = document.createElement('div'); grid.className = 'grid';
+          list.append(h, grid);
+        }
+        const key = `${pad(m)}-${pad(d)}`;
+        const a = document.createElement('a');
+        a.className = 'pic';
+        if (year === now.getFullYear() && m === now.getMonth() + 1 && d === now.getDate()) a.classList.add('today');
+        a.href = `../../study.html?date=${year}-${pad(m)}-${pad(d)}`;
+        a.target = '_blank';
+        a.title = 'study.html で この日の アニメーションを 見る';
+        const c = document.createElement('canvas');
+        c.width = c.height = 16 * S;
+        c.getContext('2d').drawImage(images[index], 0, 0);
+        const moved = p.day !== key;
+        a.append(c);
+        a.insertAdjacentHTML('beforeend',
+          `<div class="day"><span class="idx">#${index}</span>${m}/${d}` +
+          (moved ? ` <span class="moved">（もとは ${+p.day.slice(0, 2)}/${+p.day.slice(3)}）</span>` : '') + '</div>');
+        const name = document.createElement('div'); name.className = 'name'; name.textContent = p.name;
+        a.append(name);
+        if (p.note) {
+          // note: shown on this day / note: not shown (the picture was moved off its day)
+          const n = document.createElement('div');
+          n.className = note ? 'note' : 'note off';
+          n.textContent = note || p.note;
+          a.append(n);
+        }
+        grid.append(a);
+        shown++;
+      }
+      $('count').textContent = `${shown}枚`;
+      const u = new URL(location.href);
+      u.searchParams.set('year', year);
+      if (month) u.searchParams.set('month', month); else u.searchParams.delete('month');
+      history.replaceState(null, '', u);
+    }
+
+    ['year', 'month', 'size'].forEach((id) => $(id).addEventListener('change', render));
+    $('q').addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
