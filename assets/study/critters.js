@@ -7,7 +7,8 @@
      カラス (crow) - now and then from 1 hour before sunset until sunset
      フクロウ (owl) - now and then at night, flies down and perches on the 算数 or 国語
                       board for a while (blinks, turns its head, ホー), then flies off.
-                      Tapping it makes it fly off early.
+                      Tapping it makes it hoot (it stays on the board).
+   Tap any of them and it calls out (assets/study/voices.js).
    Sunrise / sunset come from SUN_TIMES and nowHours() in study.html (so ?month= and
    ?time= work here too). ?animal=bird,falcon,crow,owl (or all) shows them right away;
    ?animal=falcon,mouse makes the falcon always dive when it passes over the mouse.
@@ -15,6 +16,7 @@
    ========================================================================== */
 
 import { forcedAnimals } from './lions.js';
+import { attach } from './voices.js';
 
 const INK = '#1c2a4a';
 
@@ -160,6 +162,7 @@ function start() {
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = markup;
     parent.append(el);
+    callOnTap(el, cls);
     flyers.add({ el, born: performance.now(), update });
     if (!frame) frame = requestAnimationFrame(tick);
     return el;
@@ -173,6 +176,21 @@ function start() {
       }
     }
     frame = flyers.size ? requestAnimationFrame(tick) : 0;
+  }
+
+  // Tapping a bird makes it call. The small ones get a slightly bigger area to tap.
+  // The crow and the owl show their own 「カー」「ホー」 drawn in their pictures.
+  function callOnTap(el, cls) {
+    const showOwn = (state) => () => {
+      el.classList.add(state);
+      el._callUntil = performance.now() + 1300;
+      clearTimeout(el._callTimer);
+      el._callTimer = setTimeout(() => el.classList.remove(state), 1300);
+    };
+    if (cls.startsWith('cr-bird')) attach(el, 'bird', { word: 'ピピッ', hit: 8 });
+    else if (cls.startsWith('cr-falcon')) attach(el, 'falcon', { word: 'キッキッ', hit: 6 });
+    else if (cls.startsWith('cr-crow')) attach(el, 'crow', { hit: 5, onCall: showOwn('is-calling') });
+    else if (cls.startsWith('cr-owl')) attach(el, 'owl', { onCall: showOwn('is-hooting') });
   }
 
   const place = (el, x, y, extra = '') => { el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)${extra}`; };
@@ -367,7 +385,7 @@ function start() {
         const x = ltr ? -60 + run : W() + 60 - run;
         place(el, x, y0 + dy - run * 0.05 + Math.sin(t * 2.4 + i) * 3);
         el.style.visibility = t < lag ? 'hidden' : '';
-        el.classList.toggle('is-calling', t > callAt && t < callAt + 1.2);
+        el.classList.toggle('is-calling', (t > callAt && t < callAt + 1.2) || el._callUntil > performance.now());
         return ltr ? x < W() + 80 : x > -80;
       });
     }
@@ -413,10 +431,10 @@ function start() {
     const start = { x: fromLeft ? -w : vw + w, y: rand(-40, vh * 0.15) };
     const p0 = perch();
     const inTime = Math.min(4.5, Math.max(2.4, Math.hypot(p0.x - start.x, p0.y - start.y) / 300));
-    let state = 'in', perchedAt = 0, outFrom = null, outAt = 0, leaveNow = false;
+    let state = 'in', perchedAt = 0, outFrom = null, outAt = 0;
     let nextBlink = 0, blinkEnd = 0, nextLook = 0, nextHoot = 0, hootEnd = 0;
 
-    const el = addFlyer(owlSVG(), 'cr-owl is-flying', w, (el, t) => {
+    addFlyer(owlSVG(), 'cr-owl is-flying', w, (el, t) => {
       if (state === 'in') {
         const k = Math.min(1, t / inTime);
         const e = 1 - (1 - k) * (1 - k);        // slows down to land
@@ -450,8 +468,8 @@ function start() {
           nextLook = t + rand(2.5, 6);
         }
         if (t > nextHoot) { el.classList.add('is-hooting'); hootEnd = t + 1.6; nextHoot = t + rand(8, 15); }
-        if (hootEnd && t > hootEnd) { el.classList.remove('is-hooting'); hootEnd = 0; }
-        if (leaveNow || t > perchedAt + stay) {
+        if (hootEnd && t > hootEnd && !(el._callUntil > performance.now())) { el.classList.remove('is-hooting'); hootEnd = 0; }
+        if (t > perchedAt + stay) {
           state = 'out';
           outAt = t;
           outFrom = perch();
@@ -470,7 +488,6 @@ function start() {
       at(el, bezier(outFrom, c, end, e), 1 - 0.45 * e);
       return k < 1;
     }, owlSky);
-    el.addEventListener('click', () => { leaveNow = true; });
     return true;
   }
 

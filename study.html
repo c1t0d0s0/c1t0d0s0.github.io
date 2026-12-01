@@ -875,6 +875,9 @@
       padding: 0 calc(var(--post) + clamp(10px, 3vw, 28px)) clamp(54px, 7vw, 72px);
       text-align: center;
     }
+    /* Its empty parts let taps through to the birds flying behind (voices.js); its contents stay tappable */
+    .gate { pointer-events: none; }
+    .gate > * { pointer-events: auto; }
     /* Gate posts run down behind the hill so they always reach the ground */
     .gate::before, .gate::after {
       content: '';
@@ -1931,11 +1934,45 @@
     .cr-owl.look-l .ow-face { transform: translateX(-2.5px) rotate(-9deg); }
     .cr-owl.look-r .ow-face { transform: translateX(2.5px) rotate(9deg); }
     .cr-owl.is-perched svg { transform-origin: 50% 97%; animation: ow-land .45s ease-out; }
-    .cr-owl.is-perched .ow-body { pointer-events: visiblePainted; cursor: pointer; }
     .cr-owl.is-hooting .cr-caw { opacity: .85; }
     @keyframes ow-flap-l { from { transform: rotate(26deg); } to { transform: rotate(-16deg); } }
     @keyframes ow-flap-r { from { transform: rotate(-26deg); } to { transform: rotate(16deg); } }
     @keyframes ow-land { 0% { transform: scale(1.06, .88); } 100% { transform: none; } }
+
+    /* ---------- Tap an animal and it calls out (assets/study/voices.js) ----------
+       Their layers let taps through (pointer-events: none); only the painted parts of the
+       animals catch them, so the boards and links around stay tappable. */
+    .can-call svg { pointer-events: none; }
+    .can-call svg * { pointer-events: visiblePainted; cursor: pointer; }
+    .can-call .voice-hit { pointer-events: all; }
+    .can-call :is(.ln-shadow, .ln-z, .cr-caw, .ms-alert) { pointer-events: none; }
+    /* The hop uses `translate`, so it adds to the moving transform instead of replacing it */
+    .can-call.is-voice { animation: voice-hop .45s ease-out; }
+    @keyframes voice-hop { 0%, 100% { translate: 0 0; } 35% { translate: 0 -7px; } 65% { translate: 0 1px; } }
+    .voice-bubble {
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      z-index: 5;
+      padding: .15em .55em .2em;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font: 700 13px/1.3 'Zen Maru Gothic', sans-serif;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 4px) scale(.7);
+      transition: opacity .2s, transform .2s;
+    }
+    .voice-bubble.is-on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    /* Over the lions' heads (they face right; .is-left turns them around) */
+    .lion .voice-bubble { left: 78%; bottom: 92%; }
+    .lion.is-left .voice-bubble { left: 22%; }
+    .bird .voice-bubble { font-size: 12px; }
+    .viewing .can-call { animation: none; }
+    @media (prefers-reduced-motion: reduce) { .voice-bubble { transition: none; } }
     .lion-mother { z-index: 1; }
     .lion svg { display: block; width: 100%; height: auto; overflow: visible; }
     .lion svg * { transform-box: view-box; }

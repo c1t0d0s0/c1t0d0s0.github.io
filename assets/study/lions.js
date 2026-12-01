@@ -4,7 +4,10 @@
    width, in front of the first row of blackboards and behind the second row
    (feet just above the 理科・社会 headings). They rest only where they can be
    seen (the open space on either side) and pass behind the boards in between.
+   Tap a lion or the mouse and it calls out (assets/study/voices.js).
    ========================================================================== */
+
+import { attach } from './voices.js';
 
 const INK = '#1c2a4a';
 
@@ -195,6 +198,7 @@ function start() {
     // 12月: the father dresses up as Santa
     el.innerHTML = lionSVG(kind, Number(window.MONTH) === 12 && kind === 'father' ? 'santa' : null);
     path.append(el);
+    attach(el, { father: 'lion', mother: 'lioness', cub: 'cub' }[kind], { word: { father: 'ガオー', mother: 'ガオ', cub: 'ミャオ' }[kind] });
     return { kind, el, w: KINDS[kind].width, x: 0, timer: null, action: 'idle' };
   });
   const byKind = Object.fromEntries(lions.map((l) => [l.kind, l]));
@@ -331,6 +335,7 @@ function start() {
     el.style.width = `${MOUSE_W}px`;
     el.innerHTML = mouseSVG();
     path.append(el);
+    attach(el, 'mouse', { word: 'チュウ', hit: 4 });
     const fromLeft = Math.random() < 0.5;
     mouse = { el, x: fromLeft ? -MOUSE_W - 10 : pathWidth() + 10, timer: null, until: Date.now() + (30000 / timeScale) };
     el.style.transition = 'none';

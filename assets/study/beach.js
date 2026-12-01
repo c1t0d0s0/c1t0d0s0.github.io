@@ -10,10 +10,11 @@
    Month / time come from MONTH, SUN_TIMES and nowHours() in study.html (?month= and ?time=
    work here too). ?animal=duck (or karugamo, all) brings ducks right away; in May / June
    with ?animal=duck they always bring their ducklings.
-   The birds only move while the beach is on screen.
+   The birds only move while the beach is on screen. Tap one and it calls (voices.js).
    ========================================================================== */
 
 import { forcedAnimals } from './lions.js';
+import { attach } from './voices.js';
 
 const INK = '#1c2a4a';
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -148,6 +149,11 @@ function start() {
     el.style.width = `${width}px`;
     el.innerHTML = markup;
     life.append(el);
+    // Tap a bird and it calls out
+    const kind = cls.split(' ')[0];
+    if (kind === 'duck') attach(el, 'duck', { word: 'グワッ' });
+    else if (kind === 'duckling') attach(el, 'duckling', { word: 'ピヨ', hit: 4 });
+    else if (kind === 'gull') attach(el, 'gull', { word: 'キュー' });
     return el;
   }
   // (x, y) is the bird's waterline point: `line` is its height below the element's top, as a
