@@ -13,6 +13,10 @@
    ?nani=12 shows picture 12 (0 = 1/1), ?date=2026-05-05 shows that day's picture.
    ========================================================================== */
 
+import { pad, moveDay } from './calendar.js';
+
+export { moveDay };
+
 const GRID = 16;            // 16 x 16 blocks
 const TOTAL_ROWS = 32;      // height of the shaft the blocks are scattered in
 const ART_TOP = TOTAL_ROWS - GRID; // the finished picture fills the bottom 16 rows
@@ -27,36 +31,7 @@ let COLORS = {};
 
 /* ---------- Today's picture ---------- */
 
-const pad = (n) => String(n).padStart(2, '0');
-
-// 十五夜 (the 15th night of the 8th month of the old calendar), worked out from the new
-// moons (Meeus) and checked against 2020-2026. 2033 is left out: the old calendar itself
-// is not settled for that year (the "2033 problem").
-const MOON = {
-  2026: '09-25', 2027: '09-15', 2028: '10-03', 2029: '09-22', 2030: '09-12',
-  2031: '10-01', 2032: '09-19', 2034: '09-27', 2035: '09-16', 2036: '10-04',
-  2037: '09-24', 2038: '09-13', 2039: '10-02', 2040: '09-21', 2041: '09-10',
-  2042: '09-28', 2043: '09-17', 2044: '10-05', 2045: '09-25',
-};
-
-/** 'MM-DD' of a day that moves every year, or null when it is not known for that year */
-export function moveDay(rule, y) {
-  const equinox = (base) => (y >= 1980 && y <= 2099
-    ? Math.floor(base + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4)) : null);
-  if (rule === 'setsubun' || rule === 'risshun') {
-    if (y < 1985 || y > 2057) return null;
-    const d = (y >= 2021 && (y - 2021) % 4 === 0) ? 2 : 3;   // 節分 is 2/2 every 4 years from 2021
-    return `02-${pad(rule === 'setsubun' ? d : d + 1)}`;
-  }
-  if (rule === 'spring') { const d = equinox(20.8431); return d && `03-${pad(d)}`; }
-  if (rule === 'autumn') { const d = equinox(23.2488); return d && `09-${pad(d)}`; }
-  if (rule === 'moon') return MOON[y] || null;
-  const m = /^(sun|mon)-(\d+)-(\d)$/.exec(rule);      // N-th Sunday / Monday of a month
-  if (!m) return null;
-  const wd = m[1] === 'sun' ? 0 : 1, month = +m[2], n = +m[3];
-  const first = new Date(y, month - 1, 1).getDay();
-  return `${pad(month)}-${pad(1 + ((wd - first + 7) % 7) + (n - 1) * 7)}`;
-}
+// pad() and moveDay() (the days that move every year) live in calendar.js
 
 // The less important ones first: when two land on the same day, the later one wins
 const MOVE_ORDER = ['mon-9-3', 'sun-6-3', 'sun-5-2', 'spring', 'autumn', 'risshun', 'setsubun', 'moon'];

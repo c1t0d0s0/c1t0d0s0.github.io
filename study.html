@@ -955,7 +955,7 @@
       border: 0;
     }
 
-    /* Season plaque hanging from the gate sign on two cords */
+    /* Plaque hanging from the gate sign on two cords: today's date and holiday (assets/study/calendar.js) */
     .season {
       position: relative;
       display: inline-block;
@@ -987,6 +987,45 @@
     }
     .season::before { left: 18%; }
     .season::after  { right: 18%; }
+    .season-dow.is-sat { color: #2b5b84; }
+    .season-dow.is-holiday { color: #c23b2f; }
+    .season-event { margin-left: .3em; color: #8c4a22; }
+    .season-event.is-holiday { color: #c23b2f; }
+    /* Narrow screens: the holiday name goes on a second line so the plaque never runs off */
+    @media (max-width: 480px) {
+      .season { white-space: normal; }
+      .season-date { white-space: nowrap; }
+      .season-event { display: block; margin-left: 0; white-space: nowrap; }
+    }
+
+    /* Round wooden clock hanging on the left gate post, just below the sign (calendar.js) */
+    .gate-clock {
+      position: absolute;
+      left: calc(var(--post) / 2);
+      z-index: 1;
+      width: clamp(40px, 7vw, 64px);
+      margin-top: -4px;
+      translate: -50% 0;
+      pointer-events: none;
+      transform-origin: 50% 3%;
+      animation: clock-sway 7s ease-in-out infinite;
+    }
+    .gate-clock svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .ck-cord { stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+    .ck-nail { fill: var(--ink); }
+    .ck-frame { fill: var(--wood); stroke: var(--ink); stroke-width: 3.5; }
+    .ck-face { fill: color-mix(in srgb, #fffaf0, #c9c6e4 calc(var(--night, 0) * 45%)); stroke: var(--wood-deep); stroke-width: 2.5; }
+    .ck-ticks line { stroke: var(--ink); stroke-linecap: round; }
+    .ck-num { fill: var(--ink); font: 700 15px 'Zen Maru Gothic', sans-serif; text-anchor: middle; dominant-baseline: middle; }
+    .ck-hour { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+    .ck-min { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+    .ck-sec { stroke: #d9473f; stroke-width: 1.8; stroke-linecap: round; }
+    .ck-pin { fill: #d9473f; stroke: var(--ink); stroke-width: 1.5; }
+    .gate-clock.no-sec .ck-sec { display: none; }
+    .gate-clock.no-sec .ck-pin { fill: var(--ink); }
+    @keyframes clock-sway { 0%, 100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
+    .viewing .gate-clock { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .gate-clock { animation: none; } }
     @keyframes plaque-sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
 
     /* News board: updates of the learning apps, read from assets/study/news.txt */
@@ -2676,7 +2715,7 @@
           '<circle cx="34" cy="48" r="3.5" fill="#e2603a"/><circle cx="48" cy="68" r="3.5" fill="#ffd84a"/><circle cx="28" cy="74" r="3.5" fill="#9fd3ec"/><circle cx="46" cy="36" r="3" fill="#9fd3ec"/>'
       };
 
-      document.getElementById('season').textContent = MONTH + '月 ' + season.label;
+      // The plaque shows today's date and holiday / event (assets/study/calendar.js)
 
       var decorSvg = '<svg viewBox="0 0 80 100">' + DECOR[season.decor] + '</svg>';
       Array.prototype.forEach.call(document.querySelectorAll('.decor'), function (el) {
@@ -3026,6 +3065,7 @@
   <script type="module" src="assets/study/super.js"></script>
   <script type="module" src="assets/study/critters.js"></script>
   <script type="module" src="assets/study/beach.js"></script>
+  <script type="module" src="assets/study/calendar.js"></script>
   <script type="module" src="assets/study/nani.js"></script>
   <script>
     // Service worker for the installed app (lives at the site root, but only controls study.html)
