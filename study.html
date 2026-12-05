@@ -1003,13 +1003,16 @@
       position: absolute;
       left: calc(var(--post) / 2);
       z-index: 1;
-      width: clamp(40px, 7vw, 64px);
+      width: clamp(54px, 10vw, 80px);
       margin-top: -4px;
-      translate: -50% 0;
+      translate: -60% 0;
       pointer-events: none;
       transform-origin: 50% 3%;
       animation: clock-sway 7s ease-in-out infinite;
     }
+    /* Phones: the post is at the screen edge, so the clock hangs just inside it */
+    @media (max-width: 600px) { .gate-clock { left: 2px; translate: 0 0; transform-origin: 30% 3%; } }
+    @media (max-width: 380px) { .gate-clock { width: 48px; } }
     .gate-clock svg { display: block; width: 100%; height: auto; overflow: visible; }
     .ck-cord { stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
     .ck-nail { fill: var(--ink); }
