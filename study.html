@@ -660,6 +660,21 @@
       1: [6.83, 16.83], 2: [6.5, 17.33], 3: [5.92, 17.75], 4: [5.25, 18.17], 5: [4.67, 18.58], 6: [4.42, 19],
       7: [4.67, 18.92], 8: [5.08, 18.5], 9: [5.5, 17.83], 10: [5.83, 17.25], 11: [6.33, 16.58], 12: [6.75, 16.5]
     };
+    // Sunrise / sunset for today: the values above are for the 15th, so other days are read
+    // between two months' values. Worked out again each time, so a page left open moves on
+    // with the days. With ?month= (a preview) the month's own values are used.
+    function sunTimes(month) {
+      var now = new Date(), m = now.getMonth() + 1;
+      if (month !== m || /[?&]month=\d+/.test(location.search)) return SUN_TIMES[month];
+      var y = now.getFullYear();
+      var mid = function (yy, mm) { return new Date(yy, mm - 1, 15).getTime(); };
+      var day = new Date(y, m - 1, now.getDate()).getTime();
+      var m2 = now.getDate() >= 15 ? m % 12 + 1 : (m + 10) % 12 + 1;
+      var y2 = now.getDate() >= 15 ? (m === 12 ? y + 1 : y) : (m === 1 ? y - 1 : y);
+      var a = mid(y, m), b = mid(y2, m2), k = Math.abs(day - a) / Math.abs(b - a);
+      var t1 = SUN_TIMES[m], t2 = SUN_TIMES[m2];
+      return [t1[0] + (t2[0] - t1[0]) * k, t1[1] + (t2[1] - t1[1]) * k];
+    }
     // Current hour of the day. Preview any time with ?time=14, ?time=14.5 or ?time=14:30 (?hour= also works)
     function nowHours() {
       var m = decodeURIComponent(location.search).match(/[?&](?:time|hour)=(\d{1,2})(?:([.:])(\d+))?/);
@@ -676,7 +691,7 @@
        glow:  sunrise / sunset colors (strongest at sunrise and sunset)
        progress: how far through the day (sun) or the night (moon), 0..1 */
     function skyState(month, h) {
-      var t = SUN_TIMES[month], rise = t[0], set = t[1];
+      var t = sunTimes(month), rise = t[0], set = t[1];
       var ease = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
       var isDay = h >= rise && h < set;
       var night = h >= set ? ease(h - set) : h < rise ? ease(rise - h) : 0;
@@ -779,9 +794,10 @@
       visibility: hidden;
     }
     .sun.is-placed { visibility: visible; }
+    /* The moon's shape follows today's phase (drawn by moonPhaseSVG() in the script) */
     .sun.is-moon {
-      background: transparent;
-      box-shadow: inset clamp(-18px, -1.6vw, -12px) clamp(5px, .6vw, 8px) 0 0 #fff4c8, 0 0 20px rgba(255, 244, 200, .35);
+      background: var(--moon-img) center / 100% 100% no-repeat;
+      box-shadow: 0 0 20px rgba(255, 244, 200, calc(.12 + var(--moon-lit, .5) * .3));
       scale: .82;
     }
     .star {
@@ -2445,6 +2461,27 @@
       // Star spots inside a side band: [across 0..1 from the outer edge, down 0..1]
       var STAR_SPOTS = [[0.15, 0.12], [0.7, 0.22], [0.35, 0.42], [0.85, 0.55]];
 
+      // Phase of the moon: 0 = new moon, 0.25 = first quarter, 0.5 = full, 0.75 = last quarter.
+      // Counted from a known new moon (2000-01-06 18:14 UTC), one cycle every 29.53 days;
+      // close enough (within about half a day) for a picture. ?moon=0.5 shows a given phase.
+      function moonPhase(date) {
+        var q = parseFloat((location.search.match(/[?&]moon=([\d.]+)/) || [])[1]);
+        var p = q >= 0 && q < 1 ? q : (((date.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000 / 29.530588853) % 1 + 1) % 1;
+        return { p: p, lit: (1 - Math.cos(2 * Math.PI * p)) / 2, key: Math.round(p * 120) };
+      }
+      // The moon seen from Japan: lit from the right while it grows, from the left while it wanes
+      function moonPhaseSVG(p) {
+        var r = 46, cx = 50, top = cx - r, bot = cx + r;
+        var k = Math.cos(2 * Math.PI * p), rx = Math.abs(k * r).toFixed(2);
+        var waxing = p < 0.5;
+        // the lit edge (a half circle), then back along the line between light and shadow
+        var lit = 'M' + cx + ' ' + top + 'A' + r + ' ' + r + ' 0 0 ' + (waxing ? 1 : 0) + ' ' + cx + ' ' + bot +
+          'A' + rx + ' ' + r + ' 0 0 ' + (waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0)) + ' ' + cx + ' ' + top + 'Z';
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+          '<circle cx="50" cy="50" r="' + r + '" fill="#3c4680" fill-opacity=".22" stroke="#fff4c8" stroke-opacity=".3" stroke-width="1.5"/>' +
+          '<path d="' + lit + '" fill="#fff4c8"/></svg>';
+      }
+
       function placeSky() {
         var st = applySky();
         if (!skyEl || !signEl || !sunEl || window.innerWidth < 860) return;
@@ -2466,6 +2503,14 @@
         sunEl.style.left = Math.round(x) + 'px';
         sunEl.style.top = Math.round(y) + 'px';
         sunEl.classList.toggle('is-moon', !st.isDay);
+        if (!st.isDay) {
+          var phase = moonPhase(new Date());
+          if (phase.key !== sunEl._moonKey) {
+            sunEl._moonKey = phase.key;
+            sunEl.style.setProperty('--moon-img', 'url("data:image/svg+xml,' + encodeURIComponent(moonPhaseSVG(phase.p)) + '")');
+            sunEl.style.setProperty('--moon-lit', phase.lit.toFixed(2));
+          }
+        }
         sunEl.style.setProperty('--sun-color', mixColor('#ffd95a', '#ffb45a', st.isDay ? st.glow : 0));
         sunEl.classList.add('is-placed');
 
@@ -2480,8 +2525,19 @@
         });
       }
       placeSky();
-      setInterval(placeSky, 60000);
-      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') placeSky(); });
+
+      // A new month while the page is open: the season (its name, colors, decorations, falling
+      // snow / petals, the animals' costumes, the birds of the month) is set when the page loads,
+      // so the page loads again. Only at a quiet moment: never while a window or an app is open
+      // on top of it. Not when a month is chosen with ?month=.
+      var monthFixed = /[?&]month=\d+/.test(location.search);
+      function checkMonth() {
+        if (monthFixed || new Date().getMonth() + 1 === MONTH) return;
+        var busy = document.documentElement.classList.contains('viewing') || document.querySelector('dialog[open]');
+        if (!busy) location.reload();
+      }
+      setInterval(function () { placeSky(); checkMonth(); }, 60000);
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { placeSky(); checkMonth(); } });
       var resizeTimer = null;
       window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(placeSky, 150); });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeSky);

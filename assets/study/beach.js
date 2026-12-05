@@ -7,7 +7,7 @@
         on the sea, two or three fly about over the beach, and now and then one lands and
         another takes off. In October they fly in when the page opens. In May their heads
         are dark (summer plumage); from June to September they are gone.
-   Month / time come from MONTH, SUN_TIMES and nowHours() in study.html (?month= and ?time=
+   Month / time come from MONTH, sunTimes() / SUN_TIMES and nowHours() in study.html (?month= and ?time=
    work here too). ?animal=duck (or karugamo, all) brings ducks right away; in May / June
    with ?animal=duck they always bring their ducklings.
    The birds only move while the beach is on screen. Tap one and it calls (voices.js).
@@ -138,7 +138,7 @@ function start() {
   const depthScale = (f) => 0.78 + 0.34 * f;
 
   const isDay = () => {
-    const times = window.SUN_TIMES && window.SUN_TIMES[month];
+    const times = typeof window.sunTimes === 'function' ? window.sunTimes(month) : window.SUN_TIMES && window.SUN_TIMES[month];
     const h = typeof window.nowHours === 'function' ? window.nowHours() : new Date().getHours();
     return !times || (h >= times[0] && h < times[1]);
   };

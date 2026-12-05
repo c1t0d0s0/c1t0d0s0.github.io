@@ -9,7 +9,7 @@
                       board for a while (blinks, turns its head, ホー), then flies off.
                       Tapping it makes it hoot (it stays on the board).
    Tap any of them and it calls out (assets/study/voices.js).
-   Sunrise / sunset come from SUN_TIMES and nowHours() in study.html (so ?month= and
+   Sunrise / sunset come from sunTimes() / SUN_TIMES and nowHours() in study.html (so ?month= and
    ?time= work here too). ?animal=bird,falcon,crow,owl (or all) shows them right away;
    ?animal=falcon,mouse makes the falcon always dive when it passes over the mouse.
    The mouse that visits the lions' walkway lives in lions.js.
@@ -507,7 +507,7 @@ function start() {
   function check() {
     if (document.visibilityState !== 'visible' || document.documentElement.classList.contains('viewing')) return;
     const month = Number(window.MONTH) || new Date().getMonth() + 1;
-    const times = window.SUN_TIMES && window.SUN_TIMES[month];
+    const times = typeof window.sunTimes === 'function' ? window.sunTimes(month) : window.SUN_TIMES && window.SUN_TIMES[month];
     const h = typeof window.nowHours === 'function' ? window.nowHours() : new Date().getHours();
     const t = nowSec();
     for (const [name, k] of Object.entries(KINDS)) {

@@ -7,7 +7,7 @@
    - everything else (learning apps, fonts, Firebase, analytics) goes straight to the network
    ========================================================================== */
 
-const CACHE = 'study-v6';
+const CACHE = 'study-v8';
 const PAGE = 'study.html';
 const ASSETS = [
   'assets/study/progress.js',

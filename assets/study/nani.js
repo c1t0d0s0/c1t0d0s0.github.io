@@ -8,6 +8,8 @@
    Days that move every year (節分, 春分, 母の日, 十五夜 ...) are put on that year's day.
    On a special day a short note is shown under the name: 「12月25日は クリスマス」.
    The pictures are loaded only when the button is pressed (they are about 125 KB).
+   The day is checked each time the machine starts, so a page left open shows the new
+   day's picture after midnight.
    ?nani=12 shows picture 12 (0 = 1/1), ?date=2026-05-05 shows that day's picture.
    ========================================================================== */
 
@@ -339,18 +341,24 @@ function start() {
   const root = document.documentElement;
 
   canvas.style.aspectRatio = `${GRID} / ${TOTAL_ROWS + WALL_H}`;
-  let pic = null, note = '', loading = null;
+  let art = null, pic = null, note = '', loading = null;
   let blocks = [], wallY = 0, done = false, confetti = [], frame = 0, last = 0;
 
   // The pictures are loaded the first time the button is pressed
   function load() {
     loading = loading || import('./nani-art.js').then((mod) => {
       COLORS = mod.COLORS;
-      const today = todaysPicture(mod.ART);
-      pic = mod.ART[today.index];
-      note = today.note;
+      art = mod.ART;
     });
     return loading;
+  }
+
+  // Today's picture is looked up every time it is shown, not once when the page opened:
+  // a page left open over midnight shows the new day's picture next time.
+  function pickToday() {
+    const today = todaysPicture(art);
+    pic = art[today.index];
+    note = today.note;
   }
 
   function reset() {
@@ -502,10 +510,11 @@ function start() {
       return;
     }
     if (!dialog.open) return;
+    pickToday();
     reset();
     run();
   });
-  again.addEventListener('click', () => { if (!pic) return; sound.init(); reset(); run(); });
+  again.addEventListener('click', () => { if (!art) return; sound.init(); pickToday(); reset(); run(); });
   closeBtn.addEventListener('click', () => dialog.close());
   // A tap on the dark area around the card closes it too
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
