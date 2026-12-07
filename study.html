@@ -1013,6 +1013,9 @@
     /* Phones: the post is at the screen edge, so the clock hangs just inside it */
     @media (max-width: 600px) { .gate-clock { left: 2px; translate: 0 0; transform-origin: 30% 3%; } }
     @media (max-width: 380px) { .gate-clock { width: 48px; } }
+    /* Phones: the clock hangs lower than the plaque, so the news board (and whatever comes
+       first below the plaque) starts below the clock instead of under it */
+    @media (max-width: 600px) { .gate > .season + :not([hidden]), .gate > .season + [hidden] + * { margin-top: 30px; } }
     .gate-clock svg { display: block; width: 100%; height: auto; overflow: visible; }
     .ck-cord { stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
     .ck-nail { fill: var(--ink); }
