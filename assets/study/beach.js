@@ -126,12 +126,12 @@ function fishSVG() {
   </svg>`;
 }
 
-// The dark shape of a fish swimming under the water, seen from above
+// The dark shape of a fish swimming under the water, seen from above, facing right (head at the right)
 function fishShadowSVG() {
   return `<svg viewBox="0 0 60 24" aria-hidden="true" focusable="false">
-    <path class="fs-shape" d="M44 12L58 4C56 9 56 15 58 20Z"/>
-    <path class="fs-shape" d="M2 12C5 6 15 4 26 4.6C36 5.2 43 8.4 46 12C43 15.6 36 18.8 26 19.4C15 20 5 18 2 12Z"/>
-    <path class="fs-shape" d="M20 5.4L24 1L28 5.2ZM20 18.6L24 23L28 18.8Z"/>
+    <path class="fs-shape" d="M16 12L2 4C4 9 4 15 2 20Z"/>
+    <path class="fs-shape" d="M58 12C55 6 45 4 34 4.6C24 5.2 17 8.4 14 12C17 15.6 24 18.8 34 19.4C45 20 55 18 58 12Z"/>
+    <path class="fs-shape" d="M40 5.4L36 1L32 5.2ZM40 18.6L36 23L32 18.8Z"/>
   </svg>`;
 }
 
