@@ -1511,6 +1511,15 @@
     @keyframes gl-flap { from { transform: scaleY(1); } to { transform: scaleY(-.55); } }
     .bird .dk-head { transition: opacity .2s; }
     .bird.is-dabble .dk-head { opacity: 0; transition-delay: .12s; }
+    /* Fish (beach.js): a dark shape under the water, and a fish leaping out with splashes */
+    .fish-shadow .fs-shape { fill: color-mix(in srgb, var(--sea), #14264a 55%); }
+    .fish-jump { transform-origin: 50% 25%; }
+    .bird.fish-jump svg, .bird.fish-shadow svg { animation: none; }
+    .bird.splash svg { transform-origin: 50% 80%; animation: splash .85s ease-out forwards; }
+    .splash .sp-ring { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 2; }
+    .splash .sp-drops { fill: rgba(255, 255, 255, .95); animation: splash-drops .85s ease-out forwards; }
+    @keyframes splash { 0% { transform: scale(.4); opacity: 1; } 70% { opacity: .9; } 100% { transform: scale(1.15); opacity: 0; } }
+    @keyframes splash-drops { 0% { transform: translateY(6px); } 45% { transform: translateY(-4px); } 100% { transform: translateY(5px); } }
     .viewing .beach * { animation-play-state: paused; }
 
     /* ---------- Animal motion ---------- */

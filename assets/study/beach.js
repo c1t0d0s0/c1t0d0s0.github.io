@@ -10,6 +10,8 @@
    Month / time come from MONTH, sunTimes() / SUN_TIMES and nowHours() in study.html (?month= and ?time=
    work here too). ?animal=duck (or karugamo, all) brings ducks right away; in May / June
    with ?animal=duck they always bring their ducklings.
+     さかな (fish) - now and then a dark fish shadow drifts by under the water, or a fish
+        leaps out in an arc with a splash. ?animal=fish (or all) makes them come often.
    The birds only move while the beach is on screen. Tap one and it calls (voices.js).
    ========================================================================== */
 
@@ -112,6 +114,35 @@ function gullSVG() {
   </svg>`;
 }
 
+// A fish seen from the side, facing right (leaps out of the water)
+function fishSVG() {
+  return `<svg viewBox="0 0 44 22" aria-hidden="true" focusable="false">
+    <path d="M30 11L42 3.5C41 8 41 14 42 18.5Z" fill="#6f8db0" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M17 5.6C20 2 25 2.6 27 5.4Z" fill="#6f8db0" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M3 11C6 5 14 3.6 22 4.2C28 4.6 32 8 33 11C32 14 28 17.4 22 17.8C14 18.4 6 17 3 11Z" fill="#a9c0d8" stroke="${INK}" stroke-width="1.4"/>
+    <path d="M5.5 12.6C10 15.6 18 16.6 27 14.6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <path d="M11 6.8C16 5.6 22 5.8 27 7.6" fill="none" stroke="#5d7896" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    <circle cx="8.6" cy="9.4" r="1.7" fill="${INK}"/><circle cx="8.1" cy="8.9" r=".55" fill="#fff"/>
+  </svg>`;
+}
+
+// The dark shape of a fish swimming under the water, seen from above
+function fishShadowSVG() {
+  return `<svg viewBox="0 0 60 24" aria-hidden="true" focusable="false">
+    <path class="fs-shape" d="M44 12L58 4C56 9 56 15 58 20Z"/>
+    <path class="fs-shape" d="M2 12C5 6 15 4 26 4.6C36 5.2 43 8.4 46 12C43 15.6 36 18.8 26 19.4C15 20 5 18 2 12Z"/>
+    <path class="fs-shape" d="M20 5.4L24 1L28 5.2ZM20 18.6L24 23L28 18.8Z"/>
+  </svg>`;
+}
+
+// Drops and a ring of foam where a fish leaves or falls back into the water
+function splashSVG() {
+  return `<svg viewBox="0 0 40 24" aria-hidden="true" focusable="false">
+    <ellipse class="sp-ring" cx="20" cy="19" rx="15" ry="3.6"/>
+    <g class="sp-drops"><circle cx="13" cy="12" r="1.9"/><circle cx="20" cy="7" r="2.2"/><circle cx="27" cy="12" r="1.9"/><circle cx="9" cy="16" r="1.4"/><circle cx="31" cy="16" r="1.4"/></g>
+  </svg>`;
+}
+
 /* ---------- The beach ---------- */
 
 function start() {
@@ -127,6 +158,7 @@ function start() {
   const DUCKLING_SEASON = month === 5 || month === 6;
   const GULL_SEASON = month >= 10 || month <= 5;
   const GULL_SUMMER = month === 5;
+  const FISH_FORCED = want('fish', 'sakana');
 
   const W = () => life.clientWidth;
   const H = () => life.clientHeight;
@@ -395,6 +427,61 @@ function start() {
     nextDucks = performance.now() / 1000 + (DUCK_FORCED ? 3 : rand(60, 120));
   }
 
+  /* ----- fish: a shadow under the water, or a leap with a splash ----- */
+
+  let fish = null;
+  let nextFish = performance.now() / 1000 + (FISH_FORCED ? 2 : rand(20, 45));
+
+  function splash(x, y, s) {
+    const w = 40 * s;
+    const el = make(splashSVG(), 'splash', w);
+    el.style.transform = `translate(${(x - w / 2).toFixed(1)}px, ${(y - w * 0.5).toFixed(1)}px)`;
+    el.style.zIndex = String(Math.round(y) + 1);
+    setTimeout(() => el.remove(), 900);
+  }
+
+  function fishVisit() {
+    const f = rand(0.2, 0.85), sc = depthScale(f), dir = Math.random() < 0.5 ? 1 : -1;
+    const base = small() ? 0.8 : 1;
+    if (Math.random() < 0.55) {
+      const w = 58 * sc * base;
+      const el = make(fishShadowSVG(), `fish-shadow${dir < 0 ? ' is-left' : ''}`, w);
+      fish = { kind: 'shadow', el, w, sc, dir, t: 0, dur: rand(6, 9), x0: W() * rand(0.12, 0.88), y: seaY(f), speed: rand(12, 20) * sc };
+    } else {
+      const w = 40 * sc * base;
+      const el = make(fishSVG(), `fish-jump${dir < 0 ? ' is-left' : ''}`, w);
+      el.style.visibility = 'hidden';
+      fish = { kind: 'jump', el, w, sc, dir, t: -0.25, dur: rand(0.9, 1.25), x0: W() * rand(0.15, 0.85), y: seaY(f), span: rand(55, 90) * sc * base, hgt: rand(38, 60) * sc * base };
+      splash(fish.x0, fish.y, sc * base);
+    }
+  }
+
+  function stepFish(dt) {
+    const F = fish;
+    F.t += dt;
+    if (F.kind === 'shadow') {
+      // Fades in, drifts along with a little wiggle, sinks away again
+      const k = F.t / F.dur;
+      const x = F.x0 + F.dir * F.speed * F.t;
+      const y = F.y + Math.sin(F.t * 1.3) * 3 * F.sc;
+      F.el.style.transform = `translate(${(x - F.w / 2).toFixed(1)}px, ${(y - F.w * 0.2).toFixed(1)}px)`;
+      F.el.style.opacity = (Math.sin(Math.PI * Math.min(1, Math.max(0, k))) * 0.9).toFixed(3);
+      F.el.style.zIndex = '1';
+      return k < 1;
+    }
+    if (F.t < 0) return true;    // the splash first, then the fish
+    const k = Math.min(1, F.t / F.dur);
+    const x = F.x0 + F.dir * F.span * k;
+    const y = F.y - 4 * F.hgt * k * (1 - k);
+    // Nose follows the arc: up on the way out, down on the way back in
+    const a = Math.atan2(-4 * F.hgt * (1 - 2 * k), F.span) * 180 / Math.PI;
+    F.el.style.visibility = '';
+    F.el.style.transform = `translate(${(x - F.w / 2).toFixed(1)}px, ${(y - F.w * 0.25).toFixed(1)}px) rotate(${(F.dir * a).toFixed(1)}deg)`;
+    F.el.style.zIndex = String(Math.round(F.y) + 2);
+    if (k >= 1) { splash(x, F.y, F.sc * (small() ? 0.8 : 1)); return false; }
+    return true;
+  }
+
   /* ----- run only while the beach is on screen ----- */
 
   if (reduce) return;   // gulls stay still on the water; no ducks
@@ -411,6 +498,8 @@ function start() {
         nextSwap -= dt;
         if (nextSwap <= 0) { swapGulls(); nextSwap = rand(12, 25); }
       }
+      if (fish) { if (stepFish(dt) === false) { fish.el.remove(); fish = null; nextFish = t + (FISH_FORCED ? rand(2, 4) : rand(25, 60)); } }
+      else if (t >= nextFish) fishVisit();
       if (ducks) { if (stepDucks(dt, t) === false) endDucks(); }
       else if (t >= nextDucks) {
         if (DUCK_FORCED || isDay()) duckVisit();
