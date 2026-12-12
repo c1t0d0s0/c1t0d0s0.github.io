@@ -195,8 +195,8 @@ function start() {
     const el = document.createElement('div');
     el.className = `lion lion-${kind} is-idle`;
     el.style.width = `${KINDS[kind].width}px`;
-    // 12月: the father dresses up as Santa
-    el.innerHTML = lionSVG(kind, Number(window.MONTH) === 12 && kind === 'father' ? 'santa' : null);
+    // 12月, until 12/25: the father dresses up as Santa (santaTime() in study.html)
+    el.innerHTML = lionSVG(kind, kind === 'father' && window.santaTime && window.santaTime() ? 'santa' : null);
     path.append(el);
     attach(el, { father: 'lion', mother: 'lioness', cub: 'cub' }[kind], { word: { father: 'ガオー', mother: 'ガオ', cub: 'ミャオ' }[kind] });
     return { kind, el, w: KINDS[kind].width, x: 0, timer: null, action: 'idle' };

@@ -117,7 +117,7 @@ const COSTUMES = {
       </g>`,
   }],
 
-  // 12月: サンタの帽子 (shiba). The lion father's Santa outfit is drawn in lions.js
+  // 12月 (until 12/25): サンタの帽子 (shiba). The lion father's Santa outfit is drawn in lions.js
   12: [{
     animal: 'shiba',
     head: `
@@ -171,8 +171,11 @@ function dress(c) {
 
 function start() {
   const month = Number(window.MONTH) || new Date().getMonth() + 1;
-  (COSTUMES[month] || []).forEach(dress);
-  document.documentElement.dataset.costume = COSTUMES[month] ? String(month) : '';
+  // The Santa hat comes off after Christmas Day (santaTime() in study.html)
+  const over = month === 12 && typeof window.santaTime === 'function' && !window.santaTime();
+  const costumes = over ? null : COSTUMES[month];
+  (costumes || []).forEach(dress);
+  document.documentElement.dataset.costume = costumes ? String(month) : '';
 }
 
 if (typeof document !== 'undefined') {

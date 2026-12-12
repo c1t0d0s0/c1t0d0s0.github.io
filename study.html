@@ -655,6 +655,14 @@
       var m = parseInt((location.search.match(/[?&]month=(\d+)/) || [])[1], 10);
       return (m >= 1 && m <= 12) ? m : new Date().getMonth() + 1;
     })();
+    // 12月: the lion father and the shiba dress up as Santa until Christmas Day (12/25).
+    // ?date=2026-12-26 checks a given day; ?month=12 alone is a preview and always shows them.
+    function santaTime() {
+      if (MONTH !== 12) return false;
+      var d = location.search.match(/[?&]date=\d{4}-(\d{1,2})-(\d{1,2})(?:&|$)/);
+      if (d) return +d[1] === 12 && +d[2] <= 25;
+      return /[?&]month=\d+/.test(location.search) || new Date().getDate() <= 25;
+    }
     // Approximate sunrise / sunset in Tokyo around the middle of each month (hours)
     var SUN_TIMES = {
       1: [6.83, 16.83], 2: [6.5, 17.33], 3: [5.92, 17.75], 4: [5.25, 18.17], 5: [4.67, 18.58], 6: [4.42, 19],
@@ -2585,8 +2593,9 @@
       // so the page loads again. Only at a quiet moment: never while a window or an app is open
       // on top of it. Not when a month is chosen with ?month=.
       var monthFixed = /[?&]month=\d+/.test(location.search);
+      var santaAtLoad = santaTime();   // on 12/26 the Santa outfits come off and the tree becomes a 門松, so that day loads again too
       function checkMonth() {
-        if (monthFixed || new Date().getMonth() + 1 === MONTH) return;
+        if (monthFixed || (new Date().getMonth() + 1 === MONTH && santaTime() === santaAtLoad)) return;
         var busy = document.documentElement.classList.contains('viewing') || document.querySelector('dialog[open]');
         if (!busy) location.reload();
       }
@@ -2727,12 +2736,25 @@
         tree:
           '<g ' + INK + '><path fill="#8c5a33" d="M34 84H46V98H34Z"/><path fill="#3f8a5f" d="M40 12L58 38H50L64 60H54L70 86H10L26 60H16L30 38H22Z"/>' +
           '<path fill="#ffd84a" d="M40 2L43 9L50 10L45 15L46 22L40 18L34 22L35 15L30 10L37 9Z"/></g>' +
-          '<circle cx="34" cy="48" r="3.5" fill="#e2603a"/><circle cx="48" cy="68" r="3.5" fill="#ffd84a"/><circle cx="28" cy="74" r="3.5" fill="#9fd3ec"/><circle cx="46" cy="36" r="3" fill="#9fd3ec"/>'
+          '<circle cx="34" cy="48" r="3.5" fill="#e2603a"/><circle cx="48" cy="68" r="3.5" fill="#ffd84a"/><circle cx="28" cy="74" r="3.5" fill="#9fd3ec"/><circle cx="46" cy="36" r="3" fill="#9fd3ec"/>',
+        // 12/26 - 12/31: three bamboo stems cut aslant, pine and nanten berries, a straw-wrapped tub
+        kadomatsu:
+          '<g ' + INK + '><path fill="#3f8a5f" d="M22 68C10 66 4 58 4 48C14 48 22 54 26 64ZM58 68C70 66 76 58 76 48C66 48 58 54 54 64Z"/>' +
+          '<path fill="#7dbb5c" d="M18 72V34L31 24V72Z"/><path fill="#7dbb5c" d="M49 72V24L62 34V72Z"/><path fill="#8fca68" d="M32 72V16L48 4V72Z"/>' +
+          '<path fill="#fff3cf" d="M18 34L31 24V31L18 41ZM62 34L49 24V31L62 41ZM32 16L48 4V12L32 24Z"/>' +
+          '<path fill="none" d="M18 54H31M49 54H62M32 42H48"/>' +
+          '<path fill="#3f8a5f" d="M14 74C14 64 22 60 28 66C32 58 48 58 52 66C58 60 66 64 66 74Z"/>' +
+          '<path fill="#e3bd78" d="M15 72H65L61 98H19Z"/></g>' +
+          '<path fill="none" stroke="#b9824e" stroke-width="2" stroke-linecap="round" d="M25 75L27 95M35 75V95M45 75V95M55 75L53 95"/>' +
+          '<path fill="none" stroke="#8c5a33" stroke-width="3.5" d="M16.5 80H63.5M18 90H62"/>' +
+          '<circle cx="27" cy="68" r="3.4" fill="#d9473f"/><circle cx="34" cy="66" r="3.4" fill="#d9473f"/><circle cx="51" cy="68" r="3.4" fill="#d9473f"/>'
       };
 
       // The plaque shows today's date and holiday / event (assets/study/calendar.js)
 
-      var decorSvg = '<svg viewBox="0 0 80 100">' + DECOR[season.decor] + '</svg>';
+      // The Christmas tree makes way for the New Year's 門松 on 12/26 (see santaTime)
+      var decorName = MONTH === 12 && !santaTime() ? 'kadomatsu' : season.decor;
+      var decorSvg = '<svg viewBox="0 0 80 100">' + DECOR[decorName] + '</svg>';
       Array.prototype.forEach.call(document.querySelectorAll('.decor'), function (el) {
         el.innerHTML = decorSvg;
       });
