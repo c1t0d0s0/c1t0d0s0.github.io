@@ -3,7 +3,7 @@
   <!-- Portal Top -->
   <url>
     <loc>https://c1t0d0s0.y8n.org/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 
@@ -269,6 +269,13 @@
   <url>
     <loc>https://c1t0d0s0.y8n.org/kokugo-master/</loc>
     <lastmod>2026-11-13</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <!-- 五目並べ (Gomoku) -->
+  <url>
+    <loc>https://c1t0d0s0.y8n.org/gomoku/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>
