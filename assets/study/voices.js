@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE LEARNING ZOO - animal calls (study.html)
-   Tap an animal (the lions, the mouse, the birds in the sky, the owl, the ducks and
+   Tap an animal (the lions, the mouse, the mole, the birds in the sky, the owl, the ducks and
    gulls on the beach) and it calls out: a short synthesized sound (Web Audio, no
    sound files), a little hop and a speech bubble (「ガオー」).
    The AudioContext is made on the first tap, so browsers allow the sound.
@@ -213,6 +213,10 @@ const CALLS = {
   mouse(t) {
     tone(t, 0.09, [2600, 3300], { peak: 0.06, attack: 0.01 });
     tone(t + 0.13, 0.11, [2800, 3500, 3000], { peak: 0.06, attack: 0.01 });
+  },
+  // One short, high squeak
+  mole(t) {
+    tone(t, 0.16, [1500, 2300, 1700], { type: 'triangle', peak: 0.08, attack: 0.01 });
   },
   bird(t) {
     tone(t, 0.07, [3200, 4300], { peak: 0.055, attack: 0.008 });

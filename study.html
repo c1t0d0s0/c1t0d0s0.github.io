@@ -2051,6 +2051,46 @@
     .bird .voice-bubble { font-size: 12px; }
     .viewing .can-call { animation: none; }
     @media (prefers-reduced-motion: reduce) { .voice-bubble { transition: none; } }
+
+    /* ---------- モグラ: comes up from bare ground now and then (assets/study/mole.js) ---------- */
+    .mole { position: absolute; z-index: 2; pointer-events: none; }
+    .mole svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .mole svg * { transform-box: view-box; }
+    .mole :is(.ml-earth, .ml-clods) * { pointer-events: none; }
+    .ml-earth { transform-origin: 50px 76px; transform: scale(.2, 0); opacity: 0; transition: transform 1.2s ease-out, opacity .2s; }
+    .mole:is(.is-stirring, .is-nose, .is-up) .ml-earth { transform: none; opacity: 1; }
+    .mole .ml-earth { transition-delay: 2s; }
+    .mole:is(.is-stirring, .is-nose, .is-up) .ml-earth { transition-delay: 0s; }
+    .mole.is-stirring svg { animation: ml-stir .16s linear infinite alternate; }
+    .ml-clods { opacity: 0; }
+    .mole.is-stirring .ml-clods { opacity: 1; }
+    .mole.is-stirring .ml-clods circle { animation: ml-clod .5s ease-out infinite; }
+    .ml-clods circle:nth-child(2) { animation-delay: -.18s !important; }
+    .ml-clods circle:nth-child(3) { animation-delay: -.34s !important; }
+    .ml-clods circle:nth-child(4) { animation-delay: -.08s !important; }
+    /* Below the ground line it is clipped; it slides up into view */
+    .ml-rise { transform: translateY(66px); transition: transform .35s ease-in; }
+    .mole.is-nose .ml-rise { transform: translateY(44px); transition: transform .7s ease-out; }
+    .mole.is-up .ml-rise { transform: none; transition: transform .45s cubic-bezier(.3, 1.5, .6, 1); }
+    /* Looking round: the head leans over and the face slides to that side */
+    .mole.is-nose:not(.is-up) .ml-snout { transform: translateY(-27px); }   /* nose first, pointing up */
+    .ml-head { transform-origin: 50px 56px; transition: transform .35s ease; }
+    .ml-look, .ml-snout { transition: transform .35s ease; }
+    .mole.look-l .ml-head { transform: rotate(-7deg); }
+    .mole.look-r .ml-head { transform: rotate(7deg); }
+    .mole.look-l .ml-look { transform: translateX(-8px); }
+    .mole.look-r .ml-look { transform: translateX(8px); }
+    .mole.look-l .ml-snout { transform: translateX(-13px); }
+    .mole.look-r .ml-snout { transform: translateX(13px); }
+    .ml-nose { transform-origin: 50px 47px; animation: ml-sniff .42s ease-in-out infinite alternate; }
+    .ml-eyes { transform-origin: 50px 29px; }
+    .mole.is-blink .ml-eyes { transform: scaleY(.12); }
+    .mole.is-voice { animation: none; }              /* only the mole hops, not its heap */
+    .mole.is-voice .ml-rise { animation: voice-hop .45s ease-out; }
+    @keyframes ml-stir { from { transform: translateX(-.8px); } to { transform: translateX(.8px); } }
+    @keyframes ml-clod { 0% { transform: translateY(4px); } 50% { transform: translateY(-11px); } 100% { transform: translateY(4px); } }
+    @keyframes ml-sniff { from { transform: scale(1); } to { transform: scale(1.1, .88) translateY(-1px); } }
+    .viewing .mole * { animation-play-state: paused; }
     .lion-mother { z-index: 1; }
     .lion svg { display: block; width: 100%; height: auto; overflow: visible; }
     .lion svg * { transform-box: view-box; }
@@ -3102,6 +3142,7 @@
   <script type="module" src="assets/study/super.js"></script>
   <script type="module" src="assets/study/critters.js"></script>
   <script type="module" src="assets/study/beach.js"></script>
+  <script type="module" src="assets/study/mole.js"></script>
   <script type="module" src="assets/study/calendar.js"></script>
   <script type="module" src="assets/study/nani.js"></script>
   <script>
