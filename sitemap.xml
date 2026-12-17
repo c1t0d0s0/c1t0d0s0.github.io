@@ -3,7 +3,7 @@
   <!-- Portal Top -->
   <url>
     <loc>https://c1t0d0s0.y8n.org/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 
@@ -276,6 +276,13 @@
   <url>
     <loc>https://c1t0d0s0.y8n.org/gomoku/</loc>
     <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <!-- シンプル星図 (Simple Star Map) -->
+  <url>
+    <loc>https://c1t0d0s0.y8n.org/starmap/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>

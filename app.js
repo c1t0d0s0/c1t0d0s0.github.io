@@ -5,7 +5,7 @@
 /* --- Translation Data --- */
 const I18N_DATA = {
   ja: {
-    metaDesc: 'c1t0d0s0が制作・公開しているWebアプリケーションおよびWebツールのポータルサイトです。マンホールカード、NoxMind、世界遺産マスター、LexiDrop、Unit Converter、元素ラボ、ライフゲーム、モールスマスター、Votica、クラシック・ソロゲームズ、Planet Merge、NativeEar、釣行ナビ、QRコード生成、歴代指導者アーカイブ、カレンダー、Sumris、Bubblin\'、ISS Tracker、ABC譜面スタジオ、ジローバックス、法令図書館、チェッカー、五目並べなどにアクセスできます。',
+    metaDesc: 'c1t0d0s0が制作・公開しているWebアプリケーションおよびWebツールのポータルサイトです。マンホールカード、NoxMind、世界遺産マスター、LexiDrop、Unit Converter、元素ラボ、ライフゲーム、モールスマスター、Votica、クラシック・ソロゲームズ、Planet Merge、NativeEar、釣行ナビ、QRコード生成、歴代指導者アーカイブ、カレンダー、Sumris、Bubblin\'、ISS Tracker、ABC譜面スタジオ、ジローバックス、法令図書館、チェッカー、五目並べ、シンプル星図などにアクセスできます。',
     themeToggleAria: 'テーマ切替',
     langToggleAria: '英語に切り替え',
     langToggleText: 'EN',
@@ -121,11 +121,15 @@ const I18N_DATA = {
       'gomoku': {
         title: '五目並べ',
         desc: '初級からプロ級まで5段階の難易度でAIと対戦できる五目並べ。先手（黒）・後手（白）を選んで、縦・横・斜めに5つ石を並べる奥深い頭脳戦を楽しめます。'
+      },
+      'starmap': {
+        title: 'シンプル星図',
+        desc: '方位・傾きセンサーと連動してリアルタイムの星空を映す全天星図プラネタリウム。星や惑星をタップして詳細を調べたり、ナイトモードで快適に天体観測を楽しめます。'
       }
     }
   },
   en: {
-    metaDesc: 'Portal site for web applications and digital tools created by c1t0d0s0. Explore Manhole Cards, NoxMind, World Heritage Master, LexiDrop, Unit Converter, Element Lab, Conway\'s Game of Life, Morse Master, Votica, Classic Solo Games, Planet Merge, NativeEar, Fishing Info, QR Code Generator, National Leaders Archive, Calendar, Sumris, Bubblin\', ISS Tracker, ABC Score Studio, Jirobucks, Laws of Japan Library (Japanese only), Checkers, Gomoku, and more.',
+    metaDesc: 'Portal site for web applications and digital tools created by c1t0d0s0. Explore Manhole Cards, NoxMind, World Heritage Master, LexiDrop, Unit Converter, Element Lab, Conway\'s Game of Life, Morse Master, Votica, Classic Solo Games, Planet Merge, NativeEar, Fishing Info, QR Code Generator, National Leaders Archive, Calendar, Sumris, Bubblin\', ISS Tracker, ABC Score Studio, Jirobucks, Laws of Japan Library (Japanese only), Checkers, Gomoku, Simple Star Map, and more.',
     themeToggleAria: 'Toggle theme',
     langToggleAria: 'Switch to Japanese',
     langToggleText: 'JA',
@@ -241,6 +245,10 @@ const I18N_DATA = {
       'gomoku': {
         title: 'Gomoku',
         desc: 'Classic Gomoku (Five in a Row) playable against AI across 5 difficulty levels from Easy to Pro. Choose black or white and align five stones in a row to win.'
+      },
+      'starmap': {
+        title: 'Simple Star Map',
+        desc: 'A real-time interactive celestial dome and star map with compass and tilt sensor support. Tap stars and planets for details, drag to rotate, and use night mode for stargazing.'
       }
     }
   }
