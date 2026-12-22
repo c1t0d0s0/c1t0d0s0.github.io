@@ -5,7 +5,7 @@
 /* --- Translation Data --- */
 const I18N_DATA = {
   ja: {
-    metaDesc: 'c1t0d0s0が制作・公開しているWebアプリケーションおよびWebツールのポータルサイトです。マンホールカード、NoxMind、世界遺産マスター、LexiDrop、Unit Converter、元素ラボ、ライフゲーム、モールスマスター、Votica、クラシック・ソロゲームズ、Planet Merge、NativeEar、釣行ナビ、QRコード生成、歴代指導者アーカイブ、カレンダー、Sumris、Bubblin\'、ISS Tracker、ABC譜面スタジオ、ジローバックス、法令図書館、チェッカー、五目並べ、シンプル星図などにアクセスできます。',
+    metaDesc: 'c1t0d0s0が制作・公開しているWebアプリケーションおよびWebツールのポータルサイトです。マンホールカード、NoxMind、世界遺産マスター、LexiDrop、Unit Converter、元素ラボ、ライフゲーム、モールスマスター、Votica、クラシック・ソロゲームズ、Planet Merge、NativeEar、釣行ナビ、QRコード生成、歴代指導者アーカイブ、カレンダー、Sumris、Bubblin\'、ISS Tracker、ABC譜面スタジオ、ジローバックス、法令図書館、チェッカー、五目並べ、シンプル星図、Bounce Peakなどにアクセスできます。',
     themeToggleAria: 'テーマ切替',
     langToggleAria: '英語に切り替え',
     langToggleText: 'EN',
@@ -125,11 +125,15 @@ const I18N_DATA = {
       'starmap': {
         title: 'シンプル星図',
         desc: '方位・傾きセンサーと連動してリアルタイムの星空を映す全天星図プラネタリウム。星や惑星をタップして詳細を調べたり、ナイトモードで快適に天体観測を楽しめます。'
+      },
+      'bounce-peak': {
+        title: 'Bounce Peak',
+        desc: '山頂から銀色のボールを転がして麓のゴールを目指す3D物理アクションゲーム。地形や傾斜を読みながら、爽快なバウンドとコントロールでゴールを目指します。'
       }
     }
   },
   en: {
-    metaDesc: 'Portal site for web applications and digital tools created by c1t0d0s0. Explore Manhole Cards, NoxMind, World Heritage Master, LexiDrop, Unit Converter, Element Lab, Conway\'s Game of Life, Morse Master, Votica, Classic Solo Games, Planet Merge, NativeEar, Fishing Info, QR Code Generator, National Leaders Archive, Calendar, Sumris, Bubblin\', ISS Tracker, ABC Score Studio, Jirobucks, Laws of Japan Library (Japanese only), Checkers, Gomoku, Simple Star Map, and more.',
+    metaDesc: 'Portal site for web applications and digital tools created by c1t0d0s0. Explore Manhole Cards, NoxMind, World Heritage Master, LexiDrop, Unit Converter, Element Lab, Conway\'s Game of Life, Morse Master, Votica, Classic Solo Games, Planet Merge, NativeEar, Fishing Info, QR Code Generator, National Leaders Archive, Calendar, Sumris, Bubblin\', ISS Tracker, ABC Score Studio, Jirobucks, Laws of Japan Library (Japanese only), Checkers, Gomoku, Simple Star Map, Bounce Peak, and more.',
     themeToggleAria: 'Toggle theme',
     langToggleAria: 'Switch to Japanese',
     langToggleText: 'JA',
@@ -249,6 +253,10 @@ const I18N_DATA = {
       'starmap': {
         title: 'Simple Star Map',
         desc: 'A real-time interactive celestial dome and star map with compass and tilt sensor support. Tap stars and planets for details, drag to rotate, and use night mode for stargazing.'
+      },
+      'bounce-peak': {
+        title: 'Bounce Peak',
+        desc: 'A 3D physics action game where you roll a silver ball from a mountain peak down to the goal at the foot. Master slopes, momentum, and bounces to reach the finish.'
       }
     }
   }
