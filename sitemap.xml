@@ -3,7 +3,7 @@
   <!-- Portal Top -->
   <url>
     <loc>https://c1t0d0s0.y8n.org/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 
@@ -297,6 +297,13 @@
   <url>
     <loc>https://c1t0d0s0.y8n.org/bounce-peak/</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+
+  <!-- 猫まみれ (Nekomamire) -->
+  <url>
+    <loc>https://c1t0d0s0.y8n.org/nekomamire/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>

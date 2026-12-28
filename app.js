@@ -5,7 +5,7 @@
 /* --- Translation Data --- */
 const I18N_DATA = {
   ja: {
-    metaDesc: 'c1t0d0s0が制作・公開しているWebアプリケーションおよびWebツールのポータルサイトです。マンホールカード、NoxMind、世界遺産マスター、LexiDrop、Unit Converter、元素ラボ、ライフゲーム、モールスマスター、Votica、クラシック・ソロゲームズ、Planet Merge、NativeEar、釣行ナビ、QRコード生成、歴代指導者アーカイブ、カレンダー、Sumris、Bubblin\'、ISS Tracker、ABC譜面スタジオ、ジローバックス、法令図書館、チェッカー、五目並べ、シンプル星図、Bounce Peakなどにアクセスできます。',
+    metaDesc: 'c1t0d0s0が制作・公開しているWebアプリケーションおよびWebツールのポータルサイトです。マンホールカード、NoxMind、世界遺産マスター、LexiDrop、Unit Converter、元素ラボ、ライフゲーム、モールスマスター、Votica、クラシック・ソロゲームズ、Planet Merge、NativeEar、釣行ナビ、QRコード生成、歴代指導者アーカイブ、カレンダー、Sumris、Bubblin\'、ISS Tracker、ABC譜面スタジオ、ジローバックス、法令図書館、チェッカー、五目並べ、シンプル星図、Bounce Peak、猫まみれなどにアクセスできます。',
     themeToggleAria: 'テーマ切替',
     langToggleAria: '英語に切り替え',
     langToggleText: 'EN',
@@ -129,11 +129,15 @@ const I18N_DATA = {
       'bounce-peak': {
         title: 'Bounce Peak',
         desc: '山頂から銀色のボールを転がして麓のゴールを目指す3D物理アクションゲーム。地形や傾斜を読みながら、爽快なバウンドとコントロールでゴールを目指します。'
+      },
+      'nekomamire': {
+        title: '猫まみれ',
+        desc: '猫の毛色や目の色の遺伝・繁殖を世代を超えて観察できるシミュレーション。家系図ツリーや毛色・年齢・性別の統計グラフで、三毛やオッドアイの誕生を楽しめます。'
       }
     }
   },
   en: {
-    metaDesc: 'Portal site for web applications and digital tools created by c1t0d0s0. Explore Manhole Cards, NoxMind, World Heritage Master, LexiDrop, Unit Converter, Element Lab, Conway\'s Game of Life, Morse Master, Votica, Classic Solo Games, Planet Merge, NativeEar, Fishing Info, QR Code Generator, National Leaders Archive, Calendar, Sumris, Bubblin\', ISS Tracker, ABC Score Studio, Jirobucks, Laws of Japan Library (Japanese only), Checkers, Gomoku, Simple Star Map, Bounce Peak, and more.',
+    metaDesc: 'Portal site for web applications and digital tools created by c1t0d0s0. Explore Manhole Cards, NoxMind, World Heritage Master, LexiDrop, Unit Converter, Element Lab, Conway\'s Game of Life, Morse Master, Votica, Classic Solo Games, Planet Merge, NativeEar, Fishing Info, QR Code Generator, National Leaders Archive, Calendar, Sumris, Bubblin\', ISS Tracker, ABC Score Studio, Jirobucks, Laws of Japan Library (Japanese only), Checkers, Gomoku, Simple Star Map, Bounce Peak, Nekomamire, and more.',
     themeToggleAria: 'Toggle theme',
     langToggleAria: 'Switch to Japanese',
     langToggleText: 'JA',
@@ -257,6 +261,10 @@ const I18N_DATA = {
       'bounce-peak': {
         title: 'Bounce Peak',
         desc: 'A 3D physics action game where you roll a silver ball from a mountain peak down to the goal at the foot. Master slopes, momentum, and bounces to reach the finish.'
+      },
+      'nekomamire': {
+        title: 'Nekomamire',
+        desc: 'A cat genetics and breeding simulator tracking coat colors, eye colors, and generations over time. Explore interactive family trees, statistics, and rare traits like odd-eyes and male calicos.'
       }
     }
   }
