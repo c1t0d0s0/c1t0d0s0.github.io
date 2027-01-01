@@ -1233,7 +1233,8 @@
       pointer-events: none;
     }
     .yard-side { display: flex; align-items: flex-end; gap: clamp(2px, 1vw, 12px); }
-    .yard-side:last-child { flex-direction: row-reverse; }
+    /* The hill is lower on the right, so that side stands lower too (otherwise it floats) */
+    .yard-side:last-child { flex-direction: row-reverse; translate: 0 clamp(5px, 1vw, 12px); }
     .tree { width: 38px; height: auto; }
     .tree .foliage { fill: var(--leaf); }
     .decor { width: 28px; }
